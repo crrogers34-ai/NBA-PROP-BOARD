@@ -1,7 +1,7 @@
 {
- "generated": "2026-11-28T15:21:39+00:00",
+ "generated": "2026-11-28T21:17:44+00:00",
  "games": 70,
- "pending": 0,
+ "pending": 5,
  "avg_chance_actual": 0.1011,
  "avg_book_chance_actual": 0.1036,
  "book_games": 64,
@@ -36,9 +36,9 @@
    "n": "Hugo Gonzalez",
    "t": "BOS",
    "how": "Layup",
-   "p": 0.0,
+   "p": 0,
    "rank": null,
-   "p_book": 0.0
+   "p_book": 0
   },
   {
    "date": "2026-11-27",
@@ -78,7 +78,7 @@
    "how": "Three",
    "p": 0.1142,
    "rank": 3,
-   "p_book": 0.0
+   "p_book": 0
   },
   {
    "date": "2026-11-27",
@@ -136,9 +136,9 @@
    "n": "Dominick Barlow",
    "t": "PHI",
    "how": "Layup",
-   "p": 0.0,
+   "p": 0,
    "rank": null,
-   "p_book": 0.0
+   "p_book": 0
   },
   {
    "date": "2026-11-25",
