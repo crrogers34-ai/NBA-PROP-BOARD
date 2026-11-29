@@ -1,7 +1,7 @@
 {
- "generated": "2026-11-29T16:02:35+00:00",
+ "generated": "2026-11-29T21:27:29+00:00",
  "games": 75,
- "pending": 0,
+ "pending": 10,
  "avg_chance_actual": 0.0993,
  "avg_book_chance_actual": 0.103,
  "book_games": 68,
@@ -66,9 +66,9 @@
    "n": "Goga Bitadze",
    "t": "ORL",
    "how": "Layup",
-   "p": 0.0,
+   "p": 0,
    "rank": null,
-   "p_book": 0.0
+   "p_book": 0
   },
   {
    "date": "2026-11-28",
@@ -76,7 +76,7 @@
    "n": "Kentavious Caldwell-Pope",
    "t": "PHI",
    "how": "Three",
-   "p": 0.0,
+   "p": 0,
    "rank": null,
    "p_book": 0.0766
   },
