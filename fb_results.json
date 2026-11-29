@@ -1,20 +1,20 @@
 {
- "generated": "2026-11-29T01:38:38+00:00",
- "games": 70,
- "pending": 5,
- "avg_chance_actual": 0.1011,
- "avg_book_chance_actual": 0.1036,
- "book_games": 64,
+ "generated": "2026-11-29T16:02:35+00:00",
+ "games": 75,
+ "pending": 0,
+ "avg_chance_actual": 0.0993,
+ "avg_book_chance_actual": 0.103,
+ "book_games": 68,
  "top3": 0.4,
- "team_first_right": 0.571,
- "tip_winner_scored_first": 0.586,
+ "team_first_right": 0.573,
+ "tip_winner_scored_first": 0.56,
  "starter_share": 1.0,
  "how_actual": {
-  "Three": 0.386,
-  "Jump shot": 0.257,
-  "Layup": 0.186,
-  "Dunk": 0.086,
-  "Floater": 0.086
+  "Three": 0.373,
+  "Jump shot": 0.267,
+  "Layup": 0.2,
+  "Dunk": 0.08,
+  "Floater": 0.08
  },
  "how_sim": {
   "Three": 0.335,
@@ -25,11 +25,61 @@
   "Hook shot": 0.057
  },
  "bets": {
-  "count": 212,
-  "wins": 29,
-  "units": 60.08
+  "count": 227,
+  "wins": 31,
+  "units": 65.58
  },
  "recent": [
+  {
+   "date": "2026-11-28",
+   "game": "BKN at CHA",
+   "n": "Coby White",
+   "t": "CHA",
+   "how": "Layup",
+   "p": 0.1487,
+   "rank": 1,
+   "p_book": 0.0944
+  },
+  {
+   "date": "2026-11-28",
+   "game": "IND at CHI",
+   "n": "Ivica Zubac",
+   "t": "IND",
+   "how": "Jump shot",
+   "p": 0.0901,
+   "rank": 7,
+   "p_book": 0.1203
+  },
+  {
+   "date": "2026-11-28",
+   "game": "OKC at MIL",
+   "n": "Brayden Burries",
+   "t": "MIL",
+   "how": "Jump shot",
+   "p": 0.1268,
+   "rank": 2,
+   "p_book": 0.0834
+  },
+  {
+   "date": "2026-11-28",
+   "game": "ORL at WAS",
+   "n": "Goga Bitadze",
+   "t": "ORL",
+   "how": "Layup",
+   "p": 0.0,
+   "rank": null,
+   "p_book": 0.0
+  },
+  {
+   "date": "2026-11-28",
+   "game": "PHI at HOU",
+   "n": "Kentavious Caldwell-Pope",
+   "t": "PHI",
+   "how": "Three",
+   "p": 0.0,
+   "rank": null,
+   "p_book": 0.0766
+  },
   {
    "date": "2026-11-27",
    "game": "ATL at BOS",
@@ -129,74 +179,24 @@
    "p": 0.1333,
    "rank": 1,
    "p_book": 0.1098
-  },
-  {
-   "date": "2026-11-27",
-   "game": "PHI at IND",
-   "n": "Dominick Barlow",
-   "t": "PHI",
-   "how": "Layup",
-   "p": 0,
-   "rank": null,
-   "p_book": 0
-  },
-  {
-   "date": "2026-11-25",
-   "game": "BKN at MIL",
-   "n": "Day'Ron Sharpe",
-   "t": "BKN",
-   "how": "Layup",
-   "p": 0.0737,
-   "rank": 10,
-   "p_book": 0.0789
-  },
-  {
-   "date": "2026-11-25",
-   "game": "CHI at CHA",
-   "n": "Matas Buzelis",
-   "t": "CHI",
-   "how": "Layup",
-   "p": 0.1051,
-   "rank": 6,
-   "p_book": 0.139
-  },
-  {
-   "date": "2026-11-25",
-   "game": "CLE at NYK",
-   "n": "Landry Shamet",
-   "t": "NYK",
-   "how": "Three",
-   "p": 0.0938,
-   "rank": 5,
-   "p_book": 0.0774
-  },
-  {
-   "date": "2026-11-25",
-   "game": "LAC at MEM",
-   "n": "Jaylen Wells",
-   "t": "MEM",
-   "how": "Three",
-   "p": 0.102,
-   "rank": 6,
-   "p_book": 0.1
   }
  ],
  "season": {
-  "games": 281,
+  "games": 286,
   "how": {
-   "Three": 0.335,
-   "Jump shot": 0.27,
-   "Layup": 0.206,
-   "Dunk": 0.114,
-   "Floater": 0.075
+   "Three": 0.332,
+   "Jump shot": 0.273,
+   "Layup": 0.21,
+   "Dunk": 0.112,
+   "Floater": 0.073
   },
   "position": {
-   "Guard": 0.452,
-   "Forward": 0.402,
-   "Center": 0.146
+   "Guard": 0.455,
+   "Forward": 0.395,
+   "Center": 0.15
   },
   "starter_share": 1.0,
-  "tip_winner_scored_first": 0.598,
+  "tip_winner_scored_first": 0.591,
   "first_quarter": 1.0
  }
 }
