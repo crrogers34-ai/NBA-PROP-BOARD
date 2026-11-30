@@ -1,63 +1,63 @@
 {
- "generated": "2026-11-30T02:12:48+00:00",
- "props_graded": 4397,
- "weight": 0.125,
+ "generated": "2026-11-30T15:03:36+00:00",
+ "props_graded": 4955,
+ "weight": 0.123,
  "weight_best_fit": 0.1,
  "proj_error": 0.12,
  "bias": {
-  "Points": 1.0138,
-  "Rebounds": 1.0342,
-  "Assists": 1.0454,
-  "3PM": 1.0116,
-  "PRA": 1.0166
+  "Points": 1.015,
+  "Rebounds": 1.0313,
+  "Assists": 1.0438,
+  "3PM": 1.009,
+  "PRA": 1.0163
  },
  "scale": {
-  "Points": 1.1021,
-  "Rebounds": 1.1884,
-  "Assists": 1.1495,
-  "3PM": 1.1207,
-  "PRA": 0.9918
+  "Points": 1.0964,
+  "Rebounds": 1.174,
+  "Assists": 1.1622,
+  "3PM": 1.1069,
+  "PRA": 0.9842
  },
  "markets": {
   "Points": {
-   "props": 1009,
-   "projection_fix": 1.018,
-   "range_fix": 1.132,
-   "over_rate": 0.487,
+   "props": 1140,
+   "projection_fix": 1.019,
+   "range_fix": 1.122,
+   "over_rate": 0.492,
    "market_over": 0.501
   },
   "Rebounds": {
-   "props": 950,
-   "projection_fix": 1.045,
-   "range_fix": 1.248,
+   "props": 1072,
+   "projection_fix": 1.04,
+   "range_fix": 1.223,
    "over_rate": 0.474,
    "market_over": 0.493
   },
   "Assists": {
-   "props": 786,
-   "projection_fix": 1.063,
-   "range_fix": 1.207,
-   "over_rate": 0.528,
+   "props": 882,
+   "projection_fix": 1.059,
+   "range_fix": 1.217,
+   "over_rate": 0.532,
    "market_over": 0.497
   },
   "3PM": {
-   "props": 807,
-   "projection_fix": 1.016,
-   "range_fix": 1.166,
-   "over_rate": 0.488,
-   "market_over": 0.487
+   "props": 916,
+   "projection_fix": 1.012,
+   "range_fix": 1.142,
+   "over_rate": 0.492,
+   "market_over": 0.489
   },
   "PRA": {
-   "props": 845,
-   "projection_fix": 1.022,
-   "range_fix": 0.989,
-   "over_rate": 0.491,
+   "props": 945,
+   "projection_fix": 1.021,
+   "range_fix": 0.979,
+   "over_rate": 0.493,
    "market_over": 0.501
   }
  },
  "score": {
-  "market_only": -0.6852,
-  "old_settings": -0.6872,
-  "new_settings": -0.685
+  "market_only": -0.6848,
+  "old_settings": -0.6865,
+  "new_settings": -0.6844
  }
 }
