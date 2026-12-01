@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-01T07:54:04+00:00",
+ "generated": "2026-12-01T12:11:26+00:00",
  "games": 92,
- "pending": 0,
+ "pending": 8,
  "avg_chance_actual": 0.1008,
  "avg_book_chance_actual": 0.1047,
  "book_games": 84,
@@ -68,7 +68,7 @@
    "how": "Jump shot",
    "p": 0.0001,
    "rank": 12,
-   "p_book": 0.0
+   "p_book": 0
   },
   {
    "date": "2026-11-30",
