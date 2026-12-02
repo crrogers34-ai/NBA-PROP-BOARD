@@ -1,54 +1,54 @@
 {
- "generated": "2026-12-01T12:11:26.242403+00:00",
+ "generated": "2026-12-02T11:58:39.200456+00:00",
  "pick_edge": 7.0,
  "overall": {
-  "picks": 655,
-  "wins": 324,
-  "losses": 331,
+  "picks": 680,
+  "wins": 338,
+  "losses": 342,
   "pushes": 0,
-  "hit_rate": 0.495,
-  "units": -34.52
+  "hit_rate": 0.497,
+  "units": -32.83
  },
  "by_market": {
   "3PM": {
-   "picks": 85,
-   "wins": 30,
-   "losses": 55,
+   "picks": 88,
+   "wins": 31,
+   "losses": 57,
    "pushes": 0,
-   "hit_rate": 0.353,
-   "units": -22.73
+   "hit_rate": 0.352,
+   "units": -24.21
   },
   "Assists": {
-   "picks": 116,
-   "wins": 56,
-   "losses": 60,
+   "picks": 120,
+   "wins": 57,
+   "losses": 63,
    "pushes": 0,
-   "hit_rate": 0.483,
-   "units": -10.87
+   "hit_rate": 0.475,
+   "units": -12.67
   },
   "PRA": {
-   "picks": 105,
-   "wins": 57,
+   "picks": 107,
+   "wins": 59,
    "losses": 48,
    "pushes": 0,
-   "hit_rate": 0.543,
-   "units": 2.48
+   "hit_rate": 0.551,
+   "units": 4.2
   },
   "Points": {
-   "picks": 158,
-   "wins": 91,
-   "losses": 67,
+   "picks": 167,
+   "wins": 98,
+   "losses": 69,
    "pushes": 0,
-   "hit_rate": 0.576,
-   "units": 15.25
+   "hit_rate": 0.587,
+   "units": 19.54
   },
   "Rebounds": {
-   "picks": 191,
-   "wins": 90,
-   "losses": 101,
+   "picks": 198,
+   "wins": 93,
+   "losses": 105,
    "pushes": 0,
-   "hit_rate": 0.471,
-   "units": -18.66
+   "hit_rate": 0.47,
+   "units": -19.69
   }
  },
  "by_date": {
@@ -147,6 +147,14 @@
    "pushes": 0,
    "hit_rate": 0.364,
    "units": -6.48
+  },
+  "2026-12-01": {
+   "picks": 25,
+   "wins": 14,
+   "losses": 11,
+   "pushes": 0,
+   "hit_rate": 0.56,
+   "units": 1.69
   }
  },
  "pending": 28
