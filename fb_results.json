@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-03T16:04:00+00:00",
+ "generated": "2026-12-03T19:02:59+00:00",
  "games": 111,
- "pending": 0,
+ "pending": 3,
  "avg_chance_actual": 0.0985,
  "avg_book_chance_actual": 0.1046,
  "book_games": 102,
@@ -86,7 +86,7 @@
    "n": "Zach Edey",
    "t": "MEM",
    "how": "Dunk",
-   "p": 0.0,
+   "p": 0,
    "rank": null,
    "p_book": 0.1106
   },
@@ -96,9 +96,9 @@
    "n": "Kobe Sanders",
    "t": "LAC",
    "how": "Three",
-   "p": 0.0,
+   "p": 0,
    "rank": null,
-   "p_book": 0.0
+   "p_book": 0
   },
   {
    "date": "2026-12-02",
