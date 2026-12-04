@@ -1,35 +1,65 @@
 {
- "generated": "2026-12-03T22:19:02+00:00",
- "games": 111,
- "pending": 3,
- "avg_chance_actual": 0.0985,
- "avg_book_chance_actual": 0.1046,
- "book_games": 102,
- "top3": 0.369,
- "team_first_right": 0.532,
- "tip_winner_scored_first": 0.595,
+ "generated": "2026-12-04T11:40:40+00:00",
+ "games": 114,
+ "pending": 0,
+ "avg_chance_actual": 0.0983,
+ "avg_book_chance_actual": 0.104,
+ "book_games": 105,
+ "top3": 0.36,
+ "team_first_right": 0.526,
+ "tip_winner_scored_first": 0.579,
  "starter_share": 1.0,
  "how_actual": {
   "Three": 0.351,
-  "Jump shot": 0.279,
-  "Layup": 0.225,
-  "Dunk": 0.081,
-  "Floater": 0.063
+  "Jump shot": 0.272,
+  "Layup": 0.228,
+  "Dunk": 0.088,
+  "Floater": 0.061
  },
  "how_sim": {
   "Three": 0.332,
   "Layup": 0.237,
   "Jump shot": 0.222,
-  "Dunk": 0.076,
+  "Dunk": 0.077,
   "Floater": 0.075,
   "Hook shot": 0.057
  },
  "bets": {
-  "count": 325,
-  "wins": 40,
-  "units": 47.53
+  "count": 334,
+  "wins": 42,
+  "units": 61.73
  },
  "recent": [
+  {
+   "date": "2026-12-03",
+   "game": "CLE at CHI",
+   "n": "Buddy Hield",
+   "t": "CHI",
+   "how": "Three",
+   "p": 0.0993,
+   "rank": 5,
+   "p_book": 0.0737
+  },
+  {
+   "date": "2026-12-03",
+   "game": "UTA at POR",
+   "n": "Toumani Camara",
+   "t": "POR",
+   "how": "Dunk",
+   "p": 0.0935,
+   "rank": 6,
+   "p_book": 0.0813
+  },
+  {
+   "date": "2026-12-03",
+   "game": "WAS at MIA",
+   "n": "AJ Dybantsa",
+   "t": "WAS",
+   "how": "Layup",
+   "p": 0.0798,
+   "rank": 9,
+   "p_book": 0.0893
+  },
   {
    "date": "2026-12-02",
    "game": "BKN at OKC",
@@ -149,54 +179,24 @@
    "p": 0.0998,
    "rank": 4,
    "p_book": 0.0932
-  },
-  {
-   "date": "2026-12-01",
-   "game": "IND at CLE",
-   "n": "Jarrett Allen",
-   "t": "CLE",
-   "how": "Floater",
-   "p": 0.0869,
-   "rank": 7,
-   "p_book": 0.1422
-  },
-  {
-   "date": "2026-12-01",
-   "game": "LAC at PHX",
-   "n": "Jalen Green",
-   "t": "PHX",
-   "how": "Jump shot",
-   "p": 0.1197,
-   "rank": 2,
-   "p_book": 0.1025
-  },
-  {
-   "date": "2026-12-01",
-   "game": "MEM at PHI",
-   "n": "LeBron James",
-   "t": "PHI",
-   "how": "Three",
-   "p": 0.1182,
-   "rank": 5,
-   "p_book": 0.0948
   }
  ],
  "season": {
-  "games": 322,
+  "games": 325,
   "how": {
    "Three": 0.329,
-   "Jump shot": 0.276,
-   "Layup": 0.217,
-   "Dunk": 0.109,
+   "Jump shot": 0.274,
+   "Layup": 0.218,
+   "Dunk": 0.111,
    "Floater": 0.068
   },
   "position": {
-   "Guard": 0.457,
-   "Forward": 0.391,
-   "Center": 0.152
+   "Guard": 0.455,
+   "Forward": 0.394,
+   "Center": 0.151
   },
   "starter_share": 1.0,
-  "tip_winner_scored_first": 0.599,
+  "tip_winner_scored_first": 0.594,
   "first_quarter": 1.0
  }
 }
