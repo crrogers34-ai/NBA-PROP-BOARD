@@ -1,63 +1,63 @@
 {
- "generated": "2026-12-05T02:40:21+00:00",
- "props_graded": 6435,
+ "generated": "2026-12-05T21:28:44+00:00",
+ "props_graded": 6559,
  "weight": 0.159,
  "weight_best_fit": 0.15000000000000002,
  "proj_error": 0.12,
  "bias": {
-  "Points": 1.0197,
-  "Rebounds": 1.0291,
-  "Assists": 1.0462,
-  "3PM": 1.0202,
-  "PRA": 1.0195
+  "Points": 1.0198,
+  "Rebounds": 1.0275,
+  "Assists": 1.0459,
+  "3PM": 1.0189,
+  "PRA": 1.02
  },
  "scale": {
-  "Points": 1.1112,
-  "Rebounds": 1.2057,
-  "Assists": 1.1687,
-  "3PM": 1.1207,
-  "PRA": 0.9884
+  "Points": 1.1153,
+  "Rebounds": 1.2071,
+  "Assists": 1.1715,
+  "3PM": 1.1174,
+  "PRA": 0.9957
  },
  "markets": {
   "Points": {
-   "props": 1486,
+   "props": 1515,
    "projection_fix": 1.024,
-   "range_fix": 1.134,
-   "over_rate": 0.493,
+   "range_fix": 1.138,
+   "over_rate": 0.492,
    "market_over": 0.501
   },
   "Rebounds": {
-   "props": 1400,
-   "projection_fix": 1.035,
-   "range_fix": 1.25,
-   "over_rate": 0.471,
+   "props": 1427,
+   "projection_fix": 1.033,
+   "range_fix": 1.251,
+   "over_rate": 0.47,
    "market_over": 0.493
   },
   "Assists": {
-   "props": 1141,
+   "props": 1161,
    "projection_fix": 1.058,
-   "range_fix": 1.213,
-   "over_rate": 0.53,
+   "range_fix": 1.216,
+   "over_rate": 0.529,
    "market_over": 0.498
   },
   "3PM": {
-   "props": 1187,
-   "projection_fix": 1.025,
-   "range_fix": 1.151,
+   "props": 1211,
+   "projection_fix": 1.024,
+   "range_fix": 1.147,
    "over_rate": 0.489,
    "market_over": 0.487
   },
   "PRA": {
-   "props": 1221,
-   "projection_fix": 1.024,
-   "range_fix": 0.985,
+   "props": 1245,
+   "projection_fix": 1.025,
+   "range_fix": 0.995,
    "over_rate": 0.496,
    "market_over": 0.501
   }
  },
  "score": {
-  "market_only": -0.6859,
-  "old_settings": -0.6876,
+  "market_only": -0.686,
+  "old_settings": -0.6874,
   "new_settings": -0.6856
  }
 }

@@ -1,20 +1,20 @@
 {
- "generated": "2026-12-05T02:40:21+00:00",
- "games": 114,
- "pending": 2,
+ "generated": "2026-12-05T21:28:44+00:00",
+ "games": 116,
+ "pending": 0,
  "avg_chance_actual": 0.0983,
- "avg_book_chance_actual": 0.104,
- "book_games": 105,
- "top3": 0.36,
- "team_first_right": 0.526,
- "tip_winner_scored_first": 0.579,
+ "avg_book_chance_actual": 0.1039,
+ "book_games": 107,
+ "top3": 0.362,
+ "team_first_right": 0.534,
+ "tip_winner_scored_first": 0.569,
  "starter_share": 1.0,
  "how_actual": {
-  "Three": 0.351,
-  "Jump shot": 0.272,
-  "Layup": 0.228,
-  "Dunk": 0.088,
-  "Floater": 0.061
+  "Three": 0.345,
+  "Jump shot": 0.276,
+  "Layup": 0.224,
+  "Dunk": 0.095,
+  "Floater": 0.06
  },
  "how_sim": {
   "Three": 0.332,
@@ -25,11 +25,31 @@
   "Hook shot": 0.057
  },
  "bets": {
-  "count": 334,
+  "count": 340,
   "wins": 42,
-  "units": 61.73
+  "units": 55.73
  },
  "recent": [
+  {
+   "date": "2026-12-04",
+   "game": "PHI at ATL",
+   "n": "VJ Edgecombe",
+   "t": "PHI",
+   "how": "Dunk",
+   "p": 0.0871,
+   "rank": 7,
+   "p_book": 0.0975
+  },
+  {
+   "date": "2026-12-04",
+   "game": "SAS at DAL",
+   "n": "Stephon Castle",
+   "t": "SAS",
+   "how": "Jump shot",
+   "p": 0.1134,
+   "rank": 3,
+   "p_book": 0.1057
+  },
   {
    "date": "2026-12-03",
    "game": "CLE at CHI",
@@ -159,44 +179,24 @@
    "p": 0.1069,
    "rank": 5,
    "p_book": 0.1197
-  },
-  {
-   "date": "2026-12-02",
-   "game": "TOR at SAS",
-   "n": "Dylan Harper",
-   "t": "SAS",
-   "how": "Layup",
-   "p": 0.0001,
-   "rank": 13,
-   "p_book": 0.1125
-  },
-  {
-   "date": "2026-12-01",
-   "game": "ATL at MIA",
-   "n": "Klay Thompson",
-   "t": "MIA",
-   "how": "Jump shot",
-   "p": 0.0998,
-   "rank": 4,
-   "p_book": 0.0932
   }
  ],
  "season": {
-  "games": 325,
+  "games": 327,
   "how": {
-   "Three": 0.329,
-   "Jump shot": 0.274,
-   "Layup": 0.218,
-   "Dunk": 0.111,
-   "Floater": 0.068
+   "Three": 0.327,
+   "Jump shot": 0.275,
+   "Layup": 0.217,
+   "Dunk": 0.113,
+   "Floater": 0.067
   },
   "position": {
-   "Guard": 0.455,
-   "Forward": 0.394,
-   "Center": 0.151
+   "Guard": 0.459,
+   "Forward": 0.391,
+   "Center": 0.15
   },
   "starter_share": 1.0,
-  "tip_winner_scored_first": 0.594,
+  "tip_winner_scored_first": 0.59,
   "first_quarter": 1.0
  }
 }
