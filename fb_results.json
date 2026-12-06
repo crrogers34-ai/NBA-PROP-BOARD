@@ -1,35 +1,55 @@
 {
- "generated": "2026-12-06T01:53:56+00:00",
- "games": 116,
- "pending": 2,
- "avg_chance_actual": 0.0983,
- "avg_book_chance_actual": 0.1039,
- "book_games": 107,
- "top3": 0.362,
+ "generated": "2026-12-06T18:49:46+00:00",
+ "games": 118,
+ "pending": 0,
+ "avg_chance_actual": 0.0987,
+ "avg_book_chance_actual": 0.104,
+ "book_games": 109,
+ "top3": 0.364,
  "team_first_right": 0.534,
- "tip_winner_scored_first": 0.569,
+ "tip_winner_scored_first": 0.568,
  "starter_share": 1.0,
  "how_actual": {
-  "Three": 0.345,
-  "Jump shot": 0.276,
-  "Layup": 0.224,
-  "Dunk": 0.095,
-  "Floater": 0.06
+  "Three": 0.339,
+  "Jump shot": 0.288,
+  "Layup": 0.22,
+  "Dunk": 0.093,
+  "Floater": 0.059
  },
  "how_sim": {
   "Three": 0.332,
   "Layup": 0.237,
   "Jump shot": 0.222,
-  "Dunk": 0.077,
+  "Dunk": 0.076,
   "Floater": 0.075,
   "Hook shot": 0.057
  },
  "bets": {
-  "count": 340,
-  "wins": 42,
-  "units": 55.73
+  "count": 348,
+  "wins": 43,
+  "units": 57.93
  },
  "recent": [
+  {
+   "date": "2026-12-05",
+   "game": "BOS at DET",
+   "n": "Paul George",
+   "t": "BOS",
+   "how": "Jump shot",
+   "p": 0.1259,
+   "rank": 2,
+   "p_book": 0.122
+  },
+  {
+   "date": "2026-12-05",
+   "game": "MEM at POR",
+   "n": "Cedric Coward",
+   "t": "MEM",
+   "how": "Jump shot",
+   "p": 0.1144,
+   "rank": 4,
+   "p_book": 0.0911
+  },
   {
    "date": "2026-12-04",
    "game": "PHI at ATL",
@@ -159,41 +179,21 @@
    "p": 0.1456,
    "rank": 1,
    "p_book": 0.1394
-  },
-  {
-   "date": "2026-12-02",
-   "game": "ORL at DAL",
-   "n": "Desmond Bane",
-   "t": "ORL",
-   "how": "Three",
-   "p": 0.1249,
-   "rank": 3,
-   "p_book": 0.114
-  },
-  {
-   "date": "2026-12-02",
-   "game": "SAC at PHX",
-   "n": "Domantas Sabonis",
-   "t": "SAC",
-   "how": "Layup",
-   "p": 0.1069,
-   "rank": 5,
-   "p_book": 0.1197
   }
  ],
  "season": {
-  "games": 327,
+  "games": 329,
   "how": {
-   "Three": 0.327,
-   "Jump shot": 0.275,
-   "Layup": 0.217,
-   "Dunk": 0.113,
+   "Three": 0.325,
+   "Jump shot": 0.28,
+   "Layup": 0.216,
+   "Dunk": 0.112,
    "Floater": 0.067
   },
   "position": {
-   "Guard": 0.459,
-   "Forward": 0.391,
-   "Center": 0.15
+   "Guard": 0.456,
+   "Forward": 0.395,
+   "Center": 0.149
   },
   "starter_share": 1.0,
   "tip_winner_scored_first": 0.59,
