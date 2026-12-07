@@ -70,6 +70,21 @@ MODEL_WEIGHT, PROJ_ERROR = 0.25, 0.12  # MODEL_WEIGHT: the weight behind the edg
 # On a game day with fewer than MIN_PLAYS of those, the next best props fill in (other players first,
 # then a player's next best prop), as long as their edge is above zero.
 PICK_WEIGHT, PICK_EDGE, MIN_PLAYS = 0.4, 7.0, 25
+# Filters (from Dec 7): a prop can be a play only at a minus-odds price, and only when the player's
+# last-5 average sits on our side of the line (Under: below it; Over: above it). Players with fewer
+# than 3 recent games skip the form check.
+FILTERS_FROM = "2026-12-07"
+
+
+def passes_filters(p, side, line, odds):
+    if odds >= 0:
+        return False
+    L5 = [g["v"] for g in (p.get("last5") or []) if g.get("v") is not None]
+    if len(L5) >= 3:
+        r5 = sum(L5) / len(L5)
+        if (side == "Under" and r5 >= line) or (side == "Over" and r5 <= line):
+            return False
+    return True
 MB = list(range(-30, 31, 3))
 TB = list(range(180, 271, 6))
 
@@ -902,7 +917,8 @@ def side_edge(p, b, side, weight=MODEL_WEIGHT, pe=PROJ_ERROR):
 
 def mark_plays(board, now=None, locked=0):
     """Flags tonight's plays on the board (same rule as sim.js markPlays): each player's best prop by
-    its edge at PICK_WEIGHT; a play when that edge is PICK_EDGE or more, topped up to MIN_PLAYS.
+    its edge at PICK_WEIGHT, among books whose price passes the filters (passes_filters); a play when
+    that edge is PICK_EDGE or more, topped up to MIN_PLAYS when enough props pass.
     `locked` = plays already logged tonight for games that have started; they count toward MIN_PLAYS."""
     now = now or datetime.now(timezone.utc)
     cand = []
@@ -911,8 +927,10 @@ def mark_plays(board, now=None, locked=0):
         p.pop("pick", None)
         if not p.get("books") or (p.get("kick") and datetime.fromisoformat(p["kick"].replace("Z", "+00:00")) <= now):
             continue
-        best = max((blended(p, b, PICK_WEIGHT) + (b["bk"],) for b in p["books"]), key=lambda x: x[4])
-        if best[4] > 0:
+        ok = [x for x in (blended(p, b, PICK_WEIGHT) + (b["bk"],) for b in p["books"])
+              if passes_filters(p, x[0], x[1], x[2])]
+        best = max(ok, key=lambda x: x[4]) if ok else None
+        if best and best[4] > 0:
             cand.append((p, best))
     cand.sort(key=lambda x: -x[1][4])
     seen, first, rest = set(), [], []
@@ -988,7 +1006,11 @@ def track_picks(board, slate_day, logs, out_dir, weight=MODEL_WEIGHT, pe=PROJ_ER
                 "hit_rate": round(w / (w + l_), 3) if w + l_ else None, "units": round(units, 2)}
     graded = [x for x in picks if x["result"] in ("win", "loss", "push")]
     by = lambda k: {v: summ([x for x in graded if x[k] == v]) for v in sorted({x[k] for x in graded})}
+    filt = [x for x in graded if x["date"] >= FILTERS_FROM]
     res = {"generated": now.isoformat(), "pick_edge": PICK_EDGE, "overall": summ(graded),
+           "since_filters": dict(summ(filt), start=FILTERS_FROM,
+                                 top=summ([x for x in filt if (x.get("pick_e") or 0) >= PICK_EDGE]),
+                                 fill=summ([x for x in filt if (x.get("pick_e") or 0) < PICK_EDGE])),
            "by_market": by("m"), "by_date": by("date"),
            "pending": sum(1 for x in picks if x["result"] is None)}
     with open(lp, "w") as f:   # one pick per line keeps the git history small

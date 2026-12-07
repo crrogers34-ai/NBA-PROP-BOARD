@@ -55,8 +55,12 @@ return{bk:b.bk,line:b.line,ov:b.ov,un:b.un,side:o?"Over":"Under",odds:o?b.ov:b.u
    a play at PICK% or more, topped up to MINP plays. The board shows the edge at the lower weight MW. */
 function sideEdge(d,b,sd,side){var io=imp(b.ov),iu=imp(b.un),po=MW*(1-cdf((b.line-d.proj)/(sd||wsd(d))))+(1-MW)*(io/(io+iu)),o=side==="Over";
 return{bk:b.bk,line:b.line,ov:b.ov,un:b.un,side:side,odds:o?b.ov:b.un,p:o?po:1-po,e:(o?po-io:1-po-iu)*100}}
+/* Filters (same as build_nba.py passes_filters): minus-odds prices only, and the last-5 average must sit
+   on our side of the line (skipped with fewer than 3 recent games). */
+function passes(d,x){if(x.odds>=0)return false;var L=(d.last5||[]).filter(function(g){return g.v!=null}).map(function(g){return g.v});
+if(L.length>=3){var r=L.reduce(function(a,v){return a+v},0)/L.length;if((x.side==="Under"&&r>=x.line)||(x.side==="Over"&&r<=x.line))return false}return true}
 function markPlays(P,isLive){if(P.some(function(d){return d.play!=null}))return;var C=[],m=MW;MW=PW;
-P.forEach(function(d){if(!d.books||!d.books.length||isLive(d))return;var sd=wsd(d),b=null;d.books.forEach(function(x){x=blend(d,x,sd);if(!b||x.e>b.e)b=x});if(b.e>0){d._pe=b.e;d._pk={bk:b.bk,side:b.side};C.push(d)}});
+P.forEach(function(d){if(!d.books||!d.books.length||isLive(d))return;var sd=wsd(d),b=null;d.books.forEach(function(x){x=blend(d,x,sd);if(passes(d,x)&&(!b||x.e>b.e))b=x});if(b&&b.e>0){d._pe=b.e;d._pk={bk:b.bk,side:b.side};C.push(d)}});
 MW=m;C.sort(function(a,b){return b._pe-a._pe});var seen={},F=[],S=[];C.forEach(function(d){(seen[d.n]?S:F).push(d);seen[d.n]=1});
 var n=0;F.concat(S).forEach(function(d,i){if((d._pe>=PICK&&i<F.length)||n<MINP){d.play=true;d.pick=d._pk;n++}})}
 function get(u){return fetch(u,{cache:"no-store",credentials:"same-origin"}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null})}
