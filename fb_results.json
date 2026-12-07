@@ -1,35 +1,105 @@
 {
- "generated": "2026-12-07T04:36:23+00:00",
- "games": 118,
- "pending": 7,
- "avg_chance_actual": 0.0987,
- "avg_book_chance_actual": 0.104,
- "book_games": 109,
- "top3": 0.364,
- "team_first_right": 0.534,
+ "generated": "2026-12-07T13:11:25+00:00",
+ "games": 125,
+ "pending": 0,
+ "avg_chance_actual": 0.0988,
+ "avg_book_chance_actual": 0.1046,
+ "book_games": 116,
+ "top3": 0.384,
+ "team_first_right": 0.536,
  "tip_winner_scored_first": 0.568,
  "starter_share": 1.0,
  "how_actual": {
-  "Three": 0.339,
-  "Jump shot": 0.288,
-  "Layup": 0.22,
-  "Dunk": 0.093,
-  "Floater": 0.059
+  "Three": 0.352,
+  "Jump shot": 0.28,
+  "Layup": 0.208,
+  "Dunk": 0.088,
+  "Floater": 0.072
  },
  "how_sim": {
   "Three": 0.332,
   "Layup": 0.237,
   "Jump shot": 0.222,
-  "Dunk": 0.076,
+  "Dunk": 0.077,
   "Floater": 0.075,
   "Hook shot": 0.057
  },
  "bets": {
-  "count": 348,
-  "wins": 43,
-  "units": 57.93
+  "count": 366,
+  "wins": 45,
+  "units": 57.43
  },
  "recent": [
+  {
+   "date": "2026-12-06",
+   "game": "LAC at MIN",
+   "n": "Darius Garland",
+   "t": "LAC",
+   "how": "Floater",
+   "p": 0.0001,
+   "rank": 11,
+   "p_book": 0.0921
+  },
+  {
+   "date": "2026-12-06",
+   "game": "LAL at OKC",
+   "n": "Jake LaRavia",
+   "t": "LAL",
+   "how": "Three",
+   "p": 0.0467,
+   "rank": 10,
+   "p_book": 0.0716
+  },
+  {
+   "date": "2026-12-06",
+   "game": "MIL at UTA",
+   "n": "Tyler Herro",
+   "t": "MIL",
+   "how": "Three",
+   "p": 0.1134,
+   "rank": 3,
+   "p_book": 0.1093
+  },
+  {
+   "date": "2026-12-06",
+   "game": "ORL at CLE",
+   "n": "Donovan Mitchell",
+   "t": "CLE",
+   "how": "Floater",
+   "p": 0.1373,
+   "rank": 2,
+   "p_book": 0.1536
+  },
+  {
+   "date": "2026-12-06",
+   "game": "PHX at HOU",
+   "n": "Kevin Durant",
+   "t": "HOU",
+   "how": "Jump shot",
+   "p": 0.1275,
+   "rank": 1,
+   "p_book": 0.1065
+  },
+  {
+   "date": "2026-12-06",
+   "game": "SAC at DEN",
+   "n": "Nikola Jokic",
+   "t": "DEN",
+   "how": "Three",
+   "p": 0.1416,
+   "rank": 2,
+   "p_book": 0.1503
+  },
+  {
+   "date": "2026-12-06",
+   "game": "WAS at NYK",
+   "n": "Karl-Anthony Towns",
+   "t": "NYK",
+   "how": "Three",
+   "p": 0.1374,
+   "rank": 1,
+   "p_book": 0.1133
+  },
   {
    "date": "2026-12-05",
    "game": "BOS at DET",
@@ -109,94 +179,24 @@
    "p": 0.0759,
    "rank": 8,
    "p_book": 0.0741
-  },
-  {
-   "date": "2026-12-02",
-   "game": "CHA at BOS",
-   "n": "Grayson Allen",
-   "t": "CHA",
-   "how": "Three",
-   "p": 0.0817,
-   "rank": 9,
-   "p_book": 0.0737
-  },
-  {
-   "date": "2026-12-02",
-   "game": "DEN at PHI",
-   "n": "Jabari Walker",
-   "t": "PHI",
-   "how": "Layup",
-   "p": 0.0752,
-   "rank": 9,
-   "p_book": 0.0809
-  },
-  {
-   "date": "2026-12-02",
-   "game": "IND at ATL",
-   "n": "Ivica Zubac",
-   "t": "IND",
-   "how": "Layup",
-   "p": 0.0821,
-   "rank": 6,
-   "p_book": 0.1161
-  },
-  {
-   "date": "2026-12-02",
-   "game": "LAL at NOP",
-   "n": "Matisse Thybulle",
-   "t": "LAL",
-   "how": "Dunk",
-   "p": 0.0751,
-   "rank": 7,
-   "p_book": 0.0848
-  },
-  {
-   "date": "2026-12-02",
-   "game": "MEM at DET",
-   "n": "Zach Edey",
-   "t": "MEM",
-   "how": "Dunk",
-   "p": 0,
-   "rank": null,
-   "p_book": 0.1106
-  },
-  {
-   "date": "2026-12-02",
-   "game": "MIN at LAC",
-   "n": "Kobe Sanders",
-   "t": "LAC",
-   "how": "Three",
-   "p": 0,
-   "rank": null,
-   "p_book": 0
-  },
-  {
-   "date": "2026-12-02",
-   "game": "NYK at MIL",
-   "n": "Jalen Brunson",
-   "t": "NYK",
-   "how": "Jump shot",
-   "p": 0.1456,
-   "rank": 1,
-   "p_book": 0.1394
   }
  ],
  "season": {
-  "games": 329,
+  "games": 336,
   "how": {
-   "Three": 0.325,
-   "Jump shot": 0.28,
-   "Layup": 0.216,
-   "Dunk": 0.112,
-   "Floater": 0.067
+   "Three": 0.33,
+   "Jump shot": 0.277,
+   "Layup": 0.211,
+   "Dunk": 0.11,
+   "Floater": 0.071
   },
   "position": {
-   "Guard": 0.456,
-   "Forward": 0.395,
-   "Center": 0.149
+   "Guard": 0.455,
+   "Forward": 0.393,
+   "Center": 0.152
   },
   "starter_share": 1.0,
-  "tip_winner_scored_first": 0.59,
+  "tip_winner_scored_first": 0.589,
   "first_quarter": 1.0
  }
 }

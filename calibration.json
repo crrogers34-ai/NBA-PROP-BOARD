@@ -1,63 +1,63 @@
 {
- "generated": "2026-12-07T02:04:21+00:00",
- "props_graded": 6685,
+ "generated": "2026-12-07T13:11:24+00:00",
+ "props_graded": 7096,
  "weight": 0.159,
  "weight_best_fit": 0.15000000000000002,
  "proj_error": 0.12,
  "bias": {
-  "Points": 1.02,
-  "Rebounds": 1.0289,
-  "Assists": 1.0459,
-  "3PM": 1.0195,
-  "PRA": 1.0203
+  "Points": 1.021,
+  "Rebounds": 1.0303,
+  "Assists": 1.048,
+  "3PM": 1.0153,
+  "PRA": 1.0211
  },
  "scale": {
-  "Points": 1.1142,
-  "Rebounds": 1.2108,
-  "Assists": 1.1699,
-  "3PM": 1.1199,
-  "PRA": 0.9962
+  "Points": 1.117,
+  "Rebounds": 1.2042,
+  "Assists": 1.1721,
+  "3PM": 1.1126,
+  "PRA": 0.9939
  },
  "markets": {
   "Points": {
-   "props": 1545,
-   "projection_fix": 1.024,
-   "range_fix": 1.136,
-   "over_rate": 0.493,
+   "props": 1641,
+   "projection_fix": 1.025,
+   "range_fix": 1.138,
+   "over_rate": 0.496,
    "market_over": 0.501
   },
   "Rebounds": {
-   "props": 1456,
-   "projection_fix": 1.035,
-   "range_fix": 1.254,
-   "over_rate": 0.472,
+   "props": 1546,
+   "projection_fix": 1.036,
+   "range_fix": 1.244,
+   "over_rate": 0.471,
    "market_over": 0.493
   },
   "Assists": {
-   "props": 1182,
-   "projection_fix": 1.058,
+   "props": 1255,
+   "projection_fix": 1.06,
    "range_fix": 1.213,
-   "over_rate": 0.529,
-   "market_over": 0.498
+   "over_rate": 0.531,
+   "market_over": 0.497
   },
   "3PM": {
-   "props": 1235,
-   "projection_fix": 1.024,
-   "range_fix": 1.149,
-   "over_rate": 0.489,
-   "market_over": 0.488
+   "props": 1311,
+   "projection_fix": 1.019,
+   "range_fix": 1.138,
+   "over_rate": 0.485,
+   "market_over": 0.487
   },
   "PRA": {
-   "props": 1267,
-   "projection_fix": 1.025,
-   "range_fix": 0.995,
-   "over_rate": 0.496,
+   "props": 1343,
+   "projection_fix": 1.026,
+   "range_fix": 0.993,
+   "over_rate": 0.5,
    "market_over": 0.501
   }
  },
  "score": {
-  "market_only": -0.6859,
-  "old_settings": -0.6872,
+  "market_only": -0.6858,
+  "old_settings": -0.6874,
   "new_settings": -0.6854
  }
 }
