@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-08T05:47:21+00:00",
+ "generated": "2026-12-08T08:34:55+00:00",
  "games": 129,
- "pending": 0,
+ "pending": 2,
  "avg_chance_actual": 0.0986,
  "avg_book_chance_actual": 0.1055,
  "book_games": 120,
@@ -56,7 +56,7 @@
    "n": "Stephen Curry",
    "t": "GSW",
    "how": "Layup",
-   "p": 0.0,
+   "p": 0,
    "rank": null,
    "p_book": 0.1714
   },
