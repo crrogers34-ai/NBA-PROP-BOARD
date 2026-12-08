@@ -1,63 +1,63 @@
 {
- "generated": "2026-12-08T03:09:53+00:00",
- "props_graded": 7096,
+ "generated": "2026-12-08T05:47:21+00:00",
+ "props_graded": 7316,
  "weight": 0.159,
  "weight_best_fit": 0.15000000000000002,
  "proj_error": 0.12,
  "bias": {
-  "Points": 1.021,
-  "Rebounds": 1.0303,
-  "Assists": 1.048,
-  "3PM": 1.0153,
-  "PRA": 1.0211
+  "Points": 1.0195,
+  "Rebounds": 1.033,
+  "Assists": 1.0455,
+  "3PM": 1.0118,
+  "PRA": 1.0196
  },
  "scale": {
-  "Points": 1.117,
-  "Rebounds": 1.2042,
-  "Assists": 1.1721,
-  "3PM": 1.1126,
-  "PRA": 0.9939
+  "Points": 1.1235,
+  "Rebounds": 1.206,
+  "Assists": 1.1669,
+  "3PM": 1.1169,
+  "PRA": 0.9959
  },
  "markets": {
   "Points": {
-   "props": 1641,
-   "projection_fix": 1.025,
-   "range_fix": 1.138,
-   "over_rate": 0.496,
+   "props": 1691,
+   "projection_fix": 1.023,
+   "range_fix": 1.145,
+   "over_rate": 0.493,
    "market_over": 0.501
   },
   "Rebounds": {
-   "props": 1546,
-   "projection_fix": 1.036,
-   "range_fix": 1.244,
-   "over_rate": 0.471,
+   "props": 1595,
+   "projection_fix": 1.039,
+   "range_fix": 1.245,
+   "over_rate": 0.473,
    "market_over": 0.493
   },
   "Assists": {
-   "props": 1255,
-   "projection_fix": 1.06,
-   "range_fix": 1.213,
-   "over_rate": 0.531,
-   "market_over": 0.497
+   "props": 1294,
+   "projection_fix": 1.056,
+   "range_fix": 1.206,
+   "over_rate": 0.529,
+   "market_over": 0.498
   },
   "3PM": {
-   "props": 1311,
-   "projection_fix": 1.019,
-   "range_fix": 1.138,
-   "over_rate": 0.485,
+   "props": 1350,
+   "projection_fix": 1.014,
+   "range_fix": 1.143,
+   "over_rate": 0.482,
    "market_over": 0.487
   },
   "PRA": {
-   "props": 1343,
-   "projection_fix": 1.026,
-   "range_fix": 0.993,
-   "over_rate": 0.5,
+   "props": 1386,
+   "projection_fix": 1.024,
+   "range_fix": 0.995,
+   "over_rate": 0.496,
    "market_over": 0.501
   }
  },
  "score": {
-  "market_only": -0.6858,
-  "old_settings": -0.6874,
-  "new_settings": -0.6854
+  "market_only": -0.6859,
+  "old_settings": -0.6875,
+  "new_settings": -0.6856
  }
 }
