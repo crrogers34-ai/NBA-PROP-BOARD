@@ -1,63 +1,63 @@
 {
- "generated": "2026-12-09T02:53:13+00:00",
- "props_graded": 7316,
- "weight": 0.159,
- "weight_best_fit": 0.15000000000000002,
+ "generated": "2026-12-10T07:05:55+00:00",
+ "props_graded": 7456,
+ "weight": 0.117,
+ "weight_best_fit": 0.1,
  "proj_error": 0.12,
  "bias": {
-  "Points": 1.0195,
-  "Rebounds": 1.033,
-  "Assists": 1.0455,
-  "3PM": 1.0118,
-  "PRA": 1.0196
+  "Points": 1.0183,
+  "Rebounds": 1.0333,
+  "Assists": 1.0428,
+  "3PM": 1.0121,
+  "PRA": 1.0187
  },
  "scale": {
-  "Points": 1.1235,
-  "Rebounds": 1.206,
-  "Assists": 1.1669,
-  "3PM": 1.1169,
-  "PRA": 0.9959
+  "Points": 1.1196,
+  "Rebounds": 1.2102,
+  "Assists": 1.1696,
+  "3PM": 1.1175,
+  "PRA": 0.9967
  },
  "markets": {
   "Points": {
-   "props": 1691,
-   "projection_fix": 1.023,
-   "range_fix": 1.145,
-   "over_rate": 0.493,
+   "props": 1721,
+   "projection_fix": 1.021,
+   "range_fix": 1.14,
+   "over_rate": 0.492,
    "market_over": 0.501
   },
   "Rebounds": {
-   "props": 1595,
+   "props": 1624,
    "projection_fix": 1.039,
-   "range_fix": 1.245,
-   "over_rate": 0.473,
+   "range_fix": 1.249,
+   "over_rate": 0.474,
    "market_over": 0.493
   },
   "Assists": {
-   "props": 1294,
-   "projection_fix": 1.056,
-   "range_fix": 1.206,
-   "over_rate": 0.529,
+   "props": 1317,
+   "projection_fix": 1.053,
+   "range_fix": 1.208,
+   "over_rate": 0.527,
    "market_over": 0.498
   },
   "3PM": {
-   "props": 1350,
-   "projection_fix": 1.014,
+   "props": 1378,
+   "projection_fix": 1.015,
    "range_fix": 1.143,
-   "over_rate": 0.482,
+   "over_rate": 0.481,
    "market_over": 0.487
   },
   "PRA": {
-   "props": 1386,
-   "projection_fix": 1.024,
-   "range_fix": 0.995,
-   "over_rate": 0.496,
+   "props": 1416,
+   "projection_fix": 1.023,
+   "range_fix": 0.996,
+   "over_rate": 0.495,
    "market_over": 0.501
   }
  },
  "score": {
-  "market_only": -0.6859,
-  "old_settings": -0.6875,
-  "new_settings": -0.6856
+  "market_only": -0.6861,
+  "old_settings": -0.6879,
+  "new_settings": -0.6858
  }
 }
