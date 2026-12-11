@@ -78,6 +78,34 @@ def fit_bench_share(R):
             return
 
 
+def fit_capped(R):
+    """Too many minutes: cut in proportion to minutes, but no player loses more than 20% of his
+    projection; whatever is left comes off the lowest-minute players. Too few: as before."""
+    for _ in range(20):
+        tot = sum(p["min"] for p in R)
+        gap = tot - B.TEAM_MINUTES
+        if abs(gap) < 0.5:
+            return
+        if gap < 0:
+            B.fit_minutes(R)
+            return
+        for p in R:
+            p.setdefault("_m0", p["min"])
+        room = {id(p): max(0.0, p["min"] - 0.8 * p["_m0"]) for p in R}
+        W = sum(room.values())
+        if W <= 0.5:
+            # everyone at the cap: drop the rest from the lowest-minute players
+            for p in sorted(R, key=lambda p: p["min"]):
+                take = min(p["min"], gap)
+                p["min"] -= take
+                gap -= take
+                if gap <= 0:
+                    return
+            return
+        for p in R:
+            p["min"] -= min(room[id(p)], gap * room[id(p)] / W)
+
+
 VARIANTS = {
     # name: (use play rate, fit function)
     "old": (False, fit_old),
@@ -85,6 +113,8 @@ VARIANTS = {
     "play_rate+prop_fit": (True, fit_prop),
     "prop_fit": (False, fit_prop),
     "play_rate+bench_share": (True, fit_bench_share),
+    "capped": (False, fit_capped),
+    "play_rate+capped": (True, fit_capped),
 }
 
 
@@ -180,10 +210,12 @@ def main():
                     if not a:
                         continue
                     err = p["min"] - a["MIN"]
-                    tier = "starter" if p["n"] in starters else ("bench 18+" if a["MIN"] >= 18 else "bench <18")
+                    recent5 = [g["MIN"] for g in sorted((g for g in cur if g["pid"] == p["pid"] and g["date"] < d and g["MIN"] > 0), key=lambda g: g["date"])[-5:]]
+                    r5 = statistics.fmean(recent5) if recent5 else 0
+                    tier = "starter" if p["n"] in pre_starters else ("bench 15+ recent" if r5 >= 15 else "bench <15 recent")
                     res[(v, "all")].append(err)
                     res[(v, tier)].append(err)
-                    if p["pos"] in ("C", "F") and p["n"] not in starters and big_out:
+                    if p["pos"] in ("C", "F") and p["n"] not in pre_starters and big_out:
                         res[(v, "bench F/C, teammate out")].append(err)
                     if v == "old" or v == "play_rate":
                         if p["n"] == "Goga Bitadze" and d >= "2026-12-01":
@@ -191,7 +223,7 @@ def main():
                                            "pr": round(p.get("pr", 1), 2), "outs": sorted(outs)})
         D += timedelta(days=1)
     out = {}
-    tiers = ["all", "starter", "bench 18+", "bench <18", "bench F/C, teammate out"]
+    tiers = ["all", "starter", "bench 15+ recent", "bench <15 recent", "bench F/C, teammate out"]
     print(f"{'variant':24} " + " ".join(f"{t:>26}" for t in tiers))
     for v in VARIANTS:
         row = {}
