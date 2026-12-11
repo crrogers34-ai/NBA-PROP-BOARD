@@ -139,22 +139,27 @@ h+='<div class="ma-hd"><h2>'+esc(n)+(P.inj?' <span class="tg">'+esc(P.inj)+'</sp
 +'<p class="tm">'+P.t+(pos?' '+POSN[pos].replace(/s$/,""):'')+' vs '+P.o+(r0.when?' \u00b7 '+esc(r0.when):'')+(started?' \u00b7 <b>game started</b>':'')+' \u00b7 projected '+P.min.toFixed(0)+' min'+(P.start?' as a starter':' off the bench')+'</p>'
 +(S.gp?'<p class="tm">Season: '+S.p+' pts, '+S.r+' reb, '+S.a+' ast, '+S.t+' 3PM in '+S.min+' min ('+S.gp+' games)</p>':'')+'</div>';
 /* Tonight's lines */
-h+='<h3 class="ma-h">Tonight\'s lines</h3><div class="tw"><table class="ma-t"><thead><tr><th>Market</th><th>Line</th><th>Best over</th><th>Best under</th><th>Our proj</th><th>Our lean</th><th>Last 5</th><th>Last 10</th><th>Last 15</th><th>'+P.o+' rank'+(pos?' vs '+POSN[pos]:'')+'</th></tr></thead><tbody>';
+var cards='';
+h+='<h3 class="ma-h">Tonight\'s lines</h3><div class="tw ma-wide"><table class="ma-t"><thead><tr><th>Market</th><th>Line</th><th>Best over</th><th>Best under</th><th>Our proj</th><th>Our lean</th><th>Last 5</th><th>Last 10</th><th>Last 15</th><th>'+P.o+' rank'+(pos?' vs '+POSN[pos]:'')+'</th></tr></thead><tbody>';
 MKS.forEach(function(m){var r=rows.filter(function(x){return x.m===m})[0];if(!r)return;
 var line=mode(r.bs.map(function(b){return b.line})),at=r.bs.filter(function(b){return b.line===line});
 var bo=at.reduce(function(a,b){return!a||b.ov>a.ov?b:a},null),bu=at.reduce(function(a,b){return!a||b.un>a.un?b:a},null);
 var dr=D&&pos&&D.pos[pos]&&D.pos[pos][m]?D.pos[pos][m].rank:(D&&D.stats[m]?D.stats[m].rank:null);
 h+='<tr><td>'+m+(r.play?' <span class="tg up">Play</span>':'')+'</td><td class="num">'+line+'</td><td class="num">'+fo(bo.ov)+' <small>'+bo.bk+'</small></td><td class="num">'+fo(bu.un)+' <small>'+bu.bk+'</small></td>'
-+'<td class="num">'+r.proj+'</td><td class="num '+(r.side==="Over"?"ov":"un")+'">'+r.side+' '+r.line+' <small>'+(r.e>=0?'+':'')+r.e.toFixed(1)+'%</small></td>'
-+'<td class="num">'+hit(P.games,m,line,5)+'</td><td class="num">'+hit(P.games,m,line,10)+'</td><td class="num">'+hit(P.games,m,line,15)+'</td><td>'+(dr?rk(dr):'\u2013')+'</td></tr>'});
-h+='</tbody></table></div><p class="tm ma-n">The Last 5, 10 and 15 columns count the games he went over tonight\'s line. Rank 1 means the defense allows the most, the best matchup for an Over.</p>';
++'<td class="num">'+r.proj+'</td><td class="num '+(r.side==="Over"?"ov":"un")+'">'+r.side+' '+r.line+' <small>'+r.bk+' '+(r.e>=0?'+':'')+r.e.toFixed(1)+'%</small></td>'
++'<td class="num">'+hit(P.games,m,line,5)+'</td><td class="num">'+hit(P.games,m,line,10)+'</td><td class="num">'+hit(P.games,m,line,15)+'</td><td>'+(dr?rk(dr):'\u2013')+'</td></tr>';
+cards+='<div class="ma-c"><div class="ma-c1"><b>'+m+' '+line+'</b>'+(r.play?' <span class="tg up">Play</span>':'')+'<span class="num '+(r.side==="Over"?"ov":"un")+'">'+r.side+' '+r.line+' <small>'+r.bk+' '+(r.e>=0?'+':'')+r.e.toFixed(1)+'%</small></span></div>'
++'<div class="tm">Proj '+r.proj+' \u00b7 Over '+fo(bo.ov)+' '+bo.bk+' \u00b7 Under '+fo(bu.un)+' '+bu.bk+'</div>'
++'<div class="tm">Over the line: last 5 '+hit(P.games,m,line,5)+' \u00b7 last 10 '+hit(P.games,m,line,10)+' \u00b7 last 15 '+hit(P.games,m,line,15)+'</div>'
++(dr?'<div class="tm">'+P.o+' vs '+(pos?POSN[pos]:'the league')+': '+rk(dr)+'</div>':'')+'</div>'});
+h+='</tbody></table></div><div class="ma-cards">'+cards+'</div><p class="tm ma-n">The Last 5, 10 and 15 columns count the games he went over tonight\'s line. Rank 1 means the defense allows the most, the best matchup for an Over.</p>';
 /* The opposing defense */
 if(D){h+='<h3 class="ma-h">'+P.o+' defense</h3><p class="tm">'+P.o+' plays at '+(D.pace*100).toFixed(0)+'% of league pace (#'+D.pace_rank+' fastest of 30)'+(D.pace_rank<=10?', so more possessions than usual.':D.pace_rank>=21?', so fewer possessions than usual.':'.')+'</p>'
-+'<div class="tw"><table class="ma-t"><thead><tr><th>Stat</th><th>Allowed per game</th><th>Vs. league</th><th>Rank</th>'+(pos?'<th>To '+POSN[pos]+' (per 36)</th><th>Rank vs '+POSN[pos]+'</th>':'')+'</tr></thead><tbody>';
++'<div class="tw"><table class="ma-t"><thead><tr><th>Stat</th><th class="ma-x">Allowed per game</th><th>Vs. league</th><th>Rank</th>'+(pos?'<th class="ma-x">To '+POSN[pos]+' (per 36)</th><th>Rank vs '+POSN[pos]+'</th>':'')+'</tr></thead><tbody>';
 MKS.forEach(function(m){var st=D.stats[m];if(!st)return;var pp=pos&&D.pos[pos]?D.pos[pos][m]:null,pct=(st.f-1)*100;
-h+='<tr><td>'+m+'</td><td class="num">'+(D.allowed_pg[m]!=null?D.allowed_pg[m]:'\u2013')+'</td><td class="num '+(pct>=0?'pos':'neg')+'">'+(pct>=0?'+':'')+pct.toFixed(1)+'%</td><td>'+rk(st.rank)+'</td>'
-+(pos?'<td class="num">'+(pp&&pp.per36!=null?pp.per36:'\u2013')+'</td><td>'+(pp?rk(pp.rank):'\u2013')+'</td>':'')+'</tr>'});
-h+='</tbody></table></div><p class="tm ma-n">Vs. league is the opponent factor our projections use, built from this season and last. Per 36 is what '+P.o+' has allowed to '+(pos?POSN[pos]:'each position')+' per 36 minutes this season.</p>'}
+h+='<tr><td>'+m+'</td><td class="num ma-x">'+(D.allowed_pg[m]!=null?D.allowed_pg[m]:'\u2013')+'</td><td class="num '+(pct>=0?'pos':'neg')+'">'+(pct>=0?'+':'')+pct.toFixed(1)+'%</td><td>'+rk(st.rank)+'</td>'
++(pos?'<td class="num ma-x">'+(pp&&pp.per36!=null?pp.per36:'\u2013')+'</td><td>'+(pp?rk(pp.rank):'\u2013')+'</td>':'')+'</tr>'});
+h+='</tbody></table></div><p class="tm ma-n">Vs. league is the opponent factor our projections use, built from this season and last.<span class="ma-x"> Per 36 is what '+P.o+' has allowed to '+(pos?POSN[pos]:'each position')+' per 36 minutes this season.</span></p>'}
 /* Game log with tonight's lines */
 var LN={};rows.forEach(function(r){LN[r.m]=mode(r.bs.map(function(b){return b.line}))});
 function glog(G){return'<div class="tw"><table class="ma-t"><thead><tr><th>Date</th><th>Opp</th><th>Min</th>'+["Points","Rebounds","Assists","3PM","PRA"].map(function(m){return'<th>'+SHORT[m]+(LN[m]!=null?' <small>'+LN[m]+'</small>':'')+'</th>'}).join("")+'</tr></thead><tbody>'

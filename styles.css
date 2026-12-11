@@ -165,3 +165,16 @@ details{margin-top:4px}
 .ma-b{color:var(--neg)}.ma-b small{color:var(--neg)}
 td.ma-o{color:var(--pos);font-weight:600}
 td.ma-u{color:var(--neg)}
+.ma-cards{display:none}
+.ma-c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.ma-c1{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px}
+.ma-c .tm{margin:2px 0}
+@media (max-width:640px){
+.ma-wide{display:none}.ma-cards{display:block}
+.ma-x{display:none}
+.tw table.ma-t{min-width:0;width:100%}
+.ma-t td,.ma-t th{padding:7px 5px;font-size:13px}
+.ma-t th small{display:block}
+.ma-t td.num{font-size:15px}
+.ma-rk small{display:block;margin-left:0}
+}
