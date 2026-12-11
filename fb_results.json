@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-11T06:47:54+00:00",
+ "generated": "2026-12-11T10:37:19+00:00",
  "games": 144,
- "pending": 0,
+ "pending": 1,
  "avg_chance_actual": 0.0975,
  "avg_book_chance_actual": 0.1054,
  "book_games": 134,
@@ -106,7 +106,7 @@
    "n": "Yves Missi",
    "t": "NOP",
    "how": "Dunk",
-   "p": 0.0,
+   "p": 0,
    "rank": null,
    "p_book": 0.0716
   },
@@ -148,7 +148,7 @@
    "how": "Layup",
    "p": 0.0755,
    "rank": 9,
-   "p_book": 0.0
+   "p_book": 0
   },
   {
    "date": "2026-12-10",
