@@ -106,6 +106,8 @@ def fit_capped(R):
             p["min"] -= min(room[id(p)], gap * room[id(p)] / W)
 
 
+OPTS = {}   # variant -> {"decay": minutes decay, "ret": cap players just back from injury}
+
 VARIANTS = {
     # name: (use play rate, fit function)
     "old": (False, fit_old),
@@ -113,9 +115,18 @@ VARIANTS = {
     "play_rate+prop_fit": (True, fit_prop),
     "prop_fit": (False, fit_prop),
     "play_rate+bench_share": (True, fit_bench_share),
-    "capped": (False, fit_capped),
-    "play_rate+capped": (True, fit_capped),
+    "decay.75": (False, fit_old),
+    "decay.70": (False, fit_old),
+    "return_cap": (False, fit_old),
+    "decay.75+return_cap": (False, fit_old),
+    "decay.70+return_cap": (False, fit_old),
+    "decay.70+return_cap+play_rate": (True, fit_old),
 }
+OPTS.update({"decay.75": {"decay": .75}, "decay.70": {"decay": .70}, "return_cap": {"ret": True},
+             "decay.75+return_cap": {"decay": .75, "ret": True}, "decay.70+return_cap": {"decay": .70, "ret": True},
+             "decay.70+return_cap+play_rate": {"decay": .70, "ret": True}})
+for _v in ("prop_fit", "play_rate+prop_fit", "play_rate+bench_share"):
+    VARIANTS.pop(_v)
 
 
 def minutes_for(cur_logs, prev_logs, team, D, outs_names, starters, variant):
@@ -152,7 +163,8 @@ def minutes_for(cur_logs, prev_logs, team, D, outs_names, starters, variant):
             continue
         moved = bool(prev) and prev[0]["team"] != team
         k_min = B.MIN_PRIOR_K / 2 if moved else B.MIN_PRIOR_K
-        ws = B.weights(B.RECENT_N)
+        o = OPTS.get(variant, {})
+        ws = [o.get("decay", B.DECAY) ** k for k in range(B.RECENT_N)]
         rc = cur[:B.RECENT_N]
         min_cur = B.wavg([g["MIN"] for g in rc], ws)
         pr_ = prev[:25]
@@ -163,6 +175,17 @@ def minutes_for(cur_logs, prev_logs, team, D, outs_names, starters, variant):
             if avg3 >= 8:
                 ch = cur[0]["MIN"] / avg3 - 1
                 mins *= 1 + max(-B.ROLE_CAP, min(B.ROLE_CAP, 0.3 * ch))
+        if o.get("ret"):
+            # Just back from a long absence (5+ team games missed): until he has 4 games back,
+            # project at most 1.3x his average since returning.
+            back = 99
+            for i, g in enumerate(cur):
+                lo = cur[i + 1]["date"] if i + 1 < len(cur) else ""
+                if sum(1 for dd, _g in tg if lo < dd < g["date"]) >= 5:
+                    back = i + 1
+                    break
+            if back <= 3:
+                mins = min(mins, 1.3 * statistics.fmean(g["MIN"] for g in cur[:back]))
         pos = B.pos_group(next((g.get("POS") for g in cur + prev if g.get("POS")), ""))
         if name in outs_names:
             outs.append({"t": team, "n": name, "min": mins, "pos": pos})
