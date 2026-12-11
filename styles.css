@@ -150,3 +150,18 @@ details{margin-top:4px}
 .l5 svg{max-width:420px}.l5 p b{color:var(--ink)}
 .dtin{position:sticky;left:10px;max-width:calc(100vw - 56px)}
 .dt .bk td,.dt .bk th{white-space:nowrap}
+
+/* Matchup analyzer (Prop Board tab) */
+.ma-hd{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:4px 0 6px}
+.ma-hd h2{font-family:var(--display);font-size:30px;line-height:1.05;margin:0 0 6px}
+.ma-hd .tm{margin:2px 0}
+.ma-h{font-family:var(--display);font-size:22px;margin:22px 0 8px}
+.ma-t small{color:var(--mute);font-size:12px;font-weight:400}
+.ma-t td,.ma-t th{white-space:nowrap}
+.ma-n{margin-top:6px}
+.ma-rk{font-variant-numeric:tabular-nums;font-weight:600}
+.ma-rk small{margin-left:6px;font-weight:400}
+.ma-g{color:var(--pos)}.ma-g small{color:var(--pos)}
+.ma-b{color:var(--neg)}.ma-b small{color:var(--neg)}
+td.ma-o{color:var(--pos);font-weight:600}
+td.ma-u{color:var(--neg)}

@@ -13,9 +13,9 @@
 <aside class="side" id="side" aria-label="Main menu"><nav><a href="index.html">Home</a><a href="prop-board.html" aria-current="page">Prop Board</a><a href="most-probable.html">Most Probable</a><a href="parlay-builder.html">Parlay Builder</a><a href="first-basket.html">First Basket</a><a href="rest-travel.html">Rest &amp; Travel</a><a href="about.html">About</a><a href="pricing.html">Pricing</a></nav></aside>
 <div class="wrap">
 <h1>Prop Board</h1>
-<p class="sub">Our chance vs. book odds. Tap a prop to compare books. The tracker tab shows closing line value.</p>
+<p class="sub">Our chance vs. book odds. Tap a prop to compare books. The Matchup Analyzer tab breaks down any player's lines and tonight's opposing defense.</p>
 <p class="note" id="nt">Sample data. Players, projections, and odds are made up to demo the layout. The live board loads automatically after each update.</p>
-<div class="tabs" role="tablist"><button role="tab" id="t1" aria-selected="true">Board</button><button role="tab" id="t2" aria-selected="false">CLV tracker</button></div>
+<div class="tabs" role="tablist"><button role="tab" id="t1" aria-selected="true">Board</button><button role="tab" id="t2" aria-selected="false">Matchup analyzer</button></div>
 <div id="bd"><div class="ctl">
 <label>Market <select id="mk"><option value="all">All markets</option></select></label>
 <label>Game <select id="gm"><option value="all">All games</option></select></label>
@@ -26,7 +26,10 @@
 <div class="tw"><table><thead><tr>
 <th>Player</th><th>Prop</th><th>Pick</th><th>Odds</th><th>Proj</th><th>Our %</th><th>Edge</th>
 </tr></thead><tbody id="tb"></tbody></table></div></div>
-<div id="ck" hidden></div>
+<div id="ma" hidden><div class="ctl">
+<label>Game <select id="mg"><option value="all">All games</option></select></label>
+<label>Player <select id="mp"></select></label>
+</div><div id="mo"><p class="note">Loading tonight's matchups...</p></div></div>
 <p class="sub fine">For entertainment and information only. Not financial advice, and no outcome is guaranteed. 21+ where legal. If you or someone you know has a gambling problem, call 1-800-GAMBLER.</p>
 </div>
 <script src="sim.js"></script>
@@ -87,8 +90,8 @@ s+='<line x1="0" x2="'+W+'" y1="'+y(r.line).toFixed(1)+'" y2="'+y(r.line).toFixe
 var ov=L.filter(function(g){return g.v>r.line}).length,un=L.filter(function(g){return g.v<r.line}).length,avg=L.reduce(function(a,g){return a+g.v},0)/L.length;
 return'<div class="l5"><div class="l5h">Last '+L.length+' games</div>'+s+'<p>Over '+r.line+' in <b>'+ov+' of '+L.length+'</b>'+(un+ov<L.length?" (one push)":"")+' \u00b7 average '+avg.toFixed(1)+' '+({"3PM":"threes made","PRA":"PRA"}[r.m]||r.m.toLowerCase())+'. Green bars cleared the line; red bars fell short.</p></div>'}
 function bt(r){
-return '<div style="overflow-x:auto"><table class="bk"><thead><tr><th>Book</th><th>Line</th><th>Over</th><th>Under</th><th>Edge</th><th></th></tr></thead><tbody>'+r.bs.map(function(b,i){
-return '<tr'+(b.bk===r.bk?' class="best"':'')+'><td>'+b.bk+'</td><td>'+b.line+'</td><td>'+fo(b.ov)+'</td><td>'+fo(b.un)+'</td><td class="'+(b.e>=0?'pos':'neg')+'">'+(b.e>=0?'+':'')+b.e.toFixed(1)+'% '+b.side+'</td><td><button class="lg" data-k="'+r.n+'|'+r.m+'" data-b="'+i+'">Log</button></td></tr>'}).join('')+'</tbody></table></div>'}
+return '<div style="overflow-x:auto"><table class="bk"><thead><tr><th>Book</th><th>Line</th><th>Over</th><th>Under</th><th>Edge</th></tr></thead><tbody>'+r.bs.map(function(b,i){
+return '<tr'+(b.bk===r.bk?' class="best"':'')+'><td>'+b.bk+'</td><td>'+b.line+'</td><td>'+fo(b.ov)+'</td><td>'+fo(b.un)+'</td><td class="'+(b.e>=0?'pos':'neg')+'">'+(b.e>=0?'+':'')+b.e.toFixed(1)+'% '+b.side+'</td></tr>'}).join('')+'</tbody></table></div>'}
 function draw(){
 var m=mk.value,g=gm.value,pl=sh.value==="plays",min=parseFloat(me.value);mv.textContent=min.toFixed(1)+"%";document.getElementById("mel").hidden=pl;
 var hid=R.filter(live).length,lv=document.getElementById("lv");lv.hidden=!hid;lv.textContent=hid+" props are hidden because their games have tipped off. Lines move once a game is live, so pregame projections would show misleading edges.";
@@ -101,42 +104,78 @@ var k=r.n+'|'+r.m,s='<tr class="r" tabindex="0" data-k="'+k+'"><td><div class="n
 +'<td class="num">'+fo(r.odds)+'</td><td class="num">'+r.proj+'</td>'
 +'<td class="num">'+(r.p*100).toFixed(1)+'%</td>'
 +'<td><div class="eb"><span class="num">'+(r.e>=0?'+':'')+r.e.toFixed(1)+'%</span><i style="width:'+Math.max(0,Math.min(r.e*7,70))+'px"></i></div></td></tr>';
-if(open===k)s+='<tr class="dt"><td colspan="7"><div class="dtin"><div class="dtw"><div class="l5"><div class="l5h">Projected range</div>'+chart(r)+'</div>'+last5(r)+'</div>'+bt(r)+'<p>Blending the projection with the book\'s no-vig price gives '+r.side+' '+r.line+' a '+(r.p*100).toFixed(1)+'% chance. The book prices it at '+(imp(r.odds)*100).toFixed(1)+'%. Shopping across books adds '+r.gain.toFixed(1)+' points of edge over the worst price.</p></div></td></tr>';
+if(open===k)s+='<tr class="dt"><td colspan="7"><div class="dtin"><div class="dtw"><div class="l5"><div class="l5h">Projected range</div>'+chart(r)+'</div>'+last5(r)+'</div>'+bt(r)+'<p>Blending the projection with the book\'s no-vig price gives '+r.side+' '+r.line+' a '+(r.p*100).toFixed(1)+'% chance. The book prices it at '+(imp(r.odds)*100).toFixed(1)+'%. Shopping across books adds '+r.gain.toFixed(1)+' points of edge over the worst price.</p><p><a href="#" class="toma" data-n="'+r.n+'">See '+r.n+'\'s full matchup</a></p></div></td></tr>';
 return s}).join("")}
-tb.addEventListener("click",function(e){var lb=e.target.closest(".lg");if(lb){logBet(lb);return}var tr=e.target.closest("tr.r");if(!tr)return;
+tb.addEventListener("click",function(e){var lk=e.target.closest(".toma");if(lk){e.preventDefault();showPlayer(lk.getAttribute("data-n"));return}var tr=e.target.closest("tr.r");if(!tr)return;
 var k=tr.getAttribute("data-k");open=open===k?null:k;draw()});
 tb.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){var tr=e.target.closest("tr.r");if(tr){e.preventDefault();tr.click()}}});
 mk.onchange=me.oninput=sh.onchange=function(){open=null;draw()};
 gm.onchange=function(){want=gm.value;open=null;setUrl();draw()};
-var BETS=[];try{BETS=JSON.parse(localStorage.getItem("nba_bets")||"[]")}catch(e){}
-function sv(){try{localStorage.setItem("nba_bets",JSON.stringify(BETS))}catch(e){}}
-function num(v){var n=parseFloat(v);return isNaN(n)?null:n}
-function clvOf(b){var co=num(b.co),cu=num(b.cu),cl=num(b.cl);if(co===null||cu===null||Math.abs(co)<100||Math.abs(cu)<100)return null;
-if(cl!==null&&cl!==b.line)return"moved";
-var io=imp(co),iu=imp(cu),f=(b.side==="Over"?io:iu)/(io+iu);return(f-imp(b.odds))*100}
-function logBet(btn){var r=R.filter(function(x){return x.n+"|"+x.m===btn.getAttribute("data-k")})[0];if(!r)return;
-var b=r.bs[+btn.getAttribute("data-b")];BETS.push({id:Date.now(),n:r.n,m:r.m,side:b.side,line:b.line,odds:b.odds,bk:b.bk});sv();ck();btn.textContent="Logged";btn.disabled=true}
-function ck(){
-var rs=BETS.map(function(b){return{b:b,c:clvOf(b)}}),ok=rs.filter(function(r){return typeof r.c==="number"}),avg=ok.reduce(function(a,r){return a+r.c},0)/(ok.length||1),w=ok.filter(function(r){return r.c>0}).length,h="";
-h+='<div class="sum"><div><span class="num">'+BETS.length+'</span>bets logged</div><div><span class="num '+(avg>=0?"pos":"neg")+'">'+(ok.length?(avg>=0?"+":"")+avg.toFixed(1)+"%":"-")+'</span>average CLV</div><div><span class="num">'+(ok.length?Math.round(w/ok.length*100)+"%":"-")+'</span>beat the close</div></div>';
-if(!BETS.length)h+='<p class="note">No bets logged yet. Open a prop on the Prop Board and tap Log next to the book you bet at.</p>';
-else h+='<div class="tw"><table><thead><tr><th>Bet</th><th>Odds</th><th>Close line</th><th>Close over</th><th>Close under</th><th>CLV</th><th></th></tr></thead><tbody>'+rs.map(function(r){var b=r.b,c=r.c;
-return'<tr><td><div class="nm">'+b.n+'</div><div class="tm">'+b.m+' '+b.side+' '+b.line+' @ '+b.bk+'</div></td><td class="num">'+fo(b.odds)+'</td>'
-+["cl","co","cu"].map(function(f){return'<td><input class="ci" id="ci-'+b.id+'-'+f+'" inputmode="decimal" data-id="'+b.id+'" data-f="'+f+'" value="'+(b[f]==null?"":b[f])+'" placeholder="'+(f==="cl"?b.line:"-110")+'"></td>'}).join("")
-+'<td class="num '+(typeof c==="number"?(c>=0?"pos":"neg"):"")+'">'+(typeof c==="number"?(c>=0?"+":"")+c.toFixed(1)+"%":c==="moved"?"Line moved":"Pending")+'</td><td><button class="lg" data-del="'+b.id+'" aria-label="Delete bet">x</button></td></tr>'}).join("")+'</tbody></table></div>';
-h+='<p class="sub" style="margin-top:10px">Right before tip-off, enter the closing over and under odds from the same book. CLV compares your price with the no-vig closing price. If the line moved, CLV is skipped. Bets are saved in this browser only.</p>';
-document.getElementById("ck").innerHTML=h}
-document.getElementById("ck").addEventListener("change",function(e){var i=e.target;if(!i.classList.contains("ci"))return;
-BETS.forEach(function(b){if(String(b.id)===i.getAttribute("data-id"))b[i.getAttribute("data-f")]=i.value===""?null:i.value});sv();ck()});
-document.getElementById("ck").addEventListener("click",function(e){var d=e.target.closest("[data-del]");if(!d)return;
-BETS=BETS.filter(function(b){return String(b.id)!==d.getAttribute("data-del")});sv();ck()});
-function tab(n){var ids=["bd","ck"],ts=["t1","t2"];ids.forEach(function(d,i){document.getElementById(d).hidden=i!==n;document.getElementById(ts[i]).setAttribute("aria-selected",i===n)})}
+/* ---------- Matchup analyzer: one player's lines tonight against the opposing defense ---------- */
+var MU=null,mg=document.getElementById("mg"),mp=document.getElementById("mp"),mo=document.getElementById("mo"),wantP=null;
+try{wantP=new URLSearchParams(location.search).get("player")}catch(e){}
+var MKS=["Points","Rebounds","Assists","PRA","3PM"],SHORT={Points:"PTS",Rebounds:"REB",Assists:"AST",PRA:"PRA","3PM":"3PM"};
+var POSN={G:"guards",F:"forwards",C:"centers"};
+function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function stat(g,m){return m==="Points"?g.p:m==="Rebounds"?g.r:m==="Assists"?g.a:m==="3PM"?g.t:g.p+g.r+g.a}
+/* Rank 1 = the defense allows the most of that stat: the best matchup for an Over. */
+function tier(rank){return rank<=10?{c:"ma-g",t:"Favorable"}:rank>=21?{c:"ma-b",t:"Tough"}:{c:"",t:"Neutral"}}
+function rk(rank){var x=tier(rank);return'<span class="ma-rk '+x.c+'">#'+rank+'<small>'+x.t+'</small></span>'}
+function hit(G,m,line,n){var L=G.slice(0,n);if(!L.length)return"\u2013";var o=L.filter(function(g){return stat(g,m)>line}).length;return o+"/"+L.length}
+function mode(a){var c={},b=null;a.forEach(function(v){c[v]=(c[v]||0)+1;if(b===null||c[v]>c[b])b=v});return b}
+function maPlayers(){if(!MU)return[];var seen={},L=[];R.forEach(function(r){if(MU.players[r.n]&&!seen[r.n]){seen[r.n]=1;L.push({n:r.n,g:r.g,k:tip(r),t:r.t,min:MU.players[r.n].min})}});
+return L.sort(function(a,b){return a.k-b.k||(a.g<b.g?-1:a.g>b.g?1:0)||(a.t<b.t?-1:a.t>b.t?1:0)||b.min-a.min})}
+function maFill(keep){var L=maPlayers(),gs=[],seen={};L.forEach(function(x){if(!seen[x.g]){seen[x.g]=1;gs.push(x.g)}});
+var gv=mg.value;mg.innerHTML='<option value="all">All games</option>'+gs.map(function(g){return'<option value="'+esc(g)+'">'+esc(g.replace("@"," @ "))+'</option>'}).join("");mg.value=seen[gv]?gv:"all";
+var sel=L.filter(function(x){return mg.value==="all"||x.g===mg.value});
+mp.innerHTML=sel.map(function(x){return'<option value="'+esc(x.n)+'">'+esc(x.n)+' ('+x.t+')</option>'}).join("");
+var k=keep||wantP;if(k&&sel.some(function(x){return x.n===k}))mp.value=k}
+function maDraw(){
+if(!MU){mo.innerHTML='<p class="note">The Matchup Analyzer uses tonight\'s live data, which loads for members after each update.</p>';return}
+var n=mp.value,P=MU.players[n];if(!P){mo.innerHTML='<p class="note">No players with props for this game yet.</p>';return}
+var D=MU.defense[P.o]||null,pos=P.pos||"",rows=R.filter(function(r){return r.n===n}),h="";
+var S=P.season,started=rows.some(live),r0=rows[0]||{};
+h+='<div class="ma-hd"><h2>'+esc(n)+(P.inj?' <span class="tg">'+esc(P.inj)+'</span>':'')+(P.role?' <span class="tg '+(P.role==="Role up"?"up":"dn")+'">'+esc(P.role)+'</span>':'')+'</h2>'
++'<p class="tm">'+P.t+(pos?' '+POSN[pos].replace(/s$/,""):'')+' vs '+P.o+(r0.when?' \u00b7 '+esc(r0.when):'')+(started?' \u00b7 <b>game started</b>':'')+' \u00b7 projected '+P.min.toFixed(0)+' min'+(P.start?' as a starter':' off the bench')+'</p>'
++(S.gp?'<p class="tm">Season: '+S.p+' pts, '+S.r+' reb, '+S.a+' ast, '+S.t+' 3PM in '+S.min+' min ('+S.gp+' games)</p>':'')+'</div>';
+/* Tonight's lines */
+h+='<h3 class="ma-h">Tonight\'s lines</h3><div class="tw"><table class="ma-t"><thead><tr><th>Market</th><th>Line</th><th>Best over</th><th>Best under</th><th>Our proj</th><th>Our lean</th><th>Last 5</th><th>Last 10</th><th>Last 15</th><th>'+P.o+' rank'+(pos?' vs '+POSN[pos]:'')+'</th></tr></thead><tbody>';
+MKS.forEach(function(m){var r=rows.filter(function(x){return x.m===m})[0];if(!r)return;
+var line=mode(r.bs.map(function(b){return b.line})),at=r.bs.filter(function(b){return b.line===line});
+var bo=at.reduce(function(a,b){return!a||b.ov>a.ov?b:a},null),bu=at.reduce(function(a,b){return!a||b.un>a.un?b:a},null);
+var dr=D&&pos&&D.pos[pos]&&D.pos[pos][m]?D.pos[pos][m].rank:(D&&D.stats[m]?D.stats[m].rank:null);
+h+='<tr><td>'+m+(r.play?' <span class="tg up">Play</span>':'')+'</td><td class="num">'+line+'</td><td class="num">'+fo(bo.ov)+' <small>'+bo.bk+'</small></td><td class="num">'+fo(bu.un)+' <small>'+bu.bk+'</small></td>'
++'<td class="num">'+r.proj+'</td><td class="num '+(r.side==="Over"?"ov":"un")+'">'+r.side+' '+r.line+' <small>'+(r.e>=0?'+':'')+r.e.toFixed(1)+'%</small></td>'
++'<td class="num">'+hit(P.games,m,line,5)+'</td><td class="num">'+hit(P.games,m,line,10)+'</td><td class="num">'+hit(P.games,m,line,15)+'</td><td>'+(dr?rk(dr):'\u2013')+'</td></tr>'});
+h+='</tbody></table></div><p class="tm ma-n">The Last 5, 10 and 15 columns count the games he went over tonight\'s line. Rank 1 means the defense allows the most, the best matchup for an Over.</p>';
+/* The opposing defense */
+if(D){h+='<h3 class="ma-h">'+P.o+' defense</h3><p class="tm">'+P.o+' plays at '+(D.pace*100).toFixed(0)+'% of league pace (#'+D.pace_rank+' fastest of 30)'+(D.pace_rank<=10?', so more possessions than usual.':D.pace_rank>=21?', so fewer possessions than usual.':'.')+'</p>'
++'<div class="tw"><table class="ma-t"><thead><tr><th>Stat</th><th>Allowed per game</th><th>Vs. league</th><th>Rank</th>'+(pos?'<th>To '+POSN[pos]+' (per 36)</th><th>Rank vs '+POSN[pos]+'</th>':'')+'</tr></thead><tbody>';
+MKS.forEach(function(m){var st=D.stats[m];if(!st)return;var pp=pos&&D.pos[pos]?D.pos[pos][m]:null,pct=(st.f-1)*100;
+h+='<tr><td>'+m+'</td><td class="num">'+(D.allowed_pg[m]!=null?D.allowed_pg[m]:'\u2013')+'</td><td class="num '+(pct>=0?'pos':'neg')+'">'+(pct>=0?'+':'')+pct.toFixed(1)+'%</td><td>'+rk(st.rank)+'</td>'
++(pos?'<td class="num">'+(pp&&pp.per36!=null?pp.per36:'\u2013')+'</td><td>'+(pp?rk(pp.rank):'\u2013')+'</td>':'')+'</tr>'});
+h+='</tbody></table></div><p class="tm ma-n">Vs. league is the opponent factor our projections use, built from this season and last. Per 36 is what '+P.o+' has allowed to '+(pos?POSN[pos]:'each position')+' per 36 minutes this season.</p>'}
+/* Game log with tonight's lines */
+var LN={};rows.forEach(function(r){LN[r.m]=mode(r.bs.map(function(b){return b.line}))});
+function glog(G){return'<div class="tw"><table class="ma-t"><thead><tr><th>Date</th><th>Opp</th><th>Min</th>'+["Points","Rebounds","Assists","3PM","PRA"].map(function(m){return'<th>'+SHORT[m]+(LN[m]!=null?' <small>'+LN[m]+'</small>':'')+'</th>'}).join("")+'</tr></thead><tbody>'
++G.map(function(g){return'<tr><td>'+g.d.slice(5).replace("-","/")+(g.s==="last"?' <small>last season</small>':'')+'</td><td>'+(g.h?'vs ':'@ ')+g.o+'</td><td class="num">'+g.min+'</td>'+["Points","Rebounds","Assists","3PM","PRA"].map(function(m){var v=stat(g,m),l=LN[m];
+return'<td class="num'+(l==null?'':v>l?' ma-o':' ma-u')+'">'+v+'</td>'}).join("")+'</tr>'}).join("")+'</tbody></table></div>'}
+h+='<h3 class="ma-h">Last '+Math.min(10,P.games.length)+' games</h3>'+(P.games.length?glog(P.games.slice(0,10))+'<p class="tm ma-n">Tonight\'s line is under each stat. Green cleared it, red fell short.</p>':'<p class="note">No games this season yet.</p>');
+h+='<h3 class="ma-h">Against '+P.o+'</h3>'+(P.vs.length?glog(P.vs):'<p class="note">No games against '+P.o+' this season or last.</p>');
+mo.innerHTML=h}
+function showPlayer(n){tab(1);mg.value="all";maFill(n);mp.value=n;maDraw();window.scrollTo(0,0)}
+mg.onchange=function(){maFill(mp.value);maDraw()};
+mp.onchange=function(){maDraw();try{var u=new URL(location.href);u.searchParams.set("player",mp.value);history.replaceState(null,"",u)}catch(e){}};
+function tab(n){var ids=["bd","ma"],ts=["t1","t2"];ids.forEach(function(d,i){document.getElementById(d).hidden=i!==n;document.getElementById(ts[i]).setAttribute("aria-selected",i===n)})}
 document.getElementById("t1").onclick=function(){tab(0)};document.getElementById("t2").onclick=function(){tab(1)};
-ck();draw();
+draw();
+try{if(new URLSearchParams(location.search).get("tab")==="matchup"||wantP)tab(1)}catch(e){}
 setInterval(function(){fg();draw()},60000);
 get("board.json").then(function(j){if(!j)return;if(j.model_weight!=null)MW=j.model_weight;if(j.proj_error!=null)PE=j.proj_error;if(j.pick_weight!=null)PW=j.pick_weight;if(j.pick_edge!=null)PICK=j.pick_edge;if(j.min_plays!=null)MINP=j.min_plays;var P=(j.props||[]).filter(function(p){return p.books&&p.books.length});if(!P.length)return;
 R=build(P);open=null;fill();draw();
-document.getElementById("nt").textContent="Live board: "+R.length+" props. Updated "+(j.generated?new Date(j.generated).toLocaleString():"recently")+"."});
+document.getElementById("nt").textContent="Live board: "+R.length+" props. Updated "+(j.generated?new Date(j.generated).toLocaleString():"recently")+".";
+get("matchups.json").then(function(m){if(m&&m.players){MU=m;maFill(mp.value);maDraw()}else maDraw()})});
+maDraw();
 </script>
 <script src="config.js"></script><script src="auth.js" data-wall></script><script src="menu.js"></script>
 </body>

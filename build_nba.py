@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the data files for Pick & Roll Analytics (NBA).
 
-Writes board.json, probable.json, games.json, lines.json, trends.json, rest.json,
+Writes board.json, probable.json, games.json, lines.json, trends.json, rest.json, matchups.json,
 picks_log.json and results.json next to the site pages (or into --out).
 
 Data sources
@@ -735,6 +735,112 @@ def project_players(cur_logs, prev_logs, roster, slate_teams, ratings, opp_of, i
     return P
 
 
+# ---------------------------------------------------------------- matchup analyzer
+POS_NAME = {"G": "guards", "F": "forwards", "C": "centers"}
+
+
+def matchup_data(P, board, cur_logs, prev_logs, ratings, tg_cur, slate_teams):
+    """matchups.json for the Matchup Analyzer: each slate team's defense (pace, the opponent factors
+    the projections use, per-game allowed, and what it allows to guards, forwards and centers), plus
+    every player with props tonight: game log, season averages and history against tonight's opponent.
+    Ranks run 1-30 with 1 = allows the most (the best matchup for an Over)."""
+    MK = ["Points", "Rebounds", "Assists", "3PM"]
+    teams = sorted(ratings)
+    # league per-game allowed, to weight the PRA factor
+    tot = defaultdict(float)
+    ng = 0
+    for t, G in tg_cur.items():
+        for g in G:
+            ng += 1
+            for st in MK:
+                tot[st] += g["allowed"][st]
+    lg_pg = {st: tot[st] / ng if ng else 0 for st in MK}
+    wsum = lg_pg["Points"] + lg_pg["Rebounds"] + lg_pg["Assists"]
+
+    def fac(t, st):
+        d = ratings[t]["def"]
+        if st == "PRA":
+            return sum(d[s] * lg_pg[s] for s in ("Points", "Rebounds", "Assists")) / wsum if wsum else 1.0
+        return d[st]
+
+    def ranks(vals):   # {team: value} -> {team: rank}, 1 = highest
+        order = sorted(vals, key=lambda t: -vals[t])
+        return {t: i + 1 for i, t in enumerate(order)}
+
+    D = {t: {"g": ratings[t]["g"], "pace": round(ratings[t]["pace_rel"], 3), "stats": {}, "pos": {}} for t in teams}
+    pr = ranks({t: ratings[t]["pace_rel"] for t in teams})
+    for t in teams:
+        D[t]["pace_rank"] = pr[t]
+        G = tg_cur.get(t, [])
+        D[t]["allowed_pg"] = {st: round(statistics.fmean(g["allowed"][st] for g in G), 1) if G else None for st in MK}
+        if G:
+            D[t]["allowed_pg"]["PRA"] = round(sum(D[t]["allowed_pg"][s] for s in ("Points", "Rebounds", "Assists")), 1)
+    for st in MK + ["PRA"]:
+        f = {t: fac(t, st) for t in teams}
+        r = ranks(f)
+        for t in teams:
+            D[t]["stats"][st] = {"f": round(f[t], 3), "rank": r[t]}
+    # what each defense allows per 36 minutes to each position group, this season, shrunk to league
+    acc = defaultdict(lambda: defaultdict(float))
+    for g in cur_logs:
+        pg = pos_group(g.get("POS"))
+        if not pg or g["MIN"] <= 0:
+            continue
+        a = acc[(g["opp"], pg)]
+        a["MIN"] += g["MIN"]
+        for st in MK:
+            a[st] += g[COL[st]]
+        a["PRA"] += g["PTS"] + g["REB"] + g["AST"]
+    for pg in ("G", "F", "C"):
+        lgm = sum(acc[(t, pg)]["MIN"] for t in teams)
+        if not lgm:
+            continue
+        for st in MK + ["PRA"]:
+            lg = sum(acc[(t, pg)][st] for t in teams) / lgm * 36
+            f = {}
+            for t in teams:
+                a = acc[(t, pg)]
+                raw = (a[st] / a["MIN"] * 36 / lg) if a["MIN"] and lg else 1.0
+                w = ratings[t]["g"] / (ratings[t]["g"] + OPP_SHRINK_K)
+                f[t] = w * raw + (1 - w)
+            r = ranks(f)
+            for t in teams:
+                a = acc[(t, pg)]
+                D[t]["pos"].setdefault(pg, {})[st] = {"f": round(f[t], 3), "rank": r[t],
+                                                     "per36": round(a[st] / a["MIN"] * 36, 1) if a["MIN"] else None}
+    # players with props tonight
+    names = {p["n"] for p in board}
+    by_pid_cur, by_pid_prev = defaultdict(list), defaultdict(list)
+    for g in cur_logs:
+        if g["MIN"] > 0:
+            by_pid_cur[g["pid"]].append(g)
+    for g in prev_logs:
+        if g["MIN"] > 0:
+            by_pid_prev[g["pid"]].append(g)
+
+    def row(g):
+        return {"d": g["date"], "o": g["opp"], "h": g["home"], "min": round(g["MIN"]), "p": int(g["PTS"]),
+                "r": int(g["REB"]), "a": int(g["AST"]), "t": int(g["FG3M"])}
+    players = {}
+    for p in P:
+        if p["n"] not in names:
+            continue
+        cur = sorted(by_pid_cur.get(p["pid"], []), key=lambda g: g["date"], reverse=True)
+        prev = sorted(by_pid_prev.get(p["pid"], []), key=lambda g: g["date"], reverse=True)
+        n = len(cur)
+        avg = (lambda c: round(sum(g[c] for g in cur) / n, 1) if n else None)
+        players[p["n"]] = {
+            "t": p["t"], "o": p["o"], "pos": p["pos"], "min": round(p["min"], 1), "start": bool(p.get("start")),
+            "inj": p.get("inj", ""), "role": p.get("role", ""),
+            "proj": {k: round(v, 1) for k, v in p["proj"].items() if k in ("Points", "Rebounds", "Assists", "3PM", "PRA")},
+            "season": {"gp": n, "min": avg("MIN"), "p": avg("PTS"), "r": avg("REB"), "a": avg("AST"), "t": avg("FG3M")},
+            "games": [row(g) for g in cur[:15]],
+            "vs": [dict(row(g), s="this" if i == 0 else "last") for i, L in enumerate((cur, prev)) for g in L
+                   if g["opp"] == p["o"]][:8],
+        }
+    return {"defense": {t: D[t] for t in teams if t in slate_teams}, "players": players}
+
+
 # ---------------------------------------------------------------- game sims
 def bins(edges, vals):
     out = [0] * (len(edges) - 1)
@@ -1388,6 +1494,8 @@ def build(args, fetch_logs_fn=None, fetch_roster_fn=None, odds_fn=odds_get, abbr
         "rest.json": {"generated": now, "games": rest_games},
         "injuries.json": {"generated": now, "teams": inj_teams},
         "firstbasket.json": {"generated": now, "games": fb_games},
+        "matchups.json": dict({"generated": now, "slate": slate_day.isoformat()},
+                              **matchup_data(P, board, cur_logs, prev_logs, ratings, tg_cur, slate_teams)),
     }
     for name, data in files.items():
         with open(os.path.join(args.out, name), "w") as f:

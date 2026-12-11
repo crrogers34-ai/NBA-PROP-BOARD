@@ -7,7 +7,7 @@ The NBA sister site to Off Tackle Analytics. It has the same pieces: separate pa
 | File | What it does |
 | --- | --- |
 | `index.html` | Homepage: game sims, biggest edges, likeliest winners, perfect-so-far props, trending players |
-| `prop-board.html` | Every prop ranked by edge, with line shopping and the CLV tracker |
+| `prop-board.html` | Every prop ranked by edge, with line shopping, plus the Matchup Analyzer tab (`matchups.json`) |
 | `most-probable.html` | Likeliest team and player outcomes, with fair odds next to the best price |
 | `parlay-builder.html` | Build a slip and compare the parlay price at each book |
 | `first-basket.html` | Simulate the opening tip of any game, with fair first basket odds next to each sportsbook |
