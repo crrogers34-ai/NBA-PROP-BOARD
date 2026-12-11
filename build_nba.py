@@ -63,6 +63,9 @@ TEAM_MINUTES = 240.0
 MAX_MINUTES = 38.0
 ROTATION_MIN = 6.0      # players projected under this are left out of the minutes budget
 STALE_DAYS = 10         # no game in this many days (with team games played) = treat as out
+RETURN_MISSED = 5       # back from an absence of this many team games = "just back" for his next 3 games
+RETURN_CAP = 1.3        # ...and projected at most 1.3x his average since returning
+ROLE_DROP = 0.6         # last 3 games under 60% of the projection = role collapse: meet halfway
 # Edge math shared with prop-board.html: widen the spread for projection error, then blend the
 # model's chance with the book's no-vig price (MODEL_WEIGHT = share given to the model).
 MODEL_WEIGHT, PROJ_ERROR = 0.25, 0.12  # MODEL_WEIGHT: the weight behind the edge the board shows
@@ -601,8 +604,10 @@ def project_players(cur_logs, prev_logs, roster, slate_teams, ratings, opp_of, i
         if g["MIN"] > 0:
             by_prev[g["pid"]].append(g)
     team_last_game = defaultdict(str)
+    team_dates = defaultdict(set)
     for g in cur_logs:
         team_last_game[g["team"]] = max(team_last_game[g["team"]], g["date"])
+        team_dates[g["team"]].add(g["date"])
 
     P, outs = [], []
     for r in roster:
@@ -649,6 +654,24 @@ def project_players(cur_logs, prev_logs, roster, slate_teams, ratings, opp_of, i
                     role = "Role up"
                 elif ch <= -0.25:
                     role = "Role down"
+        # Role collapse (e.g. a player dropped from the rotation): older big-minute games still
+        # dominate the average, so when his last 3 games run under 60% of it, meet halfway.
+        if n >= 6:
+            l3 = statistics.fmean(g["MIN"] for g in cur[:3])
+            if l3 < ROLE_DROP * mins:
+                mins = 0.5 * mins + 0.5 * l3
+                role = role or "Role down"
+        # Just back from an absence of RETURN_MISSED+ team games: players ramp up, so for his first
+        # 3 games back project at most RETURN_CAP x his average since returning (last season's
+        # minutes otherwise dominate, e.g. 28 projected for a player who played 13 in his return).
+        back = 99
+        for i, g in enumerate(cur):
+            lo = cur[i + 1]["date"] if i + 1 < len(cur) else ""
+            if sum(1 for dd in team_dates[team] if lo < dd < g["date"]) >= RETURN_MISSED:
+                back = i + 1
+                break
+        if back <= 3:
+            mins = min(mins, RETURN_CAP * statistics.fmean(g["MIN"] for g in cur[:back]))
         rates = {}
         wr = n / (n + k_rate) if (n and prev) else (1.0 if n else 0.0)
         for st in STATS:
