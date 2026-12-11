@@ -1,63 +1,63 @@
 {
- "generated": "2026-12-11T03:22:27+00:00",
- "props_graded": 7456,
- "weight": 0.117,
+ "generated": "2026-12-11T06:47:54+00:00",
+ "props_graded": 8189,
+ "weight": 0.115,
  "weight_best_fit": 0.1,
  "proj_error": 0.12,
  "bias": {
-  "Points": 1.0183,
-  "Rebounds": 1.0333,
-  "Assists": 1.0428,
-  "3PM": 1.0121,
-  "PRA": 1.0187
+  "Points": 1.0145,
+  "Rebounds": 1.0341,
+  "Assists": 1.0394,
+  "3PM": 1.0142,
+  "PRA": 1.0157
  },
  "scale": {
-  "Points": 1.1196,
-  "Rebounds": 1.2102,
-  "Assists": 1.1696,
-  "3PM": 1.1175,
-  "PRA": 0.9967
+  "Points": 1.1174,
+  "Rebounds": 1.2071,
+  "Assists": 1.1674,
+  "3PM": 1.1177,
+  "PRA": 0.9929
  },
  "markets": {
   "Points": {
-   "props": 1721,
-   "projection_fix": 1.021,
-   "range_fix": 1.14,
-   "over_rate": 0.492,
+   "props": 1887,
+   "projection_fix": 1.017,
+   "range_fix": 1.136,
+   "over_rate": 0.489,
    "market_over": 0.501
   },
   "Rebounds": {
-   "props": 1624,
-   "projection_fix": 1.039,
-   "range_fix": 1.249,
-   "over_rate": 0.474,
+   "props": 1784,
+   "projection_fix": 1.04,
+   "range_fix": 1.242,
+   "over_rate": 0.479,
    "market_over": 0.493
   },
   "Assists": {
-   "props": 1317,
-   "projection_fix": 1.053,
-   "range_fix": 1.208,
-   "over_rate": 0.527,
-   "market_over": 0.498
+   "props": 1455,
+   "projection_fix": 1.048,
+   "range_fix": 1.202,
+   "over_rate": 0.522,
+   "market_over": 0.499
   },
   "3PM": {
-   "props": 1378,
-   "projection_fix": 1.015,
-   "range_fix": 1.143,
-   "over_rate": 0.481,
+   "props": 1507,
+   "projection_fix": 1.017,
+   "range_fix": 1.141,
+   "over_rate": 0.48,
    "market_over": 0.487
   },
   "PRA": {
-   "props": 1416,
-   "projection_fix": 1.023,
-   "range_fix": 0.996,
-   "over_rate": 0.495,
+   "props": 1556,
+   "projection_fix": 1.019,
+   "range_fix": 0.992,
+   "over_rate": 0.496,
    "market_over": 0.501
   }
  },
  "score": {
-  "market_only": -0.6861,
-  "old_settings": -0.6879,
+  "market_only": -0.686,
+  "old_settings": -0.688,
   "new_settings": -0.6858
  }
 }
