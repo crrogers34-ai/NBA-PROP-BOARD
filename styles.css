@@ -178,3 +178,8 @@ td.ma-u{color:var(--neg)}
 .ma-t td.num{font-size:15px}
 .ma-rk small{display:block;margin-left:0}
 }
+.ma-c.ma-r{cursor:pointer}.ma-c[aria-expanded=true]{border-color:var(--flag)}
+.ma-more{color:var(--flag)!important;font-weight:600}
+.ma-cd{margin-top:10px}.ma-cd svg{width:100%;height:auto;display:block}.ma-cd p{margin:6px 0 0;color:var(--mute);font-size:14px}
+tr.ma-r[aria-expanded=true] td{background:color-mix(in srgb,var(--flag) 12%,transparent)}
+.ma-t tr.dt td{white-space:normal}
