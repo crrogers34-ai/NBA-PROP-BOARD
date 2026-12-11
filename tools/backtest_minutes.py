@@ -115,16 +115,14 @@ VARIANTS = {
     "play_rate+prop_fit": (True, fit_prop),
     "prop_fit": (False, fit_prop),
     "play_rate+bench_share": (True, fit_bench_share),
-    "decay.75": (False, fit_old),
-    "decay.70": (False, fit_old),
     "return_cap": (False, fit_old),
-    "decay.75+return_cap": (False, fit_old),
-    "decay.70+return_cap": (False, fit_old),
-    "decay.70+return_cap+play_rate": (True, fit_old),
+    "return_cap+play_rate": (True, fit_old),
+    "return_cap+role_drop": (False, fit_old),
+    "return_cap+role_drop+play_rate": (True, fit_old),
 }
-OPTS.update({"decay.75": {"decay": .75}, "decay.70": {"decay": .70}, "return_cap": {"ret": True},
-             "decay.75+return_cap": {"decay": .75, "ret": True}, "decay.70+return_cap": {"decay": .70, "ret": True},
-             "decay.70+return_cap+play_rate": {"decay": .70, "ret": True}})
+OPTS.update({"return_cap": {"ret": True}, "return_cap+play_rate": {"ret": True},
+             "return_cap+role_drop": {"ret": True, "drop": True},
+             "return_cap+role_drop+play_rate": {"ret": True, "drop": True}})
 for _v in ("prop_fit", "play_rate+prop_fit", "play_rate+bench_share"):
     VARIANTS.pop(_v)
 
@@ -175,6 +173,11 @@ def minutes_for(cur_logs, prev_logs, team, D, outs_names, starters, variant):
             if avg3 >= 8:
                 ch = cur[0]["MIN"] / avg3 - 1
                 mins *= 1 + max(-B.ROLE_CAP, min(B.ROLE_CAP, 0.3 * ch))
+        if o.get("drop") and n >= 6:
+            # role collapse: his last 3 games average under 60% of the projection -> meet halfway
+            l3 = statistics.fmean(g["MIN"] for g in cur[:3])
+            if l3 < 0.6 * mins:
+                mins = 0.5 * mins + 0.5 * l3
         if o.get("ret"):
             # Just back from a long absence (5+ team games missed): until he has 4 games back,
             # project at most 1.3x his average since returning.
