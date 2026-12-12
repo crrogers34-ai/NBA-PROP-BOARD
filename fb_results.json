@@ -1,23 +1,23 @@
 {
- "generated": "2026-12-11T10:37:19+00:00",
- "games": 144,
- "pending": 1,
- "avg_chance_actual": 0.0975,
- "avg_book_chance_actual": 0.1054,
- "book_games": 134,
- "top3": 0.368,
- "team_first_right": 0.542,
- "tip_winner_scored_first": 0.583,
+ "generated": "2026-12-12T06:45:40+00:00",
+ "games": 145,
+ "pending": 0,
+ "avg_chance_actual": 0.0973,
+ "avg_book_chance_actual": 0.1052,
+ "book_games": 135,
+ "top3": 0.366,
+ "team_first_right": 0.545,
+ "tip_winner_scored_first": 0.586,
  "starter_share": 1.0,
  "how_actual": {
-  "Three": 0.326,
-  "Jump shot": 0.292,
-  "Layup": 0.215,
-  "Dunk": 0.104,
+  "Three": 0.331,
+  "Jump shot": 0.29,
+  "Layup": 0.214,
+  "Dunk": 0.103,
   "Floater": 0.062
  },
  "how_sim": {
-  "Three": 0.331,
+  "Three": 0.332,
   "Layup": 0.238,
   "Jump shot": 0.222,
   "Dunk": 0.077,
@@ -25,11 +25,21 @@
   "Hook shot": 0.057
  },
  "bets": {
-  "count": 425,
+  "count": 428,
   "wins": 49,
-  "units": 35.81
+  "units": 32.81
  },
  "recent": [
+  {
+   "date": "2026-12-11",
+   "game": "SAS at BOS",
+   "n": "Devin Vassell",
+   "t": "SAS",
+   "how": "Three",
+   "p": 0.0699,
+   "rank": 10,
+   "p_book": 0.0874
+  },
   {
    "date": "2026-12-10",
    "game": "CHI at ORL",
@@ -169,34 +179,24 @@
    "p": 0.0912,
    "rank": 5,
    "p_book": 0.101
-  },
-  {
-   "date": "2026-12-08",
-   "game": "SAS at MEM",
-   "n": "Stephon Castle",
-   "t": "SAS",
-   "how": "Dunk",
-   "p": 0.1058,
-   "rank": 5,
-   "p_book": 0.0947
   }
  ],
  "season": {
-  "games": 355,
+  "games": 356,
   "how": {
-   "Three": 0.321,
-   "Jump shot": 0.282,
-   "Layup": 0.214,
+   "Three": 0.323,
+   "Jump shot": 0.281,
+   "Layup": 0.213,
    "Dunk": 0.115,
-   "Floater": 0.068
+   "Floater": 0.067
   },
   "position": {
-   "Guard": 0.448,
-   "Forward": 0.397,
-   "Center": 0.155
+   "Guard": 0.449,
+   "Forward": 0.396,
+   "Center": 0.154
   },
   "starter_share": 1.0,
-  "tip_winner_scored_first": 0.594,
+  "tip_winner_scored_first": 0.596,
   "first_quarter": 1.0
  }
 }
