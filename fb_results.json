@@ -1,23 +1,23 @@
 {
- "generated": "2026-12-13T05:22:32+00:00",
- "games": 152,
- "pending": 1,
- "avg_chance_actual": 0.0975,
+ "generated": "2026-12-13T08:53:59+00:00",
+ "games": 153,
+ "pending": 6,
+ "avg_chance_actual": 0.0968,
  "avg_book_chance_actual": 0.1052,
  "book_games": 142,
- "top3": 0.362,
- "team_first_right": 0.546,
- "tip_winner_scored_first": 0.592,
+ "top3": 0.359,
+ "team_first_right": 0.549,
+ "tip_winner_scored_first": 0.595,
  "starter_share": 1.0,
  "how_actual": {
-  "Three": 0.342,
-  "Jump shot": 0.283,
-  "Layup": 0.217,
-  "Dunk": 0.099,
+  "Three": 0.346,
+  "Jump shot": 0.281,
+  "Layup": 0.216,
+  "Dunk": 0.098,
   "Floater": 0.059
  },
  "how_sim": {
-  "Three": 0.332,
+  "Three": 0.331,
   "Layup": 0.238,
   "Jump shot": 0.222,
   "Dunk": 0.077,
@@ -25,11 +25,21 @@
   "Hook shot": 0.057
  },
  "bets": {
-  "count": 449,
+  "count": 452,
   "wins": 50,
-  "units": 24.61
+  "units": 21.61
  },
  "recent": [
+  {
+   "date": "2026-12-12",
+   "game": "ATL at POR",
+   "n": "Jayson Kent",
+   "t": "POR",
+   "how": "Three",
+   "p": 0.0,
+   "rank": null,
+   "p_book": 0.0
+  },
   {
    "date": "2026-12-12",
    "game": "CHA at WAS",
@@ -169,34 +179,24 @@
    "p": 0.1011,
    "rank": 4,
    "p_book": 0.1203
-  },
-  {
-   "date": "2026-12-10",
-   "game": "MIN at SAC",
-   "n": "De'Andre Hunter",
-   "t": "SAC",
-   "how": "Jump shot",
-   "p": 0.0723,
-   "rank": 10,
-   "p_book": 0.0784
   }
  ],
  "season": {
-  "games": 363,
+  "games": 364,
   "how": {
-   "Three": 0.328,
-   "Jump shot": 0.278,
-   "Layup": 0.215,
+   "Three": 0.33,
+   "Jump shot": 0.277,
+   "Layup": 0.214,
    "Dunk": 0.113,
    "Floater": 0.066
   },
   "position": {
-   "Guard": 0.455,
-   "Forward": 0.394,
-   "Center": 0.152
+   "Guard": 0.456,
+   "Forward": 0.393,
+   "Center": 0.151
   },
   "starter_share": 1.0,
-  "tip_winner_scored_first": 0.598,
+  "tip_winner_scored_first": 0.599,
   "first_quarter": 1.0
  }
 }
