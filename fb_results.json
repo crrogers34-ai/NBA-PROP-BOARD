@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-14T07:10:02+00:00",
+ "generated": "2026-12-14T10:59:05+00:00",
  "games": 159,
- "pending": 0,
+ "pending": 11,
  "avg_chance_actual": 0.0951,
  "avg_book_chance_actual": 0.1048,
  "book_games": 146,
@@ -36,9 +36,9 @@
    "n": "Ron Harper Jr.",
    "t": "BOS",
    "how": "Three",
-   "p": 0.0,
+   "p": 0,
    "rank": null,
-   "p_book": 0.0
+   "p_book": 0
   },
   {
    "date": "2026-12-13",
@@ -88,7 +88,7 @@
    "how": "Three",
    "p": 0.0001,
    "rank": 14,
-   "p_book": 0.0
+   "p_book": 0
   },
   {
    "date": "2026-12-12",
