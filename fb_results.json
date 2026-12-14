@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T08:53:59+00:00",
+ "generated": "2026-12-14T04:34:46+00:00",
  "games": 153,
  "pending": 6,
  "avg_chance_actual": 0.0968,
@@ -36,9 +36,9 @@
    "n": "Jayson Kent",
    "t": "POR",
    "how": "Three",
-   "p": 0.0,
+   "p": 0,
    "rank": null,
-   "p_book": 0.0
+   "p_book": 0
   },
   {
    "date": "2026-12-12",
