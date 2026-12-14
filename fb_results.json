@@ -1,20 +1,20 @@
 {
- "generated": "2026-12-14T04:34:46+00:00",
- "games": 153,
- "pending": 6,
- "avg_chance_actual": 0.0968,
- "avg_book_chance_actual": 0.1052,
- "book_games": 142,
- "top3": 0.359,
- "team_first_right": 0.549,
- "tip_winner_scored_first": 0.595,
+ "generated": "2026-12-14T07:10:02+00:00",
+ "games": 159,
+ "pending": 0,
+ "avg_chance_actual": 0.0951,
+ "avg_book_chance_actual": 0.1048,
+ "book_games": 146,
+ "top3": 0.346,
+ "team_first_right": 0.541,
+ "tip_winner_scored_first": 0.585,
  "starter_share": 1.0,
  "how_actual": {
-  "Three": 0.346,
-  "Jump shot": 0.281,
-  "Layup": 0.216,
-  "Dunk": 0.098,
-  "Floater": 0.059
+  "Three": 0.358,
+  "Jump shot": 0.27,
+  "Layup": 0.22,
+  "Dunk": 0.094,
+  "Floater": 0.057
  },
  "how_sim": {
   "Three": 0.331,
@@ -25,11 +25,71 @@
   "Hook shot": 0.057
  },
  "bets": {
-  "count": 452,
-  "wins": 50,
-  "units": 21.61
+  "count": 472,
+  "wins": 51,
+  "units": 15.61
  },
  "recent": [
+  {
+   "date": "2026-12-13",
+   "game": "BOS at BKN",
+   "n": "Ron Harper Jr.",
+   "t": "BOS",
+   "how": "Three",
+   "p": 0.0,
+   "rank": null,
+   "p_book": 0.0
+  },
+  {
+   "date": "2026-12-13",
+   "game": "DET at IND",
+   "n": "Ivica Zubac",
+   "t": "IND",
+   "how": "Layup",
+   "p": 0.0871,
+   "rank": 7,
+   "p_book": 0.1328
+  },
+  {
+   "date": "2026-12-13",
+   "game": "HOU at CHI",
+   "n": "Isaac Okoro",
+   "t": "CHI",
+   "how": "Layup",
+   "p": 0.0566,
+   "rank": 10,
+   "p_book": 0.0707
+  },
+  {
+   "date": "2026-12-13",
+   "game": "LAC at SAS",
+   "n": "Derrick Jones Jr.",
+   "t": "LAC",
+   "how": "Three",
+   "p": 0.0735,
+   "rank": 9,
+   "p_book": 0.0513
+  },
+  {
+   "date": "2026-12-13",
+   "game": "NOP at SAC",
+   "n": "De'Andre Hunter",
+   "t": "SAC",
+   "how": "Three",
+   "p": 0.0887,
+   "rank": 6,
+   "p_book": 0.1154
+  },
+  {
+   "date": "2026-12-13",
+   "game": "TOR at OKC",
+   "n": "Ja'Kobe Walter",
+   "t": "TOR",
+   "how": "Three",
+   "p": 0.0001,
+   "rank": 14,
+   "p_book": 0.0
+  },
   {
    "date": "2026-12-12",
    "game": "ATL at POR",
@@ -119,84 +179,24 @@
    "p": 0.0699,
    "rank": 10,
    "p_book": 0.0874
-  },
-  {
-   "date": "2026-12-10",
-   "game": "CHI at ORL",
-   "n": "Desmond Bane",
-   "t": "ORL",
-   "how": "Three",
-   "p": 0.1419,
-   "rank": 2,
-   "p_book": 0.1506
-  },
-  {
-   "date": "2026-12-10",
-   "game": "CLE at MIA",
-   "n": "Bam Adebayo",
-   "t": "MIA",
-   "how": "Jump shot",
-   "p": 0.102,
-   "rank": 5,
-   "p_book": 0.1134
-  },
-  {
-   "date": "2026-12-10",
-   "game": "DEN at GSW",
-   "n": "Nikola Jokic",
-   "t": "DEN",
-   "how": "Jump shot",
-   "p": 0.1394,
-   "rank": 3,
-   "p_book": 0.141
-  },
-  {
-   "date": "2026-12-10",
-   "game": "DET at PHI",
-   "n": "Dominick Barlow",
-   "t": "PHI",
-   "how": "Dunk",
-   "p": 0.0702,
-   "rank": 10,
-   "p_book": 0.0889
-  },
-  {
-   "date": "2026-12-10",
-   "game": "HOU at LAC",
-   "n": "Kevin Durant",
-   "t": "HOU",
-   "how": "Jump shot",
-   "p": 0.1225,
-   "rank": 2,
-   "p_book": 0.0956
-  },
-  {
-   "date": "2026-12-10",
-   "game": "IND at WAS",
-   "n": "AJ Dybantsa",
-   "t": "WAS",
-   "how": "Layup",
-   "p": 0.1011,
-   "rank": 4,
-   "p_book": 0.1203
   }
  ],
  "season": {
-  "games": 364,
+  "games": 370,
   "how": {
-   "Three": 0.33,
-   "Jump shot": 0.277,
-   "Layup": 0.214,
-   "Dunk": 0.113,
-   "Floater": 0.066
+   "Three": 0.335,
+   "Jump shot": 0.273,
+   "Layup": 0.216,
+   "Dunk": 0.111,
+   "Floater": 0.065
   },
   "position": {
-   "Guard": 0.456,
-   "Forward": 0.393,
+   "Guard": 0.454,
+   "Forward": 0.395,
    "Center": 0.151
   },
   "starter_share": 1.0,
-  "tip_winner_scored_first": 0.599,
+  "tip_winner_scored_first": 0.595,
   "first_quarter": 1.0
  }
 }
