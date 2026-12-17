@@ -80,7 +80,8 @@ FILTERS_FROM = "2026-12-07"
 
 
 def passes_filters(p, side, line, odds):
-    if odds >= 0 or p.get("role") == "New team":   # no plays on a player just traded: no data with his new team
+    if odds >= 0 or p.get("role") == "New team" or p.get("flux"):
+        # no plays on a team whose roster changed since its last game: its rotation is still a guess
         return False
     L5 = [g["v"] for g in (p.get("last5") or []) if g.get("v") is not None]
     if len(L5) >= 3:
@@ -273,6 +274,9 @@ def current_roster(roster):
             moved.append(f"{r['DISPLAY_FIRST_LAST']} {r['TEAM_ABBREVIATION']}->{cur[0]}")
             r = dict(r, TEAM_ABBREVIATION=cur[0], NEW_TEAM=True)
         out.append(r)
+    # teams that gained or lost a player since their last game: rotations are a guess until they play
+    flux = {t for m in moved for t in m.rsplit(" ", 1)[1].split("->")}
+    out = [dict(r, TEAM_FLUX=True) if r["TEAM_ABBREVIATION"] in flux else r for r in out]
     if len(out) < 0.5 * len(roster):   # ids didn't line up: don't empty the board
         log(f"  Current rosters matched only {len(out)} of {len(roster)} players; teams come from each player's last game")
         return roster
@@ -719,7 +723,7 @@ def project_players(cur_logs, prev_logs, roster, slate_teams, ratings, opp_of, i
             continue
         hist = [g for g in cur[:20]] + [g for g in prev[:max(0, 20 - len(cur))]]
         P.append({"pid": pid, "n": name, "t": team, "o": opp_of[team], "min": mins, "rates": rates, "inj": tag,
-                  "role": role, "hist": hist, "n_cur": n, "moved": moved, "pos": pos,
+                  "role": role, "hist": hist, "n_cur": n, "moved": moved, "pos": pos, "flux": bool(r.get("TEAM_FLUX")),
                   "role_min": max(mins, 0.8 * min_prev)})
 
     # Out players' minutes go to teammates at their position first; then each team's rotation is
@@ -1307,7 +1311,7 @@ def build(args, fetch_logs_fn=None, fetch_roster_fn=None, odds_fn=odds_get, abbr
         board.append({"n": p["n"], "t": p["t"], "o": p["o"], "m": m, "proj": round(p["proj"][m], 1),
                       "g": f"{gm.get('away', p['o'])}@{gm.get('home', p['t'])}", "when": gm.get("when", ""),
                       "kick": gm.get("kick", ""),
-                      "sd": round(p["sd"][m], 2), "inj": p["inj"], "role": p["role"],
+                      "sd": round(p["sd"][m], 2), "inj": p["inj"], "role": p["role"], "flux": p.get("flux", False),
                       "last5": [{"d": x["date"], "o": x["opp"], "h": x["home"], "min": round(x["MIN"]),
                                  "v": x["PTS"] + x["REB"] + x["AST"] if m == "PRA" else x[COL[m]]}
                                 for x in p["hist"][:min(5, p["n_cur"])]],

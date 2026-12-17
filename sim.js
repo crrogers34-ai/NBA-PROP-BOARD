@@ -57,7 +57,7 @@ function sideEdge(d,b,sd,side){var io=imp(b.ov),iu=imp(b.un),po=MW*(1-cdf((b.lin
 return{bk:b.bk,line:b.line,ov:b.ov,un:b.un,side:side,odds:o?b.ov:b.un,p:o?po:1-po,e:(o?po-io:1-po-iu)*100}}
 /* Filters (same as build_nba.py passes_filters): minus-odds prices only, and the last-5 average must sit
    on our side of the line (skipped with fewer than 3 recent games). */
-function passes(d,x){if(x.odds>=0||d.role==="New team")return false;var L=(d.last5||[]).filter(function(g){return g.v!=null}).map(function(g){return g.v});
+function passes(d,x){if(x.odds>=0||d.role==="New team"||d.flux)return false;var L=(d.last5||[]).filter(function(g){return g.v!=null}).map(function(g){return g.v});
 if(L.length>=3){var r=L.reduce(function(a,v){return a+v},0)/L.length;if((x.side==="Under"&&r>=x.line)||(x.side==="Over"&&r<=x.line))return false}return true}
 function markPlays(P,isLive){if(P.some(function(d){return d.play!=null}))return;var C=[],m=MW;MW=PW;
 P.forEach(function(d){if(!d.books||!d.books.length||isLive(d))return;var sd=wsd(d),b=null;d.books.forEach(function(x){x=blend(d,x,sd);if(passes(d,x)&&(!b||x.e>b.e))b=x});if(b&&b.e>0){d._pe=b.e;d._pk={bk:b.bk,side:b.side};C.push(d)}});
