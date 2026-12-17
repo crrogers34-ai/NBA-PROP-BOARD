@@ -293,7 +293,7 @@ def first_baskets(label, cache_dir):
 
 
 def current_rosters():
-    """Every team's roster right now, from ESPN -> {athlete id: (team, name)}. Picks up trades and
+    """Every team's roster right now, from ESPN -> {player id as in box rows ("E" + athlete id): (team, name)}. Picks up trades and
     signings the same day, before a player has a box score with his new team."""
     j = get_json(f"{BASE}/teams") or {}
     teams = [t.get("team", {}) for lg in j.get("sports", [{}])[0].get("leagues", [{}]) for t in lg.get("teams", [])]
@@ -307,7 +307,7 @@ def current_rosters():
             # the roster comes either flat or grouped by position
             for x in (a.get("items") or [a]):
                 if x.get("id"):
-                    out[str(x["id"])] = (abbr, x.get("displayName") or x.get("fullName") or "")
+                    out["E" + str(x["id"])] = (abbr, x.get("displayName") or x.get("fullName") or "")   # same ids as box rows
     return out
 
 

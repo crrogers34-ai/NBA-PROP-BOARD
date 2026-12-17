@@ -273,6 +273,9 @@ def current_roster(roster):
             moved.append(f"{r['DISPLAY_FIRST_LAST']} {r['TEAM_ABBREVIATION']}->{cur[0]}")
             r = dict(r, TEAM_ABBREVIATION=cur[0], NEW_TEAM=True)
         out.append(r)
+    if len(out) < 0.5 * len(roster):   # ids didn't line up: don't empty the board
+        log(f"  Current rosters matched only {len(out)} of {len(roster)} players; teams come from each player's last game")
+        return roster
     log(f"  Current rosters: {len(now)} players; {len(moved)} moved since their last game"
         + (": " + ", ".join(moved[:12]) if moved else ""))
     return out
