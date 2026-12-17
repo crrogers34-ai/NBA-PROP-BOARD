@@ -98,7 +98,7 @@ var hid=R.filter(live).length,lv=document.getElementById("lv");lv.hidden=!hid;lv
 var rows=R.filter(function(r){return!live(r)&&(m==="all"||r.m===m)&&(g==="all"||r.g===g)&&(pl?r.play:r.e>=min)}).sort(function(a,b){return b.e-a.e});
 if(!rows.length){tb.innerHTML='<tr><td colspan="7" class="empty">'+(pl?(R.some(function(r){return!live(r)})?'No plays for this market or game. Pick another, or switch to All props.':'No plays right now. Every game on today\'s slate has tipped off. The next update posts tomorrow\'s plays.'):'No props clear this edge. Lower the minimum edge or pick another market or game.')+'</td></tr>';return}
 tb.innerHTML=rows.map(function(r){
-var k=r.n+'|'+r.m,s='<tr class="r" tabindex="0" data-k="'+k+'"><td><div class="nm">'+r.n+(r.inj?' <span class="tg">'+r.inj+'</span>':'')+(r.role?' <span class="tg '+(r.role==="Role up"?"up":"dn")+'">'+r.role+'</span>':'')+'</div><div class="tm">'+r.t+' vs '+r.o+'</div></td>'
+var k=r.n+'|'+r.m,s='<tr class="r" tabindex="0" data-k="'+k+'"><td><div class="nm">'+r.n+(r.inj?' <span class="tg">'+r.inj+'</span>':'')+(r.role?' <span class="tg '+(r.role==="Role up"?"up":r.role==="Role down"?"dn":"")+'">'+r.role+'</span>':'')+'</div><div class="tm">'+r.t+' vs '+r.o+'</div></td>'
 +'<td>'+r.m+'<div class="tm">'+r.bk+'</div></td>'
 +'<td class="num '+(r.side==="Over"?"ov":"un")+'">'+r.side+' '+r.line+'</td>'
 +'<td class="num">'+fo(r.odds)+'</td><td class="num">'+r.proj+'</td>'
@@ -138,7 +138,7 @@ if(!MU){mo.innerHTML='<p class="note">The Matchup Analyzer uses tonight\'s live 
 var n=mp.value,P=MU.players[n];if(!P){mo.innerHTML='<p class="note">No players with props for this game yet.</p>';return}
 var D=MU.defense[P.o]||null,pos=P.pos||"",rows=R.filter(function(r){return r.n===n}),h="";
 var S=P.season,started=rows.some(live),r0=rows[0]||{};
-h+='<div class="ma-hd"><h2>'+esc(n)+(P.inj?' <span class="tg">'+esc(P.inj)+'</span>':'')+(P.role?' <span class="tg '+(P.role==="Role up"?"up":"dn")+'">'+esc(P.role)+'</span>':'')+'</h2>'
+h+='<div class="ma-hd"><h2>'+esc(n)+(P.inj?' <span class="tg">'+esc(P.inj)+'</span>':'')+(P.role?' <span class="tg '+(P.role==="Role up"?"up":P.role==="Role down"?"dn":"")+'">'+esc(P.role)+'</span>':'')+'</h2>'
 +'<p class="tm">'+P.t+(pos?' '+POSN[pos].replace(/s$/,""):'')+' vs '+P.o+(r0.when?' \u00b7 '+esc(r0.when):'')+(started?' \u00b7 <b>game started</b>':'')+' \u00b7 projected '+P.min.toFixed(0)+' min'+(P.start?' as a starter':' off the bench')+'</p>'
 +(S.gp?'<p class="tm">Season: '+S.p+' pts, '+S.r+' reb, '+S.a+' ast, '+S.t+' 3PM in '+S.min+' min ('+S.gp+' games)</p>':'')+'</div>';
 /* Tonight's lines */

@@ -80,7 +80,7 @@ FILTERS_FROM = "2026-12-07"
 
 
 def passes_filters(p, side, line, odds):
-    if odds >= 0:
+    if odds >= 0 or p.get("role") == "New team":   # no plays on a player just traded: no data with his new team
         return False
     L5 = [g["v"] for g in (p.get("last5") or []) if g.get("v") is not None]
     if len(L5) >= 3:
@@ -249,7 +249,33 @@ def load_season_data(season, slate_day, cache, source, fetch_logs_fn=None, fetch
             log(f"  NBA.com unavailable ({str(e)[:100]}); using ESPN box scores instead")
     cur = espn_source.season_rows(season, cache, slate_day)
     prev = espn_source.season_rows(ps, cache, slate_day, prev=True)
-    return cur, prev, espn_source.roster_from_rows(cur), "espn"
+    return cur, prev, current_roster(espn_source.roster_from_rows(cur)), "espn"
+
+
+def current_roster(roster):
+    """Moves players to the team ESPN lists them on today (trades, signings), and drops players no
+    team lists (released). The box-score roster alone only learns of a trade once the player has
+    played for his new team. If ESPN's rosters can't be read, the box-score roster stays as it is."""
+    try:
+        now = espn_source.current_rosters()
+    except Exception as ex:
+        log(f"  Couldn't read current rosters ({ex}); teams come from each player's last game")
+        return roster
+    if len(now) < 300:   # a partial answer: don't trust it
+        log(f"  Current rosters looked incomplete ({len(now)} players); teams come from each player's last game")
+        return roster
+    out, moved = [], []
+    for r in roster:
+        cur = now.get(str(r["PERSON_ID"]))
+        if not cur:
+            continue
+        if cur[0] != r["TEAM_ABBREVIATION"]:
+            moved.append(f"{r['DISPLAY_FIRST_LAST']} {r['TEAM_ABBREVIATION']}->{cur[0]}")
+            r = dict(r, TEAM_ABBREVIATION=cur[0], NEW_TEAM=True)
+        out.append(r)
+    log(f"  Current rosters: {len(now)} players; {len(moved)} moved since their last game"
+        + (": " + ", ".join(moved[:12]) if moved else ""))
+    return out
 
 
 def team_lookup():
@@ -632,6 +658,7 @@ def project_players(cur_logs, prev_logs, roster, slate_teams, ratings, opp_of, i
             if tg >= 3:
                 continue
         moved = bool(prev) and prev[0]["team"] != team
+        new_team = bool(r.get("NEW_TEAM"))   # traded or signed since his last game
         k_min = MIN_PRIOR_K / 2 if moved else MIN_PRIOR_K
         k_rate = RATE_PRIOR_K / 2 if moved else RATE_PRIOR_K
         ws = weights(RECENT_N)
@@ -672,6 +699,8 @@ def project_players(cur_logs, prev_logs, roster, slate_teams, ratings, opp_of, i
                 break
         if back <= 3:
             mins = min(mins, RETURN_CAP * statistics.fmean(g["MIN"] for g in cur[:back]))
+        if new_team:
+            role = "New team"   # minutes and role still come from his old team: flag the uncertainty
         rates = {}
         wr = n / (n + k_rate) if (n and prev) else (1.0 if n else 0.0)
         for st in STATS:
