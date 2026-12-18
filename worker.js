@@ -8,6 +8,9 @@ import { onRequestGet as logout } from "./functions/api/logout.js";
 const ROUTES = { "/api/login": login, "/api/callback": callback, "/api/me": me, "/api/logout": logout };
 const NAMES = ["WHOP_CLIENT_ID", "WHOP_API_KEY", "WHOP_PRODUCT_ID", "SESSION_SECRET"];
 
+// Board updates, New York time (24-hour clock).
+const UPDATE_TIMES = ["07:00", "14:00", "18:30"];
+
 export default {
   async fetch(request, env) {
     const u = new URL(request.url);
@@ -21,7 +24,8 @@ export default {
     if (path === "/api/ping") {
       // Setup check: shows this code is live and which setting names are missing (never the values).
       return new Response(JSON.stringify({ worker: "v3", missing: NAMES.filter((k) => !env[k]),
-        updates: env.GH_DISPATCH_TOKEN ? "scheduled by Cloudflare" : "add GH_DISPATCH_TOKEN to schedule updates" }), {
+        updates: env.GH_DISPATCH_TOKEN ? "scheduled by Cloudflare at " + UPDATE_TIMES.join(", ") + " New York time"
+          : "add GH_DISPATCH_TOKEN to schedule updates" }), {
         headers: { "content-type": "application/json", "cache-control": "no-store" },
       });
     }
@@ -29,10 +33,14 @@ export default {
     if (h) return h({ request, env });
     return gate({ request, env, next: () => env.ASSETS.fetch(request) });
   },
-  // Cloudflare cron triggers (see "triggers" in wrangler.jsonc) start the GitHub "Update board" workflow on time.
+  // Cloudflare's cron (every half hour, see "triggers" in wrangler.jsonc) starts the GitHub "Update board"
+  // workflow at UPDATE_TIMES, New York time, so daylight saving time is handled here rather than in UTC crons.
   // GitHub's own schedule often runs hours late, so it is only a backup.
   async scheduled(event, env, ctx) {
     if (!env.GH_DISPATCH_TOKEN) return;
+    const et = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit",
+      hourCycle: "h23" }).format(new Date(event.scheduledTime));
+    if (!UPDATE_TIMES.includes(et)) return;
     const repo = env.GH_REPO || "crrogers34-ai/NBA-PROP-BOARD";
     ctx.waitUntil(
       fetch(`https://api.github.com/repos/${repo}/actions/workflows/update-board.yml/dispatches`, {
