@@ -1,20 +1,21 @@
 {
- "generated": "2026-12-19T02:43:27+00:00",
- "games": 188,
- "pending": 12,
- "avg_chance_actual": 0.0957,
- "avg_book_chance_actual": 0.1057,
- "book_games": 172,
+ "generated": "2026-12-19T17:07:26+00:00",
+ "games": 200,
+ "pending": 0,
+ "avg_chance_actual": 0.096,
+ "avg_book_chance_actual": 0.1053,
+ "book_games": 184,
  "top3": 0.335,
- "team_first_right": 0.543,
- "tip_winner_scored_first": 0.601,
+ "team_first_right": 0.54,
+ "tip_winner_scored_first": 0.6,
  "starter_share": 1.0,
  "how_actual": {
-  "Three": 0.34,
-  "Jump shot": 0.282,
-  "Layup": 0.202,
-  "Dunk": 0.117,
-  "Floater": 0.059
+  "Three": 0.335,
+  "Jump shot": 0.295,
+  "Layup": 0.19,
+  "Dunk": 0.12,
+  "Floater": 0.055,
+  "Hook shot": 0.005
  },
  "how_sim": {
   "Three": 0.331,
@@ -25,11 +26,131 @@
   "Hook shot": 0.057
  },
  "bets": {
-  "count": 550,
-  "wins": 57,
-  "units": -1.84
+  "count": 589,
+  "wins": 59,
+  "units": -24.64
  },
  "recent": [
+  {
+   "date": "2026-12-18",
+   "game": "CHI at SAS",
+   "n": "Josh Giddey",
+   "t": "CHI",
+   "how": "Jump shot",
+   "p": 0.0712,
+   "rank": 8,
+   "p_book": 0.0699
+  },
+  {
+   "date": "2026-12-18",
+   "game": "CLE at DET",
+   "n": "Sam Merrill",
+   "t": "CLE",
+   "how": "Three",
+   "p": 0.0669,
+   "rank": 10,
+   "p_book": 0.0752
+  },
+  {
+   "date": "2026-12-18",
+   "game": "GSW at TOR",
+   "n": "Immanuel Quickley",
+   "t": "TOR",
+   "how": "Jump shot",
+   "p": 0.1035,
+   "rank": 4,
+   "p_book": 0.1156
+  },
+  {
+   "date": "2026-12-18",
+   "game": "HOU at MEM",
+   "n": "Alperen Sengun",
+   "t": "HOU",
+   "how": "Three",
+   "p": 0.1238,
+   "rank": 3,
+   "p_book": 0.114
+  },
+  {
+   "date": "2026-12-18",
+   "game": "LAC at MIA",
+   "n": "Brandon Ingram",
+   "t": "LAC",
+   "how": "Jump shot",
+   "p": 0.1152,
+   "rank": 5,
+   "p_book": 0.1261
+  },
+  {
+   "date": "2026-12-18",
+   "game": "LAL at MIN",
+   "n": "LaMelo Ball",
+   "t": "MIN",
+   "how": "Jump shot",
+   "p": 0.1354,
+   "rank": 3,
+   "p_book": 0.1141
+  },
+  {
+   "date": "2026-12-18",
+   "game": "NYK at WAS",
+   "n": "Kyshawn George",
+   "t": "WAS",
+   "how": "Hook shot",
+   "p": 0.0843,
+   "rank": 8,
+   "p_book": 0.0896
+  },
+  {
+   "date": "2026-12-18",
+   "game": "OKC at CHA",
+   "n": "Ajay Mitchell",
+   "t": "OKC",
+   "how": "Jump shot",
+   "p": 0.1038,
+   "rank": 4,
+   "p_book": 0.0887
+  },
+  {
+   "date": "2026-12-18",
+   "game": "ORL at BKN",
+   "n": "Goga Bitadze",
+   "t": "ORL",
+   "how": "Dunk",
+   "p": 0.0874,
+   "rank": 8,
+   "p_book": 0.0999
+  },
+  {
+   "date": "2026-12-18",
+   "game": "PHX at MIL",
+   "n": "Kel'el Ware",
+   "t": "MIL",
+   "how": "Dunk",
+   "p": 0.0883,
+   "rank": 7,
+   "p_book": 0.0921
+  },
+  {
+   "date": "2026-12-18",
+   "game": "SAC at NOP",
+   "n": "Jalen Green",
+   "t": "NOP",
+   "how": "Three",
+   "p": 0.1128,
+   "rank": 3,
+   "p_book": 0.1047
+  },
+  {
+   "date": "2026-12-18",
+   "game": "UTA at BOS",
+   "n": "Lauri Markkanen",
+   "t": "UTA",
+   "how": "Jump shot",
+   "p": 0.1125,
+   "rank": 3,
+   "p_book": 0.1025
+  },
   {
    "date": "2026-12-17",
    "game": "ATL at DEN",
@@ -59,144 +180,25 @@
    "p": 0.1115,
    "rank": 4,
    "p_book": 0.1199
-  },
-  {
-   "date": "2026-12-16",
-   "game": "CLE at ORL",
-   "n": "Evan Mobley",
-   "t": "CLE",
-   "how": "Jump shot",
-   "p": 0.0888,
-   "rank": 6,
-   "p_book": 0.123
-  },
-  {
-   "date": "2026-12-16",
-   "game": "DAL at BKN",
-   "n": "Cooper Flagg",
-   "t": "DAL",
-   "how": "Dunk",
-   "p": 0.166,
-   "rank": 1,
-   "p_book": 0.1511
-  },
-  {
-   "date": "2026-12-16",
-   "game": "GSW at IND",
-   "n": "Brandin Podziemski",
-   "t": "GSW",
-   "how": "Jump shot",
-   "p": 0.1021,
-   "rank": 4,
-   "p_book": 0.0781
-  },
-  {
-   "date": "2026-12-16",
-   "game": "LAC at CHA",
-   "n": "Grayson Allen",
-   "t": "CHA",
-   "how": "Layup",
-   "p": 0.093,
-   "rank": 5,
-   "p_book": 0.0849
-  },
-  {
-   "date": "2026-12-16",
-   "game": "LAL at MIN",
-   "n": "Luka Doncic",
-   "t": "LAL",
-   "how": "Floater",
-   "p": 0.1705,
-   "rank": 1,
-   "p_book": 0.1575
-  },
-  {
-   "date": "2026-12-16",
-   "game": "MIA at MEM",
-   "n": "Jaylen Wells",
-   "t": "MEM",
-   "how": "Three",
-   "p": 0.0899,
-   "rank": 7,
-   "p_book": 0.0902
-  },
-  {
-   "date": "2026-12-16",
-   "game": "MIL at HOU",
-   "n": "Kevin Durant",
-   "t": "HOU",
-   "how": "Jump shot",
-   "p": 0.1497,
-   "rank": 1,
-   "p_book": 0.1072
-  },
-  {
-   "date": "2026-12-16",
-   "game": "NYK at NOP",
-   "n": "OG Anunoby",
-   "t": "NYK",
-   "how": "Dunk",
-   "p": 0.1031,
-   "rank": 5,
-   "p_book": 0.0966
-  },
-  {
-   "date": "2026-12-16",
-   "game": "PHX at DET",
-   "n": "Duncan Robinson",
-   "t": "DET",
-   "how": "Three",
-   "p": 0.0896,
-   "rank": 8,
-   "p_book": 0.0755
-  },
-  {
-   "date": "2026-12-16",
-   "game": "SAC at OKC",
-   "n": "Aday Mara",
-   "t": "OKC",
-   "how": "Dunk",
-   "p": 0.1002,
-   "rank": 5,
-   "p_book": 0
-  },
-  {
-   "date": "2026-12-16",
-   "game": "SAS at TOR",
-   "n": "Victor Wembanyama",
-   "t": "SAS",
-   "how": "Dunk",
-   "p": 0.1966,
-   "rank": 1,
-   "p_book": 0.1681
-  },
-  {
-   "date": "2026-12-16",
-   "game": "UTA at CHI",
-   "n": "Lauri Markkanen",
-   "t": "UTA",
-   "how": "Three",
-   "p": 0.1285,
-   "rank": 2,
-   "p_book": 0.1
   }
  ],
  "season": {
-  "games": 399,
+  "games": 411,
   "how": {
-   "Three": 0.328,
-   "Jump shot": 0.278,
-   "Layup": 0.208,
-   "Dunk": 0.12,
-   "Floater": 0.065
+   "Three": 0.326,
+   "Jump shot": 0.285,
+   "Layup": 0.202,
+   "Dunk": 0.122,
+   "Floater": 0.063,
+   "Hook shot": 0.002
   },
   "position": {
-   "Guard": 0.446,
-   "Forward": 0.396,
-   "Center": 0.158
+   "Guard": 0.448,
+   "Forward": 0.392,
+   "Center": 0.161
   },
   "starter_share": 1.0,
-  "tip_winner_scored_first": 0.602,
+  "tip_winner_scored_first": 0.601,
   "first_quarter": 1.0
  }
 }
