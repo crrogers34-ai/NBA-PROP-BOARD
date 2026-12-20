@@ -1,20 +1,20 @@
 {
- "generated": "2026-12-20T02:26:26+00:00",
- "games": 200,
- "pending": 4,
- "avg_chance_actual": 0.096,
- "avg_book_chance_actual": 0.1053,
- "book_games": 184,
- "top3": 0.335,
- "team_first_right": 0.54,
- "tip_winner_scored_first": 0.6,
+ "generated": "2026-12-20T17:21:28+00:00",
+ "games": 204,
+ "pending": 0,
+ "avg_chance_actual": 0.0961,
+ "avg_book_chance_actual": 0.105,
+ "book_games": 188,
+ "top3": 0.333,
+ "team_first_right": 0.549,
+ "tip_winner_scored_first": 0.598,
  "starter_share": 1.0,
  "how_actual": {
-  "Three": 0.335,
-  "Jump shot": 0.295,
-  "Layup": 0.19,
-  "Dunk": 0.12,
-  "Floater": 0.055,
+  "Three": 0.333,
+  "Jump shot": 0.294,
+  "Layup": 0.191,
+  "Dunk": 0.123,
+  "Floater": 0.054,
   "Hook shot": 0.005
  },
  "how_sim": {
@@ -26,11 +26,51 @@
   "Hook shot": 0.057
  },
  "bets": {
-  "count": 589,
-  "wins": 59,
-  "units": -24.64
+  "count": 602,
+  "wins": 62,
+  "units": -2.99
  },
  "recent": [
+  {
+   "date": "2026-12-19",
+   "game": "CHI at DAL",
+   "n": "Zaccharie Risacher",
+   "t": "DAL",
+   "how": "Dunk",
+   "p": 0.1088,
+   "rank": 4,
+   "p_book": 0.0991
+  },
+  {
+   "date": "2026-12-19",
+   "game": "LAL at DEN",
+   "n": "Christian Braun",
+   "t": "DEN",
+   "how": "Layup",
+   "p": 0.074,
+   "rank": 8,
+   "p_book": 0.0661
+  },
+  {
+   "date": "2026-12-19",
+   "game": "ORL at ATL",
+   "n": "Kingston Flemings",
+   "t": "ATL",
+   "how": "Jump shot",
+   "p": 0.0942,
+   "rank": 5,
+   "p_book": 0.0807
+  },
+  {
+   "date": "2026-12-19",
+   "game": "POR at CHA",
+   "n": "Ja Morant",
+   "t": "POR",
+   "how": "Three",
+   "p": 0.1207,
+   "rank": 3,
+   "p_book": 0.1239
+  },
   {
    "date": "2026-12-18",
    "game": "CHI at SAS",
@@ -140,65 +180,25 @@
    "p": 0.1128,
    "rank": 3,
    "p_book": 0.1047
-  },
-  {
-   "date": "2026-12-18",
-   "game": "UTA at BOS",
-   "n": "Lauri Markkanen",
-   "t": "UTA",
-   "how": "Jump shot",
-   "p": 0.1125,
-   "rank": 3,
-   "p_book": 0.1025
-  },
-  {
-   "date": "2026-12-17",
-   "game": "ATL at DEN",
-   "n": "Nikola Jokic",
-   "t": "DEN",
-   "how": "Layup",
-   "p": 0.1482,
-   "rank": 1,
-   "p_book": 0.1655
-  },
-  {
-   "date": "2026-12-17",
-   "game": "DAL at PHI",
-   "n": "Jaylen Brown",
-   "t": "PHI",
-   "how": "Jump shot",
-   "p": 0,
-   "rank": null,
-   "p_book": 0.1195
-  },
-  {
-   "date": "2026-12-17",
-   "game": "POR at IND",
-   "n": "Ja Morant",
-   "t": "POR",
-   "how": "Jump shot",
-   "p": 0.1115,
-   "rank": 4,
-   "p_book": 0.1199
   }
  ],
  "season": {
-  "games": 411,
+  "games": 415,
   "how": {
-   "Three": 0.326,
-   "Jump shot": 0.285,
+   "Three": 0.325,
+   "Jump shot": 0.284,
    "Layup": 0.202,
-   "Dunk": 0.122,
+   "Dunk": 0.123,
    "Floater": 0.063,
    "Hook shot": 0.002
   },
   "position": {
-   "Guard": 0.448,
-   "Forward": 0.392,
-   "Center": 0.161
+   "Guard": 0.451,
+   "Forward": 0.39,
+   "Center": 0.159
   },
   "starter_share": 1.0,
-  "tip_winner_scored_first": 0.601,
+  "tip_winner_scored_first": 0.6,
   "first_quarter": 1.0
  }
 }
