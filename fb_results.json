@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-21T20:37:46+00:00",
+ "generated": "2026-12-22T01:30:33+00:00",
  "games": 214,
- "pending": 0,
+ "pending": 10,
  "avg_chance_actual": 0.096,
  "avg_book_chance_actual": 0.1047,
  "book_games": 196,
@@ -49,7 +49,7 @@
    "how": "Layup",
    "p": 0.0992,
    "rank": 4,
-   "p_book": 0.0
+   "p_book": 0
   },
   {
    "date": "2026-12-20",
@@ -59,7 +59,7 @@
    "how": "Dunk",
    "p": 0.0001,
    "rank": 12,
-   "p_book": 0.0
+   "p_book": 0
   },
   {
    "date": "2026-12-20",
