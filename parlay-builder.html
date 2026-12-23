@@ -13,89 +13,115 @@
 <aside class="side" id="side" aria-label="Main menu"><nav><a href="index.html">Home</a><a href="prop-board.html">Prop Board</a><a href="prop-board.html?tab=matchup">Matchup Analyzer</a><a href="most-probable.html">Most Probable</a><a href="parlay-builder.html" aria-current="page">Parlay Builder</a><a href="first-basket.html">First Basket</a><a href="rest-travel.html">Rest &amp; Travel</a><a href="about.html">About</a><a href="pricing.html">Pricing</a></nav></aside>
 <div class="wrap wide">
 <h1>Parlay Builder</h1>
-<p class="sub">Pick a game, tap odds to build your slip, then compare the parlay price at each sportsbook. Only books posting the same line for every leg are compared.</p>
-<p class="sub" id="pn" style="font-size:13px;margin-top:-6px"></p>
-<div class="pbwrap"><div id="pbmain"></div><aside class="slipbox" id="slip" aria-label="Bet slip"></aside></div>
-<button class="btn fab" id="fab">Slip (0)</button>
+<p class="sub">Pick a game and set your boost rules. We simulate the game 10,000 times to see which legs hit together, then suggest same-game parlays that fit.</p>
+<div class="ctl pl-ctl">
+<label>Game <select id="pg"></select></label>
+<label>Book <select id="pk"><option value="DK">DraftKings</option><option value="FD">FanDuel</option><option value="MGM">BetMGM</option><option value="CZR">Caesars</option></select></label>
+<label>Legs <select id="pmin"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select> to <select id="pmax"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label>
+<label>Min odds <select id="podds"><option value="0">Any</option><option value="100">+100</option><option value="200">+200</option><option value="300" selected>+300</option><option value="400">+400</option><option value="500">+500</option><option value="1000">+1000</option></select></label>
+<label>Profit boost <select id="pboost"><option value="0">None</option><option value="20">20%</option><option value="25" selected>25%</option><option value="30">30%</option><option value="50">50%</option><option value="100">100%</option></select></label>
+</div>
+<p class="note" id="pst">Loading tonight's games...</p>
+<h2 class="ma-h">Recommended parlays</h2>
+<div id="pls"></div>
+<p class="tm pl-n">Each leg's chance is the same blend of our projection and the sportsbook price the Prop Board uses. The 10,000 simulations show how much more (or less) often the legs hit together than they would separately, and the hit chance includes that. <b>Worth it at</b> is the lowest parlay price that pays off with your boost. Sportsbooks usually pay less than the legs multiplied on same-game parlays whose legs move together, so check your book's actual price against it. The edge assumes the book prices those links in, so it comes from the legs themselves. Our prop edges have run close to break-even this season, so treat these as estimates, not guarantees.</p>
+<h2 class="ma-h">Watch a simulated game</h2>
+<p class="tm">One play-by-play run of the same game. Hit Simulate again as often as you like; the recommendations above come from all 10,000.</p>
+<div id="psim"></div>
 <p class="sub fine">For entertainment and information only. Not financial advice, and no outcome is guaranteed. 21+ where legal. If you or someone you know has a gambling problem, call 1-800-GAMBLER.</p>
 </div>
 <script src="sim.js"></script>
+<script src="pbp.js"></script>
 <script>
-var BKS=["DK","FD","MGM","CZR"],BN={DK:"DraftKings",FD:"FanDuel",MGM:"BetMGM",CZR:"Caesars"},HOME={DK:"https://sportsbook.draftkings.com",FD:"https://sportsbook.fanduel.com",MGM:"https://sports.betmgm.com",CZR:"https://sportsbook.caesars.com"};
-var G=[],LG={},SLIP=[],ST={gid:null,tab:"lines",mk:"All",stake:10,sample:true};
+/* Sim parlay builder. For the chosen game: candidate legs (props and game lines at the chosen book), each
+   with our blended chance; N simulated games give each leg's hit/miss per run as a bitset; every combo's
+   joint hit rate in the sims sets a correlation factor (joint / product of the legs' sim rates), applied to
+   the product of our blended chances. */
+var N=10000,MAXC=18,SEED=900000;
+var GJ=null,PR=null,BD=null,LN=null,G=null,E=null,LEGS=[],BITS=[],WORDS=Math.ceil(N/32),busy=0;
+var MKN={Points:"points",Rebounds:"rebounds",Assists:"assists","3PM":"threes",PRA:"PRA"};
+var pg=document.getElementById("pg"),pk=document.getElementById("pk"),pst=document.getElementById("pst"),pls=document.getElementById("pls");
+function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function dec(o){return o>0?1+o/100:1+100/-o}
 function am(d){return d>=2?"+"+Math.round((d-1)*100):"-"+Math.round(100/(d-1))}
-function frp(p){return p>=.5?-Math.round(100*p/(1-p)):Math.round(100*(1-p)/p)}
-function mode(a){var c={},b=null;a.forEach(function(x){c[x]=(c[x]||0)+1;if(b===null||c[x]>c[b])b=x});return b}
-function pt(x){return x>0?"+"+x:""+x}
-function best(l){var b=null;BKS.forEach(function(k){var o=l.books[k];if(o&&(b===null||dec(o.odds)>dec(l.books[b].odds)))b=k});return b}
-function toBooks(recs){var o={};recs.forEach(function(r){if(r.odds!=null&&(!o[r.bk]||dec(r.odds)>dec(o[r.bk].odds)))o[r.bk]={odds:r.odds,link:r.link||HOME[r.bk]}});return o}
-function addLeg(g,id,mk,label,sub,p,books){var l={id:id,gid:g.id,mk:mk,label:label,sub:sub,p:p,books:books};LG[id]=l;g.legs.push(l);return l}
-function buildGame(g,L){g.legs=[];g.props=[];var m=g.spread,t=g.total;
-[[g.away,g.win_away],[g.home,g.win_home]].forEach(function(x){var b=toBooks(L.h2h.filter(function(r){return r.team===x[0]}));if(Object.keys(b).length)addLeg(g,g.id+":ml:"+x[0],g.id+"|ml",x[0]+" ML","Moneyline",x[1],b)});
-var hp=L.spreads.filter(function(r){return r.team===g.home}).map(function(r){return r.point});
-if(hp.length){var p=mode(hp),ph=1-cdf((-p-m)/MSD);
-addLeg(g,g.id+":sp:"+g.away,g.id+"|sp",g.away+" "+pt(-p),"Spread",1-ph,toBooks(L.spreads.filter(function(r){return r.team===g.away&&r.point===-p})));
-addLeg(g,g.id+":sp:"+g.home,g.id+"|sp",g.home+" "+pt(p),"Spread",ph,toBooks(L.spreads.filter(function(r){return r.team===g.home&&r.point===p})))}
-var tp=L.totals.map(function(r){return r.point});
-if(tp.length){var T=mode(tp),po=1-cdf((T-t)/TSD);["Over","Under"].forEach(function(s){addLeg(g,g.id+":to:"+s,g.id+"|to",s+" "+T,"Total",s==="Over"?po:1-po,toBooks(L.totals.filter(function(r){return r.side===s&&r.point===T})))})}}
-function buildProps(P){P.forEach(function(d){var g=G.filter(function(x){return(x.home===d.t&&x.away===d.o)||(x.away===d.t&&x.home===d.o)})[0];if(!g||!d.books||!d.books.length)return;
-var ln=mode(d.books.map(function(b){return b.line})),at=d.books.filter(function(b){return b.line===ln}),po=1-cdf((ln-d.proj)/d.sd),mk=d.n+"|"+d.m,id=g.id+":pr:"+mk;
-var ov=addLeg(g,id+":O",mk,d.n+" O "+ln+" "+d.m,"Prop",po,toBooks(at.map(function(b){return{bk:b.bk,odds:b.ov,link:b.lov}})));
-var un=addLeg(g,id+":U",mk,d.n+" U "+ln+" "+d.m,"Prop",1-po,toBooks(at.map(function(b){return{bk:b.bk,odds:b.un,link:b.lun}})));
-g.props.push({n:d.n,t:d.t,m:d.m,line:ln,over:ov,under:un,inj:d.inj||""})})}
-function J(i){return((i*7)%5-2)*5}
-function sampleData(){var S=sampleGames(),lines=[];
-S.forEach(function(g,i){var L={h2h:[],spreads:[],totals:[]};BKS.forEach(function(k,j){
-[[g.away,g.win_away],[g.home,g.win_home]].forEach(function(x){L.h2h.push({bk:k,team:x[0],odds:Math.round(frp(Math.min(.97,x[1]+.025))/5)*5+J(i+j+(x[0]===g.home?1:0)),link:HOME[k]})});
-var hp=-Math.round(g.spread*2)/2+(k==="CZR"?.5:0);
-L.spreads.push({bk:k,team:g.home,point:hp,odds:-110+J(i+j),link:HOME[k]});L.spreads.push({bk:k,team:g.away,point:-hp,odds:-110+J(i+j+1),link:HOME[k]});
-var tp=Math.round(g.total*2)/2+(k==="MGM"?1:0);["Over","Under"].forEach(function(s,n){L.totals.push({bk:k,side:s,point:tp,odds:-110+J(i+j+n),link:HOME[k]})})});lines.push(L)});
-var P=sampleBoard().filter(function(d){return d.m!=="PRA"&&d.proj>=4||d.m==="3PM"}).map(function(d){d.books=d.books.map(function(b){b.lov=HOME[b.bk];b.lun=HOME[b.bk];return b});return d});
-return{games:S,lines:lines,props:P}}
-function load(games,lines,props,sample){G=games;LG={};SLIP=[];ST.sample=sample;ST.gid=G.length?G[0].id:null;
-G.forEach(function(g,i){buildGame(g,lines[i]||{h2h:[],spreads:[],totals:[]})});buildProps(props);render()}
-function fromReal(gj,lj,bj){var lines=[],games=[];gj.games.forEach(function(g){var L=(lj.games||[]).filter(function(x){return x.home===g.home&&x.away===g.away})[0];if(L){games.push({id:g.id,home:g.home,away:g.away,when:g.when,spread:g.spread,total:g.total,win_home:g.win_home,win_away:g.win_away});lines.push(L)}});
-if(!games.length)return false;load(games,lines,(bj&&bj.props)||[],false);return true}
-function toggle(id){var l=LG[id],i=SLIP.indexOf(id);if(i>=0){SLIP.splice(i,1)}else{SLIP=SLIP.filter(function(x){return LG[x].mk!==l.mk});SLIP.push(id)}render()}
-function legBtn(l){var b=best(l);if(b===null)return'<button class="leg" disabled><span>'+l.label+'</span><span class="num">-</span></button>';
-return'<button class="leg'+(SLIP.indexOf(l.id)>=0?" on":"")+'" data-leg="'+l.id+'"><span>'+l.label+'</span><span class="num">'+fo(l.books[b].odds)+'</span></button>'}
-function pair(g,sub){var L=g.legs.filter(function(l){return l.sub===sub});return L.length?'<div class="tm" style="margin:8px 0 4px">'+sub+'</div><div class="lrow">'+L.map(legBtn).join("")+'</div>':""}
-function merged(k,links){if(k!=="FD"||links.length<2)return null;var ps=[],base=null;for(var i=0;i<links.length;i++){var m=/^(.*)\/addToBetslip\?marketId=([^&]+)&selectionId=([^&]+)/.exec(links[i]||"");if(!m)return null;base=m[1];ps.push("marketId["+i+"]="+m[2]+"&selectionId["+i+"]="+m[3])}return base+"/addToBetslip?"+ps.join("&")}
-function rows(){var legs=SLIP.map(function(i){return LG[i]});return BKS.map(function(k){var have=legs.filter(function(l){return l.books[k]}).length,ok=legs.length>0&&have===legs.length;
-return{k:k,have:have,ok:ok,d:ok?legs.reduce(function(a,l){return a*dec(l.books[k].odds)},1):null,links:ok?legs.map(function(l){return l.books[k].link}):[]}})}
-var MO=["All","Points","Rebounds","Assists","3PM","PRA"];
-function render(){var g=G.filter(function(x){return x.id===ST.gid})[0],h="";
-h+='<div class="seg">'+G.map(function(x){return'<button data-g="'+x.id+'" aria-pressed="'+(x.id===ST.gid)+'">'+x.away+" at "+x.home+'</button>'}).join("")+'</div>';
-h+='<div class="seg"><button data-tab="lines" aria-pressed="'+(ST.tab==="lines")+'">Game lines</button><button data-tab="props" aria-pressed="'+(ST.tab==="props")+'">Player props</button></div>';
-if(g&&ST.tab==="lines")h+='<p class="sub" style="margin:0 0 4px">'+g.when+'</p>'+(g.legs.length?pair(g,"Moneyline")+pair(g,"Spread")+pair(g,"Total"):'<p class="empty">No game lines loaded for this game.</p>');
-if(g&&ST.tab==="props"){var ms=["All"].concat(g.props.map(function(p){return p.m}).filter(function(v,i,a){return a.indexOf(v)===i})).sort(function(a,b){var x=MO.indexOf(a),y=MO.indexOf(b);return(x<0?99:x)-(y<0?99:y)});
-h+='<div class="seg">'+ms.map(function(m){return'<button data-mk="'+m+'" aria-pressed="'+(m===ST.mk)+'">'+m+'</button>'}).join("")+'</div>';
-var L=g.props.filter(function(p){return ST.mk==="All"||p.m===ST.mk});
-h+=L.length?L.map(function(p){return'<div class="tm" style="margin:8px 0 4px"><b>'+p.n+'</b>'+(p.inj?' <span class="tg">'+p.inj+'</span>':'')+' &middot; '+p.m+' '+p.line+'</div><div class="lrow">'+legBtn(p.over)+legBtn(p.under)+'</div>'}).join(""):'<p class="empty">No player props for this game yet.</p>'}
-document.getElementById("pbmain").innerHTML=h;renderSlip()}
-function renderSlip(){var n=SLIP.length,legs=SLIP.map(function(i){return LG[i]}),h='<h2 class="sec">Bet slip ('+n+')</h2>';
-if(!n){h+='<p class="sub">Tap any odds to add a leg. Add two or more to build a parlay.</p>'}else{
-h+=legs.map(function(l){var b=best(l);return'<div class="sl"><div><div class="nm">'+l.label+'</div><div class="tm">'+l.sub+(b?" &middot; best "+fo(l.books[b].odds)+" "+b:"")+'</div></div><button class="lg" data-rm="'+l.id+'" aria-label="Remove leg">&times;</button></div>'}).join("");
-var gs={},sgp=false;legs.forEach(function(l){if(gs[l.gid])sgp=true;gs[l.gid]=1});
-h+='<label class="tm" style="display:block;margin:10px 0 6px">Stake $ <input class="ci" id="stk" inputmode="decimal" value="'+ST.stake+'"></label>';
-var R=rows(),bk=null;R.forEach(function(r){if(r.ok&&(bk===null||r.d>bk.d))bk=r});
-h+='<div class="tw"><table class="nw"><thead><tr><th>Book</th><th>'+(n>1?"Parlay":"Odds")+'</th><th>Pays</th><th></th></tr></thead><tbody>'+R.map(function(r){
-if(!r.ok)return'<tr class="dim"><td>'+BN[r.k]+'</td><td colspan="3" class="tm">'+(r.have+" of "+n+" legs at this line")+'</td></tr>';
-var pay=ST.stake>0?"$"+(ST.stake*r.d).toFixed(2):"-",mg=merged(r.k,r.links),href=mg||r.links[0];
-var det=mg?"":(n>1?'<details><summary class="tm">Add each leg</summary>'+legs.map(function(l,i){return'<div class="tm"><a href="'+r.links[i]+'" target="_blank" rel="noopener">'+l.label+'</a></div>'}).join("")+'</details>':"");
-return'<tr'+(r===bk?' class="bestrow"':"")+'><td>'+BN[r.k]+(r===bk?' <span class="tg">Best</span>':"")+'</td><td class="num">'+am(r.d)+'</td><td class="num">'+pay+'</td><td><a class="lg" href="'+href+'" target="_blank" rel="noopener">'+(mg?"Open parlay":"Open")+'</a>'+det+'</td></tr>'}).join("")+'</tbody></table></div>';
-var pm=1,hasP=true;legs.forEach(function(l){if(l.p==null)hasP=false;else pm*=l.p});
-if(hasP&&n>1)h+='<p class="tm" style="margin-top:8px">Model chance about '+(pm*100).toFixed(1)+'% (fair odds '+(pm<.5?"+":"")+frp(pm)+'). This assumes the legs are independent, which same-game legs usually are not.</p>';
-if(sgp)h+='<p class="note" style="margin-top:8px">Same-game parlay: books price how the legs relate, so the final price at the book is often lower than shown here.</p>';
-h+='<p class="tm" style="margin-top:8px">Prices are estimates from the latest data. The sportsbook slip shows the final price, and your state or app may change where links land. 21+ only.</p><button class="btn alt" id="clr" style="margin-top:8px">Clear slip</button>'}
-document.getElementById("slip").innerHTML=h;document.getElementById("fab").textContent="Slip ("+n+")"}
-document.getElementById("pbmain").onclick=function(e){var b;if(b=e.target.closest("[data-leg]"))toggle(b.getAttribute("data-leg"));else if(b=e.target.closest("[data-g]")){ST.gid=b.getAttribute("data-g");ST.mk="All";render()}else if(b=e.target.closest("[data-tab]")){ST.tab=b.getAttribute("data-tab");render()}else if(b=e.target.closest("[data-mk]")){ST.mk=b.getAttribute("data-mk");render()}};
-document.getElementById("slip").onclick=function(e){var b;if(b=e.target.closest("[data-rm]"))toggle(b.getAttribute("data-rm"));else if(e.target.closest("#clr")){SLIP=[];render()}};
-document.getElementById("slip").onchange=function(e){if(e.target.id==="stk"){ST.stake=parseFloat(e.target.value)||0;renderSlip()}};
-document.getElementById("fab").onclick=function(){document.getElementById("slip").scrollIntoView({behavior:"smooth"})};
-var SD=sampleData();load(SD.games,SD.lines,SD.props,true);document.getElementById("pn").textContent="Sample data with made-up lines. Real lines load on the live site.";
-Promise.all([get("games.json"),get("lines.json"),get("board.json")]).then(function(a){if(a[0]&&a[0].games&&a[1]&&a[1].games&&fromReal(a[0],a[1],a[2]))document.getElementById("pn").textContent="Live lines from DraftKings, FanDuel, BetMGM, and Caesars. Only books posting the same line are compared."});
+function stat(s,m){return m==="Points"?s.pts:m==="Rebounds"?s.reb:m==="Assists"?s.ast:m==="3PM"?s.tpm:s.pts+s.reb+s.ast}
+function started(g){return g.kick&&Date.parse(g.kick)<=Date.now()}
+function fillGames(){var L=GJ.games.slice().sort(function(a,b){return Date.parse(a.kick)-Date.parse(b.kick)});
+pg.innerHTML=L.map(function(g){return'<option value="'+esc(g.id)+'">'+esc(g.away+" at "+g.home+" \u00b7 "+g.when)+(started(g)?" (started)":"")+'</option>'}).join("");
+var first=L.filter(function(g){return!started(g)})[0]||L[0];if(first)pg.value=first.id}
+/* Candidate legs at book bk: each prop's better side, plus the better side of the spread and total. */
+function legsFor(g,bk){var L=[],key=g.away+"@"+g.home;
+(BD.props||[]).forEach(function(d){if(d.g!==key)return;var b=(d.books||[]).filter(function(x){return x.bk===bk})[0];if(!b)return;
+var sd=wsd(d),o=sideEdge(d,b,sd,"Over"),u=sideEdge(d,b,sd,"Under"),s=o.e>=u.e?o:u;
+if(s.odds<-250||s.odds>250)return;
+L.push({k:"p|"+d.n+"|"+d.m,lab:d.n+" "+s.side+" "+s.line+" "+MKN[d.m],t:d.t,n:d.n,m:d.m,side:s.side,line:s.line,odds:s.odds,p:s.p,edge:s.e})});
+var lg=(LN&&LN.games||[]).filter(function(x){return x.home===g.home&&x.away===g.away})[0];
+if(lg){function two(rows,f){var a=rows.filter(function(r){return r.bk===bk});if(a.length<2)return;var i0=imp(a[0].odds),i1=imp(a[1].odds),t=i0+i1;
+[0,1].forEach(function(j){var r=a[j],p=(j?i1:i0)/t;L.push(f(r,p,(p-imp(r.odds))*100))})}
+two(lg.spreads||[],function(r,p,e){return{k:"s|"+r.team,lab:r.team+" "+(r.point>0?"+":"")+r.point,team:r.team,line:r.point,type:"spread",odds:r.odds,p:p,edge:e}});
+two(lg.totals||[],function(r,p,e){return{k:"t|"+r.side,lab:r.side+" "+r.point+" total points",side:r.side,line:r.point,type:"total",odds:r.odds,p:p,edge:e}})}
+/* keep one side of each game line, then the best MAXC by edge */
+var seen={};L=L.sort(function(a,b){return b.edge-a.edge}).filter(function(x){var gk=x.type||x.k;if(seen[gk])return false;seen[gk]=1;return true});
+return L.slice(0,MAXC)}
+function hits(l,r,g){if(l.type==="spread"){var me=r.score[l.team],op=r.score[l.team===g.home?g.away:g.home];return me+l.line>op}
+if(l.type==="total"){var tot=r.score[g.home]+r.score[g.away];return l.side==="Over"?tot>l.line:tot<l.line}
+var s=r.S[l.t+"|"+l.n];if(!s)return null;var v=stat(s,l.m);return l.side==="Over"?v>l.line:v<l.line}
+/* Simulate the chosen game N times in chunks, recording every candidate leg's result per run. */
+function runSims(){var g=G,my=++busy,bk=pk.value;
+var players=(PR.players||[]).filter(function(p){return p.t===g.away||p.t===g.home});
+E=PBP.Engine({away:g.away,home:g.home,targetAway:+g.exp_away,targetHome:+g.exp_home,players:players});
+pls.innerHTML="";pst.textContent="Tuning the sim to this game's betting market...";
+setTimeout(function(){if(my!==busy)return;E.calibrate();
+var all=legsFor(g,bk);
+/* drop props whose player isn't in the sim */
+var probe=E.play(SEED-1,false);LEGS=all.filter(function(l){return hits(l,probe,g)!==null});
+BITS=LEGS.map(function(){return new Uint32Array(WORDS)});var i=0;
+(function chunk(){if(my!==busy)return;var end=Math.min(N,i+500);for(;i<end;i++){var r=E.play(SEED+i,false);
+for(var j=0;j<LEGS.length;j++)if(hits(LEGS[j],r,g))BITS[j][i>>5]|=1<<(i&31)}
+pst.textContent="Simulating "+g.away+" at "+g.home+": "+i.toLocaleString()+" of "+N.toLocaleString()+" games...";
+if(i<N)setTimeout(chunk,0);else{LEGS.forEach(function(l,j){l.ps=count([j])/N});recommend()}})()},30)}
+function count(ix){var c=0,a=BITS[ix[0]];for(var w=0;w<WORDS;w++){var x=a[w];for(var k=1;k<ix.length&&x;k++)x&=BITS[ix[k]][w];
+x=x-((x>>>1)&0x55555555);x=(x&0x33333333)+((x>>>2)&0x33333333);c+=(((x+(x>>>4))&0x0F0F0F0F)*0x01010101)>>>24}return c}
+/* Every combo within the leg limits: joint chance, prices, edge with the boost; keep the best few, varied. */
+function recommend(){if(!LEGS.length){pst.textContent="";pls.innerHTML='<p class="note">No props posted at this book for this game yet. Try another book, or check back after the next update.</p>';return}
+var lo=+document.getElementById("pmin").value,hi=Math.max(lo,+document.getElementById("pmax").value),need=+document.getElementById("podds").value,b=+document.getElementById("pboost").value/100;
+var out=[],n=LEGS.length;
+function walk(start,ix){if(ix.length>=lo){var e=score(ix,need,b);if(e)out.push(e)}if(ix.length===hi)return;
+for(var j=start;j<n;j++){ix.push(j);walk(j+1,ix);ix.pop()}}
+walk(0,[]);
+out.sort(function(a,b){return b.ev-a.ev});
+/* Best few at each leg count in range, kept varied: no two picks share nearly all legs, and no leg is in more than two. */
+var per=Math.max(2,Math.ceil(6/(hi-lo+1))),pick=[],used={};
+for(var k=lo;k<=hi;k++){var got=0;out.forEach(function(c){if(got>=per||c.ix.length!==k)return;
+if(c.ix.some(function(i){return(used[i]||0)>=2}))return;
+if(pick.some(function(q){return c.ix.filter(function(i){return q.ix.indexOf(i)>=0}).length>=Math.max(2,c.ix.length-1)}))return;
+pick.push(c);got++;c.ix.forEach(function(i){used[i]=(used[i]||0)+1})})}
+pst.textContent=LEGS.length+" candidate legs at "+pk.options[pk.selectedIndex].text+", "+out.length.toLocaleString()+" parlays checked.";
+draw(pick,b,need)}
+function score(ix,need,b){var j=count(ix);if(j<25)return null;
+var pin=1,ps=1,D=1,ii=1;ix.forEach(function(i){var l=LEGS[i];pin*=l.p;ps*=l.ps;D*=dec(l.odds);ii*=imp(l.odds)});
+var f=(j/N)/ps,p=Math.min(.99,pin*f);if(need&&D<1+need/100)return null;
+var Dc=1/(ii*f),ev=p*(1+(Dc-1)*(1+b))-1,evn=p*(1+(D-1)*(1+b))-1,min=1+(1/p-1)/(1+b);
+return{ix:ix.slice(),p:p,f:f,D:D,ev:ev,evn:evn,min:min}}
+function draw(L,b,need){if(!L.length){pls.innerHTML='<p class="note">No parlay meets these rules. Try fewer legs, a lower minimum or another book.</p>';return}
+var h=L.every(function(c){return c.ev<=0})?'<p class="note">None of these clears break-even with the legs as priced. They\'re the closest options.</p>':'';
+h+=L.map(function(c,k){var legs=c.ix.map(function(i){return LEGS[i]});
+var link=c.f>=1.08?"These legs hit together "+c.f.toFixed(2)+"x as often as they would separately.":c.f<=0.92?"These legs work against each other a little ("+c.f.toFixed(2)+"x).":"These legs are close to independent.";
+return'<div class="pl-card"><div class="pl-top"><b>'+legs.length+' legs \u00b7 '+am(c.D)+' at '+pk.value+'</b><span class="num '+(c.ev>0?"pos":"neg")+'">'+(c.ev>=0?"+":"")+(c.ev*100).toFixed(1)+'% edge</span></div>'
++'<ol class="pl-legs">'+legs.map(function(l){return'<li><span>'+esc(l.lab)+'</span><span class="num">'+fo(l.odds)+'</span></li>'}).join("")+'</ol>'
++'<div class="pl-stats"><div><span class="num">'+(c.p*100).toFixed(1)+'%</span>hit chance</div><div><span class="num">'+am(1/c.p)+'</span>fair odds</div><div><span class="num">'+am(c.min)+'</span>worth it at or better'+(b?' (with boost)':'')+'</div></div>'
++'<p class="tm">'+link+(c.f>=1.08?" Books usually price that in, so expect less than "+am(c.D)+".":"")+'</p></div>'}).join("");
+pls.innerHTML=h}
+function placeSim(){var g=G,box=document.getElementById("psim");box.innerHTML="";var d=document.createElement("div");box.appendChild(d);
+PBP.mount(d,{away:g.away,home:g.home,spread:g.spread,total:g.total,targetAway:+g.exp_away,targetHome:+g.exp_home,winHome:+g.win_home,
+players:(PR.players||[]).filter(function(p){return p.t===g.away||p.t===g.home}),sample:false})}
+function choose(){G=GJ.games.filter(function(g){return g.id===pg.value})[0];if(!G)return;placeSim();runSims()}
+pg.onchange=choose;pk.onchange=runSims;
+["pmin","pmax","podds","pboost"].forEach(function(id){document.getElementById(id).onchange=function(){if(LEGS.length&&BITS.length)recommend()}});
+Promise.all([get("games.json"),get("probable.json"),get("board.json"),get("lines.json")]).then(function(a){GJ=a[0];PR=a[1];BD=a[2];LN=a[3];
+if(BD&&BD.model_weight!=null)MW=BD.model_weight;if(BD&&BD.proj_error!=null)PE=BD.proj_error;
+if(!GJ||!GJ.games||!GJ.games.length||!PR||!BD){pst.textContent="The Parlay Builder uses tonight's live data, which loads for members after each update.";return}
+fillGames();choose()});
 </script>
 <script src="config.js"></script><script src="auth.js" data-wall></script><script src="menu.js"></script>
 </body>
