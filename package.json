@@ -1,0 +1,11 @@
+{
+  "name": "nba-prop-board",
+  "private": true,
+  "description": "Pick & Roll Analytics. The worker uses workers-og to draw share-link preview images.",
+  "dependencies": {
+    "workers-og": "^0.0.27"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}

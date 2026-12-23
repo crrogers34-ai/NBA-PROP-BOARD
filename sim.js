@@ -65,14 +65,14 @@ MW=m;C.sort(function(a,b){return b._pe-a._pe});var seen={},F=[],S=[];C.forEach(f
 var n=0;F.concat(S).forEach(function(d,i){if((d._pe>=PICK&&i<F.length)||n<MINP){d.play=true;d.pick=d._pk;n++}})}
 /* Share a prop: the phone's share sheet where there is one, otherwise copy the text and link. */
 var SHARE_MK={Points:"points",Rebounds:"rebounds",Assists:"assists","3PM":"threes",PRA:"PRA"};
+/* The link (/s?...) shows a preview card of the prop wherever it's pasted; window.SLATE is the board's date. */
 function shareProp(r,btn){
-  var l5=(r.l5||[]).filter(function(g){return g.v!=null}),hit=l5.filter(function(g){return r.side==="Over"?g.v>r.line:g.v<r.line}).length;
-  var text=r.n+" "+r.side+" "+r.line+" "+(SHARE_MK[r.m]||r.m)+" ("+fo(r.odds)+" "+r.bk+")\nOur projection: "+r.proj
-    +(l5.length?" \u00b7 "+r.side+" in "+hit+" of his last "+l5.length:"")+"\nvia Pick & Roll Analytics";
-  var url=location.origin+location.pathname.replace(/[^\/]*$/,"")+"prop-board.html?player="+encodeURIComponent(r.n);
+  var l5=(r.l5||[]).filter(function(g){return g.v!=null});
+  var q={d:window.SLATE||"",n:r.n,m:r.m,s:r.side,l:r.line,o:r.odds,b:r.bk,v:l5.slice(-5).map(function(g){return g.v}).join(",")};
+  var url=location.origin+"/s?"+Object.keys(q).map(function(k){return k+"="+encodeURIComponent(q[k])}).join("&");
   function say(t){if(!btn)return;var o=btn.textContent;btn.textContent=t;btn.disabled=true;setTimeout(function(){btn.textContent=o;btn.disabled=false},1800)}
-  if(navigator.share){navigator.share({title:r.n+" "+r.m,text:text,url:url}).catch(function(){});return}
-  var all=text+"\n"+url;
+  if(navigator.share){navigator.share({url:url}).catch(function(){});return}
+  var all=url;
   (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(all):Promise.reject()).then(function(){say("Copied")},function(){
     var t=document.createElement("textarea");t.value=all;t.setAttribute("readonly","");t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();
     var ok=false;try{ok=document.execCommand("copy")}catch(e){}document.body.removeChild(t);say(ok?"Copied":"Couldn't copy")})}

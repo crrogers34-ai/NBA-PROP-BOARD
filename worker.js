@@ -4,6 +4,7 @@ import { onRequestGet as login } from "./functions/api/login.js";
 import { onRequestGet as callback } from "./functions/api/callback.js";
 import { onRequestGet as me } from "./functions/api/me.js";
 import { onRequestGet as logout } from "./functions/api/logout.js";
+import { sharePage, shareImage } from "./share.js";
 
 const ROUTES = { "/api/login": login, "/api/callback": callback, "/api/me": me, "/api/logout": logout };
 const NAMES = ["WHOP_CLIENT_ID", "WHOP_API_KEY", "WHOP_PRODUCT_ID", "SESSION_SECRET"];
@@ -12,7 +13,7 @@ const NAMES = ["WHOP_CLIENT_ID", "WHOP_API_KEY", "WHOP_PRODUCT_ID", "SESSION_SEC
 const UPDATE_TIMES = ["07:00", "14:00", "18:30"];
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const u = new URL(request.url);
     // Login only works on the one address registered with Whop, so send other hostnames (www, workers.dev) there first.
     // Set CANONICAL_HOST in Cloudflare once the site has its own domain (for example: pickandrollanalytics.com).
@@ -29,6 +30,9 @@ export default {
         headers: { "content-type": "application/json", "cache-control": "no-store" },
       });
     }
+    // Share links and their preview images are public (link previews are fetched without a login).
+    if (path === "/s") return sharePage(request, env);
+    if (path === "/og.png") return shareImage(request, env, ctx);
     const h = ROUTES[path];
     if (h) return h({ request, env });
     return gate({ request, env, next: () => env.ASSETS.fetch(request) });
