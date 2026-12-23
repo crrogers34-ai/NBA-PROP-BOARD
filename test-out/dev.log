@@ -14,9 +14,9 @@ env.ASSETS         Assets        local
 
 
 [wrangler:info] Ready on http://127.0.0.1:8787
-[wrangler:info] GET /api/ping 200 OK (18ms)
-[wrangler:info] GET /s 200 OK (41ms)
+[wrangler:info] GET /api/ping 200 OK (17ms)
+[wrangler:info] GET /s 200 OK (42ms)
 init RESVG
 init RESVG
-[wrangler:info] GET /og.png 200 OK (211ms)
-[wrangler:info] GET /og.png 404 Not Found (23ms)
+[wrangler:info] GET /og.png 200 OK (47ms)
+[wrangler:info] GET /og.png 404 Not Found (28ms)
