@@ -7,10 +7,13 @@ on:
   push:
     branches: [share-cards]
 
+permissions:
+  contents: write
+
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 12
     env:
       WRANGLER_SEND_METRICS: "false"
     steps:
@@ -38,17 +41,14 @@ jobs:
           )
           echo "query: $Q"
           npx wrangler dev --port 8787 --ip 127.0.0.1 > dev.log 2>&1 &
-          for i in $(seq 1 60); do curl -s -o /dev/null http://127.0.0.1:8787/api/ping && break; sleep 2; done
-          curl -s "http://127.0.0.1:8787/s?$Q" -o share_page.html -w "page %{http_code}\n"
-          curl -s "http://127.0.0.1:8787/og.png?$Q" -o share_card.png -w "image %{http_code} %{content_type} %{size_download} bytes\n"
-          curl -s "http://127.0.0.1:8787/og.png?d=2026-01-01&n=Fake&m=Points&s=Over&l=10.5&o=-110&b=DK" -o /dev/null -w "made-up link %{http_code}\n"
-          head -c 1500 share_page.html; echo; tail -30 dev.log
-      - uses: actions/upload-artifact@v4
+          for i in $(seq 1 45); do curl -s -m 5 -o /dev/null http://127.0.0.1:8787/api/ping && echo "server up after $i tries" && break; sleep 2; done
+          curl -s -m 90 "http://127.0.0.1:8787/s?$Q" -o share_page.html -w "page %{http_code}\n" || echo "page request failed"
+          curl -s -m 120 "http://127.0.0.1:8787/og.png?$Q" -o share_card.png -w "image %{http_code} %{content_type} %{size_download} bytes\n" || echo "image request failed"
+          curl -s -m 60 "http://127.0.0.1:8787/og.png?d=2026-01-01&n=Fake&m=Points&s=Over&l=10.5&o=-110&b=DK" -o /dev/null -w "made-up link %{http_code}\n" || true
+          head -c 1500 share_page.html || true; echo; echo "--- dev.log"; tail -60 dev.log
+      - name: Save the outputs to the test branch
         if: always()
-        with:
-          name: share-test
-          path: |
-            share_page.html
-            share_card.png
-            package-lock.json
-            dev.log
+        run: |
+          mkdir -p test-out && cp -f share_page.html share_card.png package-lock.json dev.log test-out/ 2>/dev/null || true
+          git config user.name "share-test" && git config user.email "share-test@users.noreply.github.com"
+          git add -f test-out && git commit -m "Share test outputs [skip ci]" && git push || echo "nothing to save"
