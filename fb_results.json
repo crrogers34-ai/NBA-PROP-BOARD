@@ -1,36 +1,66 @@
 {
- "generated": "2026-12-23T03:11:03+00:00",
- "games": 224,
- "pending": 3,
- "avg_chance_actual": 0.0959,
- "avg_book_chance_actual": 0.1045,
- "book_games": 206,
- "top3": 0.33,
- "team_first_right": 0.54,
- "tip_winner_scored_first": 0.585,
+ "generated": "2026-12-23T15:37:51+00:00",
+ "games": 227,
+ "pending": 0,
+ "avg_chance_actual": 0.0956,
+ "avg_book_chance_actual": 0.1044,
+ "book_games": 209,
+ "top3": 0.326,
+ "team_first_right": 0.537,
+ "tip_winner_scored_first": 0.586,
  "starter_share": 1.0,
  "how_actual": {
-  "Three": 0.326,
-  "Jump shot": 0.281,
-  "Layup": 0.201,
-  "Dunk": 0.129,
-  "Floater": 0.058,
+  "Three": 0.322,
+  "Jump shot": 0.286,
+  "Layup": 0.203,
+  "Dunk": 0.128,
+  "Floater": 0.057,
   "Hook shot": 0.004
  },
  "how_sim": {
-  "Three": 0.331,
-  "Layup": 0.238,
+  "Three": 0.33,
+  "Layup": 0.239,
   "Jump shot": 0.221,
-  "Dunk": 0.077,
+  "Dunk": 0.078,
   "Floater": 0.075,
   "Hook shot": 0.057
  },
  "bets": {
-  "count": 663,
+  "count": 672,
   "wins": 68,
-  "units": -10.24
+  "units": -19.24
  },
  "recent": [
+  {
+   "date": "2026-12-22",
+   "game": "DAL at GSW",
+   "n": "Gui Santos",
+   "t": "GSW",
+   "how": "Jump shot",
+   "p": 0.0772,
+   "rank": 9,
+   "p_book": 0.1008
+  },
+  {
+   "date": "2026-12-22",
+   "game": "DET at OKC",
+   "n": "Isaiah Hartenstein",
+   "t": "OKC",
+   "how": "Layup",
+   "p": 0.0666,
+   "rank": 10,
+   "p_book": 0.1052
+  },
+  {
+   "date": "2026-12-22",
+   "game": "TOR at WAS",
+   "n": "Kyshawn George",
+   "t": "WAS",
+   "how": "Jump shot",
+   "p": 0.091,
+   "rank": 6,
+   "p_book": 0.0869
+  },
   {
    "date": "2026-12-21",
    "game": "CHI at MIA",
@@ -150,55 +180,25 @@
    "p": 0.0992,
    "rank": 4,
    "p_book": 0
-  },
-  {
-   "date": "2026-12-20",
-   "game": "HOU at TOR",
-   "n": "Collin Murray-Boyles",
-   "t": "TOR",
-   "how": "Dunk",
-   "p": 0.0001,
-   "rank": 12,
-   "p_book": 0
-  },
-  {
-   "date": "2026-12-20",
-   "game": "IND at LAC",
-   "n": "Andrew Nembhard",
-   "t": "IND",
-   "how": "Jump shot",
-   "p": 0.0733,
-   "rank": 8,
-   "p_book": 0.1052
-  },
-  {
-   "date": "2026-12-20",
-   "game": "OKC at ATL",
-   "n": "Jared McCain",
-   "t": "OKC",
-   "how": "Three",
-   "p": 0.1137,
-   "rank": 3,
-   "p_book": 0.0887
   }
  ],
  "season": {
-  "games": 435,
+  "games": 438,
   "how": {
-   "Three": 0.322,
-   "Jump shot": 0.278,
-   "Layup": 0.207,
+   "Three": 0.32,
+   "Jump shot": 0.281,
+   "Layup": 0.208,
    "Dunk": 0.126,
    "Floater": 0.064,
    "Hook shot": 0.002
   },
   "position": {
-   "Guard": 0.446,
-   "Forward": 0.395,
-   "Center": 0.159
+   "Guard": 0.443,
+   "Forward": 0.397,
+   "Center": 0.16
   },
   "starter_share": 1.0,
-  "tip_winner_scored_first": 0.593,
+  "tip_winner_scored_first": 0.594,
   "first_quarter": 1.0
  }
 }
