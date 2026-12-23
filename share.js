@@ -75,27 +75,30 @@ async function fonts(url, env) {
 
 // The image library (satori) needs every box with more than one piece of content to be display:flex,
 // and its HTML parser can split text into several pieces, so every <div> here is a flex box.
+// Text for the card: this HTML reader shows entities literally (&amp;), so use plain characters and only
+// keep out the two that could start or end a tag.
+const txt = (s) => String(s == null ? "" : s).replace(/[<>]/g, "");
 function card(p) {
   const stat = (big, small) => `<div style="display:flex;flex-direction:column;margin-right:56px">
-<div style="display:flex;font-family:'Barlow Condensed';font-weight:700;font-size:58px;line-height:1;color:${MAPLE}">${esc(big)}</div>
-<div style="display:flex;font-family:Barlow;font-size:24px;color:${MUTE};margin-top:8px">${esc(small)}</div></div>`;
+<div style="display:flex;font-family:'Barlow Condensed';font-weight:700;font-size:58px;line-height:1;color:${MAPLE}">${txt(big)}</div>
+<div style="display:flex;font-family:Barlow;font-size:24px;color:${MUTE};margin-top:8px">${txt(small)}</div></div>`;
   const top = Math.max(p.line * 1.35, ...p.v, 1);
   const bars = p.v.length ? `<div style="display:flex;flex-direction:column;align-items:flex-end">
 <div style="display:flex;align-items:flex-end;height:150px">${p.v.map((x) => {
     const hit = p.side === "Over" ? x > p.line : x < p.line;
     const h = Math.max(6, Math.round((x / top) * 120));
     return `<div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;margin-left:12px;height:150px">
-<div style="display:flex;font-family:Barlow;font-weight:600;font-size:22px;color:${MAPLE};margin-bottom:6px">${esc(num(x))}</div>
+<div style="display:flex;font-family:Barlow;font-weight:600;font-size:22px;color:${MAPLE};margin-bottom:6px">${txt(num(x))}</div>
 <div style="display:flex;width:40px;height:${h}px;border-radius:4px;background:${hit ? GREEN : RED}"></div></div>`;
   }).join("")}</div>
-<div style="display:flex;font-family:Barlow;font-size:22px;color:${MUTE};margin-top:10px">Last ${p.v.length} games vs ${esc(num(p.line))}</div></div>` : "";
+<div style="display:flex;font-family:Barlow;font-size:22px;color:${MUTE};margin-top:10px">Last ${p.v.length} games vs ${txt(num(p.line))}</div></div>` : "";
   return `<div style="display:flex;flex-direction:column;justify-content:space-between;width:1200px;height:630px;padding:56px 64px;background:${INK};color:${MAPLE}">
 <div style="display:flex;justify-content:space-between;align-items:center">
-<div style="display:flex;font-family:'Barlow Condensed';font-weight:700;font-size:34px;letter-spacing:2px;color:${MAPLE}">PICK&nbsp;<span style="color:${ORANGE}">&amp;</span>&nbsp;ROLL ANALYTICS</div>
-<div style="display:flex;font-family:Barlow;font-size:26px;color:${MUTE}">${esc(p.t)} \u00b7 ${esc(p.day)}</div></div>
+<div style="display:flex;font-family:'Barlow Condensed';font-weight:700;font-size:34px;letter-spacing:2px;color:${MAPLE}">PICK\u00a0<span style="color:${ORANGE}">&</span>\u00a0ROLL ANALYTICS</div>
+<div style="display:flex;font-family:Barlow;font-size:26px;color:${MUTE}">${txt(p.t)} \u00b7 ${txt(p.day)}</div></div>
 <div style="display:flex;flex-direction:column">
-<div style="display:flex;font-family:'Barlow Condensed';font-weight:600;font-size:72px;line-height:1;color:${MAPLE}">${esc(p.n)}</div>
-<div style="display:flex;font-family:'Barlow Condensed';font-weight:700;font-size:118px;line-height:1;color:${ORANGE};margin-top:6px">${esc(p.side.toUpperCase())} ${esc(num(p.line))} ${esc(MK[p.m].toUpperCase())}</div></div>
+<div style="display:flex;font-family:'Barlow Condensed';font-weight:600;font-size:72px;line-height:1;color:${MAPLE}">${txt(p.n)}</div>
+<div style="display:flex;font-family:'Barlow Condensed';font-weight:700;font-size:118px;line-height:1;color:${ORANGE};margin-top:6px">${txt(p.side.toUpperCase())} ${txt(num(p.line))} ${txt(MK[p.m].toUpperCase())}</div></div>
 <div style="display:flex;justify-content:space-between;align-items:flex-end">
 <div style="display:flex">${stat(odds(p.o), BOOKS[p.bk])}${stat(num(p.proj), "Our projection")}${p.v.length ? stat(`${p.hits} of ${p.v.length}`, `${p.side}, last ${p.v.length}`) : ""}</div>
 ${bars}</div></div>`;
@@ -108,7 +111,8 @@ export async function shareImage(request, env, ctx) {
   if (hit) return hit;
   const p = await prop(url, env);
   if (!p) return new Response("Not found", { status: 404 });
-  const img = new ImageResponse(card(p), { width: 1200, height: 630, fonts: await fonts(url, env) });
+  const html = card(p).replace(/>\s+</g, "><");   // whitespace between boxes would be drawn as text
+  const img = new ImageResponse(html, { width: 1200, height: 630, fonts: await fonts(url, env) });
   const res = new Response(img.body, { headers: { "content-type": "image/png", "cache-control": "public, max-age=604800" } });
   if (ctx) ctx.waitUntil(cache.put(key, res.clone()));
   return res;
