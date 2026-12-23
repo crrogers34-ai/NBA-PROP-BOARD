@@ -104,9 +104,10 @@ var k=r.n+'|'+r.m,s='<tr class="r" tabindex="0" data-k="'+k+'"><td><div class="n
 +'<td class="num">'+fo(r.odds)+'</td><td class="num">'+r.proj+'</td>'
 +'<td class="num">'+(r.p*100).toFixed(1)+'%</td>'
 +'<td><div class="eb"><span class="num">'+(r.e>=0?'+':'')+r.e.toFixed(1)+'%</span><i style="width:'+Math.max(0,Math.min(r.e*7,70))+'px"></i></div></td></tr>';
-if(open===k)s+='<tr class="dt"><td colspan="7"><div class="dtin"><div class="dtw"><div class="l5"><div class="l5h">Projected range</div>'+chart(r)+'</div>'+last5(r)+'</div>'+bt(r)+'<p>Blending the projection with the book\'s no-vig price gives '+r.side+' '+r.line+' a '+(r.p*100).toFixed(1)+'% chance. The book prices it at '+(imp(r.odds)*100).toFixed(1)+'%. Shopping across books adds '+r.gain.toFixed(1)+' points of edge over the worst price.</p><p><a href="#" class="toma" data-n="'+r.n+'">See '+r.n+'\'s full matchup</a></p></div></td></tr>';
+if(open===k)s+='<tr class="dt"><td colspan="7"><div class="dtin"><div class="dtw"><div class="l5"><div class="l5h">Projected range</div>'+chart(r)+'</div>'+last5(r)+'</div>'+bt(r)+'<p>Blending the projection with the book\'s no-vig price gives '+r.side+' '+r.line+' a '+(r.p*100).toFixed(1)+'% chance. The book prices it at '+(imp(r.odds)*100).toFixed(1)+'%. Shopping across books adds '+r.gain.toFixed(1)+' points of edge over the worst price.</p><p class="shr"><a href="#" class="toma" data-n="'+r.n+'">See '+r.n+'\'s full matchup</a><button class="sh" data-k="'+r.n+'|'+r.m+'">Share</button></p></div></td></tr>';
 return s}).join("")}
-tb.addEventListener("click",function(e){var lk=e.target.closest(".toma");if(lk){e.preventDefault();showPlayer(lk.getAttribute("data-n"));return}var tr=e.target.closest("tr.r");if(!tr)return;
+tb.addEventListener("click",function(e){var sb=e.target.closest(".sh");if(sb){var k=sb.getAttribute("data-k"),r=R.filter(function(x){return x.n+"|"+x.m===k})[0];if(r)shareProp(r,sb);return}
+var lk=e.target.closest(".toma");if(lk){e.preventDefault();showPlayer(lk.getAttribute("data-n"));return}var tr=e.target.closest("tr.r");if(!tr)return;
 var k=tr.getAttribute("data-k");open=open===k?null:k;draw()});
 tb.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){var tr=e.target.closest("tr.r");if(tr){e.preventDefault();tr.click()}}});
 mk.onchange=me.oninput=sh.onchange=function(){open=null;draw()};
@@ -136,7 +137,7 @@ mp.innerHTML=sel.map(function(x){return'<option value="'+esc(x.n)+'">'+esc(x.n)+
 var k=keep||wantP;if(k&&sel.some(function(x){return x.n===k}))mp.value=k}
 /* Expanded line: projected range and last 5 games against tonight's consensus line, as on the board. */
 function maDetail(r,line){var x={proj:r.proj,sd:r.sd,side:r.side,line:line,l5:r.l5,m:r.m};
-return'<div class="dtw"><div class="l5"><div class="l5h">Projected range</div>'+chart(x)+'</div>'+last5(x)+'</div>'}
+return'<p class="shr"><button class="sh" data-m="'+r.m+'">Share this prop</button></p><div class="dtw"><div class="l5"><div class="l5h">Projected range</div>'+chart(x)+'</div>'+last5(x)+'</div>'}
 function maDraw(){
 if(!MU){mo.innerHTML='<p class="note">The Matchup Analyzer uses tonight\'s live data, which loads for members after each update.</p>';return}
 var n=mp.value,P=MU.players[n];if(!P){mo.innerHTML='<p class="note">No players with props for this game yet.</p>';return}
@@ -178,7 +179,8 @@ h+='<h3 class="ma-h">Last '+Math.min(10,P.games.length)+' games</h3>'+(P.games.l
 h+='<h3 class="ma-h">Against '+P.o+'</h3>'+(P.vs.length?glog(P.vs):'<p class="note">No games against '+P.o+' this season or last.</p>');
 mo.innerHTML=h}
 function showPlayer(n){maOpen=null;tab(1);mg.value="all";maFill(n);mp.value=n;maDraw();window.scrollTo(0,0)}
-mo.addEventListener("click",function(e){var t=e.target.closest(".ma-r");if(!t)return;var m=t.getAttribute("data-m");maOpen=maOpen===m?null:m;maDraw()});
+mo.addEventListener("click",function(e){var sb=e.target.closest(".sh");if(sb){e.stopPropagation();var m=sb.getAttribute("data-m"),r=R.filter(function(x){return x.n===mp.value&&x.m===m})[0];if(r)shareProp(r,sb);return}
+var t=e.target.closest(".ma-r");if(!t)return;var m=t.getAttribute("data-m");maOpen=maOpen===m?null:m;maDraw()});
 mo.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("ma-r")){e.preventDefault();e.target.click()}});
 mg.onchange=function(){maOpen=null;maFill(mp.value);maDraw()};
 mp.onchange=function(){maOpen=null;maDraw();try{var u=new URL(location.href);u.searchParams.set("player",mp.value);history.replaceState(null,"",u)}catch(e){}};
