@@ -223,7 +223,9 @@ function mount(root,cfg){
     ["pts","reb","ast"].forEach(function(k){best[k]=Math.max.apply(null,rows.map(function(r){return r.bench?0:r[k]}))});
     function cell(r,k){return'<td'+(r[k]===best[k]&&r[k]>0&&!r.bench?' class="ps-hi"':'')+'>'+r[k]+'</td>'}
     var h='<thead><tr><th>Player</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>TO</th><th>FG</th><th>3PT</th><th>FT</th></tr></thead><tbody>';
-    rows.forEach(function(r){h+='<tr><td class="nm">'+esc(r.n)+'</td><td>'+Math.round(r.min)+'</td>'+cell(r,"pts")+cell(r,"reb")+cell(r,"ast")+'<td>'+r.stl+'</td><td>'+r.blk+'</td><td>'+r.tov+'</td><td>'+r.fgm+'-'+r.fga+'</td><td>'+r.tpm+'-'+r.tpa+'</td><td>'+r.ftm+'-'+r.fta+'</td></tr>'});
+    // cfg.link(name) -> a URL for that player's page (the game page passes the Matchup Analyzer), or null
+    rows.forEach(function(r){var u=cfg.link&&!r.bench?cfg.link(r.n):null;
+      h+='<tr><td class="nm">'+(u?'<a href="'+esc(u)+'">'+esc(r.n)+'</a>':esc(r.n))+'</td><td>'+Math.round(r.min)+'</td>'+cell(r,"pts")+cell(r,"reb")+cell(r,"ast")+'<td>'+r.stl+'</td><td>'+r.blk+'</td><td>'+r.tov+'</td><td>'+r.fgm+'-'+r.fga+'</td><td>'+r.tpm+'-'+r.tpa+'</td><td>'+r.ftm+'-'+r.fta+'</td></tr>'});
     var t={};["pts","reb","ast","stl","blk","tov","fgm","fga","tpm","tpa","ftm","fta"].forEach(function(k){t[k]=rows.reduce(function(a,r){return a+r[k]},0)});
     h+='<tr class="ps-tot"><td>Team</td><td>240</td><td>'+t.pts+'</td><td>'+t.reb+'</td><td>'+t.ast+'</td><td>'+t.stl+'</td><td>'+t.blk+'</td><td>'+t.tov+'</td><td>'+t.fgm+'-'+t.fga+'</td><td>'+t.tpm+'-'+t.tpa+'</td><td>'+t.ftm+'-'+t.fta+'</td></tr>';
     $("box").innerHTML=h+'</tbody>'}

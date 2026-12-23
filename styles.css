@@ -187,3 +187,4 @@ tr.ma-r[aria-expanded=true] td{background:color-mix(in srgb,var(--flag) 12%,tran
 .ma-hdt{min-width:0;flex:1}
 .ma-ph{width:120px;height:88px;object-fit:cover;object-position:top;flex:none;border-radius:8px;background:var(--line)}
 @media (max-width:640px){.ma-ph{width:84px;height:62px}}
+.ps-box td.nm a{color:inherit;text-decoration:underline;text-decoration-color:var(--flag);text-underline-offset:3px}.ps-box td.nm a:hover{color:var(--flag)}

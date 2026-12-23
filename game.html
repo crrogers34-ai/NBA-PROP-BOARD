@@ -18,11 +18,13 @@
 <script src="rest.js"></script>
 <script src="pbp.js"></script>
 <script>
-var PLAT="dk",CUR=null,RJ=null,IJ=null,SIM=document.createElement("div"),simKey=null;
+var PLAT="dk",CUR=null,RJ=null,IJ=null,MU=null,SIM=document.createElement("div"),simKey=null;
 function placeSim(g,P,smp){var slot=document.getElementById("simSlot");if(!slot)return;slot.appendChild(SIM);
 var key=g.id+"|"+(smp?"s":"r")+"|"+P.length;if(key===simKey)return;simKey=key;
 PBP.mount(SIM,{away:g.away,home:g.home,spread:g.spread,total:g.total,targetAway:g.exp_away,targetHome:g.exp_home,winHome:g.win_home,
-players:P.filter(function(p){return p.t===g.away||p.t===g.home}),sample:smp})}
+players:P.filter(function(p){return p.t===g.away||p.t===g.home}),sample:smp,
+/* Box score names link to the player's Matchup Analyzer page when he has props tonight (members' data). */
+link:function(n){return!smp&&MU&&MU.players&&MU.players[n]?"prop-board.html?player="+encodeURIComponent(n):null}})}
 function esc(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function sevOf(r){var s=(r.status||"").toLowerCase();return r.out||/out|doubt|susp|inact/.test(s)?3:/quest|day|gtd|game time/.test(s)?2:1}
 function backBy(d){var t=Date.parse(d);if(isNaN(t))return"";return"Expected back "+new Date(t).toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"})}
@@ -72,7 +74,7 @@ el.innerHTML='<p class="sub"><a href="index.html">&larr; All games</a></p><h1>'+
 document.getElementById("gd").onclick=function(e){var b=e.target.closest("[data-p]");if(!b||!CUR)return;PLAT=b.getAttribute("data-p");render(CUR.g,CUR.P,CUR.smp)};
 var id=new URLSearchParams(location.search).get("g");
 render(find(sampleGames(),id),SPL,true);
-Promise.all([get("games.json"),get("probable.json"),get("rest.json"),get("injuries.json")]).then(function(a){var gj=a[0],p=a[1];RJ=a[2]&&a[2].games?a[2]:null;IJ=a[3]&&a[3].teams?a[3]:null;
+Promise.all([get("games.json"),get("probable.json"),get("rest.json"),get("injuries.json"),get("matchups.json")]).then(function(a){var gj=a[0],p=a[1];RJ=a[2]&&a[2].games?a[2]:null;IJ=a[3]&&a[3].teams?a[3]:null;MU=a[4]&&a[4].players?a[4]:null;
 if(gj&&gj.games&&gj.games.length){var g=find(gj.games,id);document.title=g.away+" at "+g.home+" | Pick & Roll Analytics";render(g,p&&p.players||[],false)}});
 </script>
 <script src="config.js"></script><script src="auth.js"></script><script src="menu.js"></script>
