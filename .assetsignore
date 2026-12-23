@@ -10,3 +10,8 @@ node_modules
 injuries.csv
 requirements.txt
 .gitignore
+package.json
+package-lock.json
+share.js
+tools
+dist

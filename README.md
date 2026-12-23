@@ -9,6 +9,7 @@ The NBA sister site to Off Tackle Analytics. It has the same pieces: separate pa
 | `index.html` | Homepage: game sims, biggest edges, likeliest winners, perfect-so-far props, trending players |
 | `prop-board.html` | Every prop ranked by edge, with line shopping, plus the Matchup Analyzer tab (`matchups.json`) |
 | `most-probable.html` | Likeliest team and player outcomes, with fair odds next to the best price |
+| `share.js` | Share links (`/s?...`) and their preview images (`/og.png?...`), drawn by the worker with workers-og; checked against `props_log.json`. `share-test.yml` runs it locally on GitHub |
 | `parlay-builder.html` | Pick a game and boost rules (legs, minimum odds, profit boost); simulates the game 10,000 times with `pbp.js` and recommends same-game parlays, with a one-game sim to watch |
 | `first-basket.html` | Simulate the opening tip of any game, with fair first basket odds next to each sportsbook |
 | `rest-travel.html` | Back-to-backs, days of rest, road miles, and altitude for every game |

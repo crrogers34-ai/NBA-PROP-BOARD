@@ -1,0 +1,51 @@
+name: Share card test
+
+# Builds the worker with its npm packages, runs it locally, and saves a sample share page and preview
+# image as an artifact. Start it by hand from the Actions tab.
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install --no-audit --no-fund
+      - name: Bundle check
+        run: npx wrangler deploy --dry-run --outdir dist && ls -la dist && gzip -c dist/*.js | wc -c
+      - name: Run locally and fetch a share page and image
+        run: |
+          D=$(python3 -c "import json;print(json.load(open('board.json'))['slate'])")
+          Q=$(python3 - <<'PY'
+          import json, urllib.parse
+          b = json.load(open('board.json')); log = {x['id']: x for x in json.load(open('props_log.json'))['props']}
+          for p in b['props']:
+              e = log.get(f"{b['slate']}|{p['n']}|{p['m']}")
+              if e and p.get('last5') and p['books']:
+                  bk = p['books'][0]
+                  q = dict(d=b['slate'], n=p['n'], m=p['m'], s='Under', l=bk['line'], o=bk['un'], b=bk['bk'],
+                           v=','.join(str(g['v']) for g in p['last5'][-5:]))
+                  print(urllib.parse.urlencode(q)); break
+          PY
+          )
+          echo "query: $Q"
+          npx wrangler dev --port 8787 --ip 127.0.0.1 > /tmp/dev.log 2>&1 &
+          for i in $(seq 1 45); do curl -s -m 5 -o /dev/null http://127.0.0.1:8787/api/ping && echo "server up after $i tries" && break; sleep 2; done
+          curl -s -m 90 "http://127.0.0.1:8787/s?$Q" -o /tmp/share_page.html -w "page %{http_code}\n" || echo "page request failed"
+          curl -s -m 120 "http://127.0.0.1:8787/og.png?$Q" -o /tmp/share_card.png -w "image %{http_code} %{content_type} %{size_download} bytes\n" || echo "image request failed"
+          curl -s -m 60 "http://127.0.0.1:8787/og.png?d=2026-01-01&n=Fake&m=Points&s=Over&l=10.5&o=-110&b=DK" -o /dev/null -w "made-up link %{http_code}\n" || true
+          head -c 1500 /tmp/share_page.html || true; echo; echo "--- dev.log"; grep -v "Reloading\|updated and ready" /tmp/dev.log | tail -40
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: share-test
+          path: |
+            /tmp/share_page.html
+            /tmp/share_card.png
+            /tmp/dev.log
