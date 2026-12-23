@@ -10,7 +10,7 @@
 <body>
 <header class="top"><button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="side">&#9776;</button><a class="brand" href="index.html">PICK <b>&amp;</b> ROLL ANALYTICS</a><div class="acct"><a href="login.html">Login</a><a class="su" href="pricing.html">Sign up</a></div></header>
 <div class="scrim" id="scrim" hidden></div>
-<aside class="side" id="side" aria-label="Main menu"><nav><a href="index.html">Home</a><a href="prop-board.html" aria-current="page">Prop Board</a><a href="most-probable.html">Most Probable</a><a href="parlay-builder.html">Parlay Builder</a><a href="first-basket.html">First Basket</a><a href="rest-travel.html">Rest &amp; Travel</a><a href="about.html">About</a><a href="pricing.html">Pricing</a></nav></aside>
+<aside class="side" id="side" aria-label="Main menu"><nav><a href="index.html">Home</a><a href="prop-board.html" aria-current="page">Prop Board</a><a href="prop-board.html?tab=matchup">Matchup Analyzer</a><a href="most-probable.html">Most Probable</a><a href="parlay-builder.html">Parlay Builder</a><a href="first-basket.html">First Basket</a><a href="rest-travel.html">Rest &amp; Travel</a><a href="about.html">About</a><a href="pricing.html">Pricing</a></nav></aside>
 <div class="wrap">
 <h1>Prop Board</h1>
 <p class="sub">Our chance vs. book odds. Tap a prop to compare books. The Matchup Analyzer tab breaks down any player's lines and tonight's opposing defense.</p>
@@ -182,7 +182,9 @@ mo.addEventListener("click",function(e){var t=e.target.closest(".ma-r");if(!t)re
 mo.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("ma-r")){e.preventDefault();e.target.click()}});
 mg.onchange=function(){maOpen=null;maFill(mp.value);maDraw()};
 mp.onchange=function(){maOpen=null;maDraw();try{var u=new URL(location.href);u.searchParams.set("player",mp.value);history.replaceState(null,"",u)}catch(e){}};
-function tab(n){var ids=["bd","ma"],ts=["t1","t2"];ids.forEach(function(d,i){document.getElementById(d).hidden=i!==n;document.getElementById(ts[i]).setAttribute("aria-selected",i===n)})}
+function tab(n){var ids=["bd","ma"],ts=["t1","t2"];ids.forEach(function(d,i){document.getElementById(d).hidden=i!==n;document.getElementById(ts[i]).setAttribute("aria-selected",i===n)});
+/* The menu marks whichever tab is showing: Prop Board or Matchup Analyzer. */
+[].forEach.call(document.querySelectorAll('#side a[href^="prop-board.html"]'),function(a){var m=a.getAttribute("href").indexOf("tab=matchup")>=0;if(m===(n===1))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})}
 document.getElementById("t1").onclick=function(){tab(0)};document.getElementById("t2").onclick=function(){tab(1)};
 draw();
 try{if(new URLSearchParams(location.search).get("tab")==="matchup"||wantP)tab(1)}catch(e){}
