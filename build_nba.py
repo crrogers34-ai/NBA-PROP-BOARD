@@ -866,6 +866,7 @@ def matchup_data(P, board, cur_logs, prev_logs, ratings, tg_cur, slate_teams):
         n = len(cur)
         avg = (lambda c: round(sum(g[c] for g in cur) / n, 1) if n else None)
         players[p["n"]] = {
+            "espn": str(p["pid"])[1:] if str(p["pid"]).startswith("E") else None,   # ESPN athlete id, for the headshot
             "t": p["t"], "o": p["o"], "pos": p["pos"], "min": round(p["min"], 1), "start": bool(p.get("start")),
             "inj": p.get("inj", ""), "role": p.get("role", ""),
             "proj": {k: round(v, 1) for k, v in p["proj"].items() if k in ("Points", "Rebounds", "Assists", "3PM", "PRA")},

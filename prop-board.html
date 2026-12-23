@@ -114,6 +114,10 @@ gm.onchange=function(){want=gm.value;open=null;setUrl();draw()};
 /* ---------- Matchup analyzer: one player's lines tonight against the opposing defense ---------- */
 var maOpen=null,MU=null,mg=document.getElementById("mg"),mp=document.getElementById("mp"),mo=document.getElementById("mo"),wantP=null;
 try{wantP=new URLSearchParams(location.search).get("player")}catch(e){}
+/* Player headshots from ESPN's image server. Set PHOTOS=false to turn them off everywhere: the photos
+   belong to the NBA/ESPN, so they need a license before the site charges members. */
+var PHOTOS=true;
+function photo(P,n){return PHOTOS&&P.espn?'<img class="ma-ph" src="https://a.espncdn.com/combiner/i?img=/i/headshots/nba/players/full/'+encodeURIComponent(P.espn)+'.png&w=240&h=176" alt="'+esc(n)+'" width="120" height="88" loading="lazy" onerror="this.remove()">':''}
 var MKS=["Points","Rebounds","Assists","PRA","3PM"],SHORT={Points:"PTS",Rebounds:"REB",Assists:"AST",PRA:"PRA","3PM":"3PM"};
 var POSN={G:"guards",F:"forwards",C:"centers"};
 function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -138,9 +142,9 @@ if(!MU){mo.innerHTML='<p class="note">The Matchup Analyzer uses tonight\'s live 
 var n=mp.value,P=MU.players[n];if(!P){mo.innerHTML='<p class="note">No players with props for this game yet.</p>';return}
 var D=MU.defense[P.o]||null,pos=P.pos||"",rows=R.filter(function(r){return r.n===n}),h="";
 var S=P.season,started=rows.some(live),r0=rows[0]||{};
-h+='<div class="ma-hd"><h2>'+esc(n)+(P.inj?' <span class="tg">'+esc(P.inj)+'</span>':'')+(P.role?' <span class="tg '+(P.role==="Role up"?"up":P.role==="Role down"?"dn":"")+'">'+esc(P.role)+'</span>':'')+'</h2>'
+h+='<div class="ma-hd">'+photo(P,n)+'<div class="ma-hdt"><h2>'+esc(n)+(P.inj?' <span class="tg">'+esc(P.inj)+'</span>':'')+(P.role?' <span class="tg '+(P.role==="Role up"?"up":P.role==="Role down"?"dn":"")+'">'+esc(P.role)+'</span>':'')+'</h2>'
 +'<p class="tm">'+P.t+(pos?' '+POSN[pos].replace(/s$/,""):'')+' vs '+P.o+(r0.when?' \u00b7 '+esc(r0.when):'')+(started?' \u00b7 <b>game started</b>':'')+' \u00b7 projected '+P.min.toFixed(0)+' min'+(P.start?' as a starter':' off the bench')+'</p>'
-+(S.gp?'<p class="tm">Season: '+S.p+' pts, '+S.r+' reb, '+S.a+' ast, '+S.t+' 3PM in '+S.min+' min ('+S.gp+' games)</p>':'')+'</div>';
++(S.gp?'<p class="tm">Season: '+S.p+' pts, '+S.r+' reb, '+S.a+' ast, '+S.t+' 3PM in '+S.min+' min ('+S.gp+' games)</p>':'')+'</div></div>';
 /* Tonight's lines */
 var cards='';
 h+='<h3 class="ma-h">Tonight\'s lines</h3><div class="tw ma-wide"><table class="ma-t"><thead><tr><th>Market</th><th>Line</th><th>Best over</th><th>Best under</th><th>Our proj</th><th>Our lean</th><th>Last 5</th><th>Last 10</th><th>Last 15</th><th>'+P.o+' rank'+(pos?' vs '+POSN[pos]:'')+'</th></tr></thead><tbody>';
