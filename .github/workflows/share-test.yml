@@ -4,6 +4,8 @@ name: Share card test
 # image as an artifact. Start it by hand from the Actions tab.
 on:
   workflow_dispatch:
+  push:
+    branches: [share-cards]
 
 jobs:
   test:
