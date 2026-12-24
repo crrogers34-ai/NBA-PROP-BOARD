@@ -3,9 +3,14 @@
   "main": "worker.js",
   "compatibility_date": "2026-10-15",
   "keep_vars": true,
-  // Update times, in UTC: 8 AM, 12 PM, 3 PM and 6 PM Eastern during standard time
-  // (one hour later in Eastern while daylight saving time is on, March to November).
+  // Every half hour; worker.js starts the board update at UPDATE_TIMES (New York time).
   "triggers": { "crons": ["0,30 * * * *"] },
+  // The site's own domain (registered in this Cloudflare account). The workers.dev address stays on too.
+  "routes": [
+    { "pattern": "pickandrollanalytics.com", "custom_domain": true },
+    { "pattern": "www.pickandrollanalytics.com", "custom_domain": true }
+  ],
+  "workers_dev": true,
   "assets": {
     "directory": "./",
     "binding": "ASSETS",
