@@ -11,6 +11,8 @@
     { "pattern": "www.pickandrollanalytics.com", "custom_domain": true }
   ],
   "workers_dev": true,
+  // www and workers.dev redirect here (worker.js); login also needs this one address.
+  "vars": { "CANONICAL_HOST": "pickandrollanalytics.com" },
   "assets": {
     "directory": "./",
     "binding": "ASSETS",

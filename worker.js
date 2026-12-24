@@ -16,7 +16,7 @@ export default {
   async fetch(request, env, ctx) {
     const u = new URL(request.url);
     // Login only works on the one address registered with Whop, so send other hostnames (www, workers.dev) there first.
-    // Set CANONICAL_HOST in Cloudflare once the site has its own domain (for example: pickandrollanalytics.com).
+    // CANONICAL_HOST is set in wrangler.jsonc.
     const home = env.CANONICAL_HOST;
     if (home && u.hostname !== home && (u.hostname === "www." + home || u.hostname.endsWith(".workers.dev"))) {
       return Response.redirect("https://" + home + u.pathname + u.search, 301);
