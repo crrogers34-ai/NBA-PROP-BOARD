@@ -13,6 +13,8 @@
   "workers_dev": true,
   // www and workers.dev redirect here (worker.js); login also needs this one address.
   "vars": { "CANONICAL_HOST": "pickandrollanalytics.com" },
+  // The community page keeps members' picks in a D1 database. Wrangler creates it on the first deploy.
+  "d1_databases": [{ "binding": "DB", "database_name": "pickandroll-community" }],
   "assets": {
     "directory": "./",
     "binding": "ASSETS",

@@ -5,6 +5,7 @@ import { onRequestGet as callback } from "./functions/api/callback.js";
 import { onRequestGet as me } from "./functions/api/me.js";
 import { onRequestGet as logout } from "./functions/api/logout.js";
 import { sharePage, shareImage } from "./share.js";
+import { community } from "./community.js";
 
 const ROUTES = { "/api/login": login, "/api/callback": callback, "/api/me": me, "/api/logout": logout };
 const NAMES = ["WHOP_CLIENT_ID", "WHOP_API_KEY", "WHOP_PRODUCT_ID", "SESSION_SECRET"];
@@ -33,6 +34,8 @@ export default {
     // Share links and their preview images are public (link previews are fetched without a login).
     if (path === "/s") return sharePage(request, env);
     if (path === "/og.png") return shareImage(request, env, ctx);
+    // Community feed, picks, parlays and leaderboard (community.js, D1 database bound as DB).
+    if (path.startsWith("/api/c/")) return community(request, env, ctx);
     const h = ROUTES[path];
     if (h) return h({ request, env });
     return gate({ request, env, next: () => env.ASSETS.fetch(request) });

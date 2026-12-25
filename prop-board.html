@@ -10,7 +10,7 @@
 <body>
 <header class="top"><button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="side">&#9776;</button><a class="brand" href="index.html">PICK <b>&amp;</b> ROLL ANALYTICS</a><div class="acct"><a href="login.html">Login</a><a class="su" href="pricing.html">Sign up</a></div></header>
 <div class="scrim" id="scrim" hidden></div>
-<aside class="side" id="side" aria-label="Main menu"><nav><a href="index.html">Home</a><a href="prop-board.html" aria-current="page">Prop Board</a><a href="prop-board.html?tab=matchup">Matchup Analyzer</a><a href="most-probable.html">Most Probable</a><a href="parlay-builder.html">Parlay Builder</a><a href="first-basket.html">First Basket</a><a href="rest-travel.html">Rest &amp; Travel</a><a href="about.html">About</a><a href="pricing.html">Pricing</a></nav></aside>
+<aside class="side" id="side" aria-label="Main menu"><nav><a href="index.html">Home</a><a href="prop-board.html" aria-current="page">Prop Board</a><a href="prop-board.html?tab=matchup">Matchup Analyzer</a><a href="community.html">Community</a><a href="most-probable.html">Most Probable</a><a href="parlay-builder.html">Parlay Builder</a><a href="first-basket.html">First Basket</a><a href="rest-travel.html">Rest &amp; Travel</a><a href="about.html">About</a><a href="pricing.html">Pricing</a></nav></aside>
 <div class="wrap">
 <h1>Prop Board</h1>
 <p class="sub">Our chance vs. book odds. Tap a prop to compare books. The Matchup Analyzer tab breaks down any player's lines and tonight's opposing defense.</p>
@@ -33,13 +33,14 @@
 <p class="sub fine">For entertainment and information only. Not financial advice, and no outcome is guaranteed. 21+ where legal. If you or someone you know has a gambling problem, call 1-800-GAMBLER.</p>
 </div>
 <script src="sim.js"></script>
+<script src="betlinks.js"></script>
 <script>
 var ORDER=["Points","Rebounds","Assists","3PM","PRA"];
 function build(P){markPlays(P,live);return P.map(function(d){
 var sd=wsd(d),bs=d.books.map(function(b){return blend(d,b,sd)});
 var best=bs.reduce(function(a,b){return b.e>a.e?b:a}),worst=bs.reduce(function(a,b){return b.e<a.e?b:a});
 if(d.play&&d.pick){var pb=d.books.filter(function(b){return b.bk===d.pick.bk})[0];if(pb)best=sideEdge(d,pb,sd,d.pick.side)}
-return{play:!!d.play,g:d.g||[d.o,d.t].join("@"),when:d.when||'',kick:d.kick||'',inj:d.inj||'',role:d.role||'',l5:d.last5||[],n:d.n,t:d.t,o:d.o,m:d.m,proj:d.proj,sd:sd,bs:bs,line:best.line,side:best.side,odds:best.odds,p:best.p,e:best.e,bk:best.bk,gain:best.e-worst.e}})}
+return{books:d.books,play:!!d.play,g:d.g||[d.o,d.t].join("@"),when:d.when||'',kick:d.kick||'',inj:d.inj||'',role:d.role||'',l5:d.last5||[],n:d.n,t:d.t,o:d.o,m:d.m,proj:d.proj,sd:sd,bs:bs,line:best.line,side:best.side,odds:best.odds,p:best.p,e:best.e,bk:best.bk,gain:best.e-worst.e}})}
 var R=build(sampleBoard());
 var sh=document.getElementById("sh"),mk=document.getElementById("mk"),me=document.getElementById("me"),mv=document.getElementById("mv"),tb=document.getElementById("tb"),open=null;
 var gm=document.getElementById("gm"),want="all";
@@ -104,14 +105,110 @@ var k=r.n+'|'+r.m,s='<tr class="r" tabindex="0" data-k="'+k+'"><td><div class="n
 +'<td class="num">'+fo(r.odds)+'</td><td class="num">'+r.proj+'</td>'
 +'<td class="num">'+(r.p*100).toFixed(1)+'%</td>'
 +'<td><div class="eb"><span class="num">'+(r.e>=0?'+':'')+r.e.toFixed(1)+'%</span><i style="width:'+Math.max(0,Math.min(r.e*7,70))+'px"></i></div></td></tr>';
-if(open===k)s+='<tr class="dt"><td colspan="7"><div class="dtin"><div class="dtw"><div class="l5"><div class="l5h">Projected range</div>'+chart(r)+'</div>'+last5(r)+'</div>'+bt(r)+'<p>Blending the projection with the book\'s no-vig price gives '+r.side+' '+r.line+' a '+(r.p*100).toFixed(1)+'% chance. The book prices it at '+(imp(r.odds)*100).toFixed(1)+'%. Shopping across books adds '+r.gain.toFixed(1)+' points of edge over the worst price.</p><p class="shr"><a href="#" class="toma" data-n="'+r.n+'">See '+r.n+'\'s full matchup</a><button class="sh" data-k="'+r.n+'|'+r.m+'">Share</button></p></div></td></tr>';
+if(open===k)s+='<tr class="dt"><td colspan="7"><div class="dtin"><div class="dtw"><div class="l5"><div class="l5h">Projected range</div>'+chart(r)+'</div>'+last5(r)+'</div>'+bt(r)+'<p>Blending the projection with the book\'s no-vig price gives '+r.side+' '+r.line+' a '+(r.p*100).toFixed(1)+'% chance. The book prices it at '+(imp(r.odds)*100).toFixed(1)+'%. Shopping across books adds '+r.gain.toFixed(1)+' points of edge over the worst price.</p><p class="shr"><a href="#" class="toma" data-n="'+esc(r.n)+'">See '+esc(r.n)+'\'s full matchup</a><button class="sh" data-k="'+esc(r.n)+'|'+r.m+'">Share</button><button class="sh pk" data-k="'+esc(r.n)+'|'+r.m+'">Post pick</button><button class="sh sl" data-k="'+esc(r.n)+'|'+r.m+'">Add to slip</button></p></div></td></tr>';
 return s}).join("")}
-tb.addEventListener("click",function(e){var sb=e.target.closest(".sh");if(sb){var k=sb.getAttribute("data-k"),r=R.filter(function(x){return x.n+"|"+x.m===k})[0];if(r)shareProp(r,sb);return}
+tb.addEventListener("click",function(e){var sb=e.target.closest(".sh");if(sb){var k=sb.getAttribute("data-k"),r=R.filter(function(x){return x.n+"|"+x.m===k})[0];if(r){if(sb.classList.contains("pk"))postPick(r,sb);else if(sb.classList.contains("sl"))slipToggle(r);else shareProp(r,sb)}return}
 var lk=e.target.closest(".toma");if(lk){e.preventDefault();showPlayer(lk.getAttribute("data-n"));return}var tr=e.target.closest("tr.r");if(!tr)return;
 var k=tr.getAttribute("data-k");open=open===k?null:k;draw()});
 tb.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){var tr=e.target.closest("tr.r");if(tr){e.preventDefault();tr.click()}}});
 mk.onchange=me.oninput=sh.onchange=function(){open=null;draw()};
 gm.onchange=function(){want=gm.value;open=null;setUrl();draw()};
+/* ---------- Post a pick to the Community page (members only; the server checks the prop is on the board and has not kicked off) ---------- */
+function postDialog(o){
+var btn=o.btn;
+function say(t){if(!btn)return;var x=btn.getAttribute("data-o")||btn.textContent;btn.setAttribute("data-o",x);btn.textContent=t;btn.disabled=true;setTimeout(function(){btn.textContent=x;btn.disabled=false},2200)}
+fetch("/api/c/me",{cache:"no-store"}).then(function(x){return x.json().catch(function(){return{}})}).then(function(me){
+if(!me.loggedIn){location.href="login.html";return}
+if(!me.member){location.href="pricing.html";return}
+if(!me.handle){location.href="community.html";return}
+openIt(me)}).catch(function(){say("Couldn't post")});
+function openIt(me){
+var ov=document.createElement("div");ov.className="pp-ov pp-top";
+ov.innerHTML='<div class="pp-box" role="dialog" aria-modal="true" aria-labelledby="pp-t"><h2 id="pp-t">'+o.title+'</h2><div class="pp-pv"><div class="pp-h">'+esc(me.handle)+' \u00b7 '+esc(slateTxt())+'</div>'+o.preview+'<p class="pp-cap" id="pp-cp" hidden></p></div>'
++'<label for="pp-in">Add a note (optional)</label><textarea id="pp-in" maxlength="200" rows="3" placeholder="Why you like it"></textarea><div class="pp-c"><span id="pp-ct">0/200</span></div><div class="pp-e" id="pp-e" role="alert"></div>'
++'<div class="pp-b"><button type="button" class="pp-x">Cancel</button><button type="button" class="pp-ok">'+o.ok+'</button></div><p class="pp-f">Posts to the Community feed. You can remove it until the game starts. For entertainment only.</p></div>';
+document.body.appendChild(ov);
+var ta=ov.querySelector("#pp-in"),cp=ov.querySelector("#pp-cp"),ct=ov.querySelector("#pp-ct"),er=ov.querySelector("#pp-e"),ok=ov.querySelector(".pp-ok");
+function close(){document.removeEventListener("keydown",key);ov.remove();if(btn)btn.focus()}
+function key(e){if(e.key==="Escape"){e.stopPropagation();close()}}
+document.addEventListener("keydown",key,true);
+ta.addEventListener("input",function(){ct.textContent=ta.value.length+"/200";cp.hidden=!ta.value.trim();cp.textContent="\u201c"+ta.value.trim()+"\u201d"});
+ov.addEventListener("click",function(e){if(e.target===ov||e.target.closest(".pp-x"))close()});
+ok.addEventListener("click",function(){ok.disabled=true;er.textContent="";
+fetch(o.url,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(o.body(ta.value))}).then(function(x){return x.json().catch(function(){return{}}).then(function(j){
+if(x.ok){ov.querySelector(".pp-box").innerHTML='<h2>Posted</h2><p>'+o.done+'</p><div class="pp-b"><button type="button" class="pp-x">Close</button><a class="pp-ok" href="community.html">View the feed</a></div>';return}
+ok.disabled=false;er.textContent=j.message||j.error||"Couldn't post"})}).catch(function(){ok.disabled=false;er.textContent="Couldn't post"})});
+setTimeout(function(){ta.focus()},30)}}
+function postPick(r,btn){
+postDialog({btn:btn,title:"Post this pick",ok:"Post pick",done:"Your pick is in the feed.",url:"/api/c/pick",
+preview:'<div class="pp-n">'+esc(r.n)+' <small>'+esc(r.t||"")+(r.o?' vs '+esc(r.o):'')+'</small></div><div class="pp-l">'+esc(r.side)+' '+esc(r.line)+' '+esc(r.m)+' <b>'+(r.odds>0?"+":"")+r.odds+'</b> <small>'+esc(r.bk)+'</small></div>',
+body:function(note){return{d:window.SLATE||"",n:r.n,m:r.m,s:r.side,l:r.line,o:r.odds,b:r.bk,note:note}}})}
+function postSlip(sel,btn){
+postDialog({btn:btn,title:"Post this parlay",ok:"Post parlay",done:"Your parlay is in the feed.",url:"/api/c/parlay",
+preview:'<div class="pp-n">'+sel.legs.length+'-leg parlay <small>'+amer(sel.d)+' at '+esc(sel.bk)+'</small></div>'+sel.legs.map(function(g){return'<div class="pp-l">'+esc(g.l.n)+' <small>'+g.l.side+' '+g.x.line+' '+esc(g.l.m)+' ('+(g.x.odds>0?"+":"")+g.x.odds+')</small></div>'}).join(""),
+body:function(note){return{d:window.SLATE||"",b:sel.bk,note:note,legs:sel.legs.map(function(g){return{n:g.l.n,m:g.l.m,s:g.l.side,l:g.x.line,o:g.x.odds}})}}})}
+/* ---------- Slip: legs a visitor collects while browsing, priced as a parlay at each book. Saved in this browser only. ---------- */
+var SLIP={legs:[]},SK="prslip";
+function slipLoad(){try{var j=JSON.parse(localStorage.getItem(SK)||"null");if(j&&j.slate===String(window.SLATE||"")&&Array.isArray(j.legs))SLIP=j}catch(e){}}
+function slipSave(){try{SLIP.slate=String(window.SLATE||"");localStorage.setItem(SK,JSON.stringify(SLIP))}catch(e){}}
+function rowOf(n,m){return R.filter(function(x){return x.n===n&&x.m===m})[0]}
+function slipHas(n,m){return SLIP.legs.some(function(l){return l.n===n&&l.m===m})}
+function slipToggle(r){var i=-1;SLIP.legs.forEach(function(l,k){if(l.n===r.n&&l.m===r.m)i=k});
+if(i>=0)SLIP.legs.splice(i,1);else SLIP.legs.push({n:r.n,m:r.m,side:r.side});slipSave();slipSync()}
+function dec(o){return o>0?1+o/100:1+100/-o}
+function amer(d){return d>=2?"+"+Math.round((d-1)*100):""+Math.round(-100/(d-1))}
+function sideAt(r,side,b){var x=sideEdge(r,b,r.sd,side);return{line:b.line,odds:x.odds,link:side==="Over"?b.lov:b.lun,p:x.p}}
+function slipCalc(){var books={},games={},players={};
+SLIP.legs.forEach(function(l){var r=rowOf(l.n,l.m);l.r=r;if(r){games[r.g]=(games[r.g]||0)+1;players[r.n]=(players[r.n]||0)+1;(r.books||[]).forEach(function(b){if((l.side==="Over"?b.ov:b.un)==null)return;(books[b.bk]=books[b.bk]||{bk:b.bk,legs:[]}).legs.push({l:l,x:sideAt(r,l.side,b)})})}});
+var ok=SLIP.legs.filter(function(l){return l.r}).length,res=Object.keys(books).map(function(k){return books[k]}).filter(function(b){return b.legs.length===ok&&ok>0}).map(function(b){
+var d=1,p=1;b.legs.forEach(function(g){d*=dec(g.x.odds);p*=g.x.p});return{bk:b.bk,legs:b.legs,d:d,p:p,ev:(p*d-1)*100}}).sort(function(a,b){return b.ev-a.ev});
+var same=Object.keys(games).some(function(k){return games[k]>1});
+return{ok:ok,books:res,same:same,gone:SLIP.legs.length-ok}}
+var swt=0;function slipWatch(){var t=document.getElementById("tb"),o=document.getElementById("mo");[t,o].forEach(function(n){if(n)new MutationObserver(function(){clearTimeout(swt);swt=setTimeout(slipSync,30)}).observe(n,{childList:true,subtree:true})})}
+function slipSync(){
+document.querySelectorAll("button.sl").forEach(function(b){var n,m;var k=b.getAttribute("data-k");if(k){var i=k.lastIndexOf("|");n=k.slice(0,i);m=k.slice(i+1)}else{n=mp.value;m=b.getAttribute("data-m")}
+var on=slipHas(n,m),t=on?"In slip \u2713 (remove)":"Add to slip";if(b.textContent!==t)b.textContent=t;b.setAttribute("aria-pressed",on)});
+var bar=document.getElementById("slipbar");if(!bar){bar=document.createElement("button");bar.id="slipbar";bar.type="button";bar.addEventListener("click",slipOpen);document.body.appendChild(bar)}
+bar.hidden=!SLIP.legs.length;var c=slipCalc();var bt="Slip \u00b7 "+SLIP.legs.length+(SLIP.legs.length===1?" leg":" legs")+(c.books.length&&SLIP.legs.length>1?" \u00b7 "+amer(c.books[0].d):"");if(bar.textContent!==bt)bar.textContent=bt;
+if(document.getElementById("slipov"))slipDraw()}
+var STK=10;
+function slipOpen(){if(document.getElementById("slipov"))return;var ov=document.createElement("div");ov.id="slipov";ov.className="pp-ov";
+ov.innerHTML='<div class="pp-box sl-box" role="dialog" aria-modal="true" aria-label="Slip"></div>';document.body.appendChild(ov);
+function close(){document.removeEventListener("keydown",key);ov.remove()}function key(e){if(e.key==="Escape")close()}document.addEventListener("keydown",key);
+ov.addEventListener("click",function(e){if(e.target===ov||e.target.closest(".sl-close")){close();return}
+var b=e.target.closest("button");if(!b)return;var k=b.getAttribute("data-rm"),f=b.getAttribute("data-fl");
+if(k!=null){SLIP.legs.splice(+k,1);slipSave();slipSync();if(!SLIP.legs.length)close();return}
+if(f!=null){var l=SLIP.legs[+f];l.side=l.side==="Over"?"Under":"Over";slipSave();slipSync();return}
+if(b.classList.contains("sl-clr")){SLIP.legs=[];slipSave();slipSync();close();return}
+if(b.classList.contains("sl-post")){var cc=slipCalc(),ss=cc.books.filter(function(x){return x.bk===SLIP.pick})[0]||cc.books[0];if(ss)postSlip(ss,b);return}
+if(b.classList.contains("sl-cp")){var t=b.getAttribute("data-t");(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent="Copied"},function(){b.textContent="Couldn't copy"});return}
+var bkn=b.getAttribute("data-bk");if(bkn){SLIP.pick=bkn;slipDraw()}});
+ov.addEventListener("change",function(e){if(e.target.id==="sl-state"){try{localStorage.setItem("prstate",e.target.value)}catch(x){}slipDraw()}});
+ov.addEventListener("input",function(e){if(e.target.id==="sl-st"){STK=Math.max(0,+e.target.value||0);slipDraw(true)}});
+slipDraw()}
+var HOME={DK:"https://sportsbook.draftkings.com",FD:"https://sportsbook.fanduel.com",MGM:"https://sports.betmgm.com",CZR:"https://sportsbook.caesars.com"},BN={DK:"DraftKings",FD:"FanDuel",MGM:"BetMGM",CZR:"Caesars"};
+/* Joins each leg's bet link into one multi-leg link where the book allows it (betlinks.js). */
+function mergedLink(bk,links,gids){return window.combineBetLinks?combineBetLinks(bk,links,gids):null}
+var STATES=["AZ","CO","DC","IL","IN","IA","KS","KY","LA","MD","MA","MI","NJ","NY","NC","OH","PA","TN","VA","WV","WY"];
+function myState(){try{return localStorage.getItem("prstate")||""}catch(e){return""}}
+function fixLink(u,bk){if(!u)return HOME[bk];if(u.indexOf("{state}")<0)return u;var st=myState();return st?u.replace("{state}",st.toLowerCase()):HOME[bk]}
+function slipDraw(keep){var box=document.querySelector("#slipov .sl-box");if(!box)return;var c=slipCalc(),sel=c.books.filter(function(b){return b.bk===SLIP.pick})[0]||c.books[0],h='<h2>Your slip</h2>';
+if(keep){var o=document.getElementById("sl-o");if(o&&sel){var d=sel.d;o.innerHTML="To win <b>$"+((d-1)*STK).toFixed(2)+"</b> \u00b7 pays <b>$"+(d*STK).toFixed(2)+"</b>"}return}
+h+='<div class="sl-legs">'+SLIP.legs.map(function(l,i){var r=l.r,x=r&&sel?sel.legs.filter(function(g){return g.l===l})[0]:null;
+if(!r)return'<div class="sl-leg"><div><b>'+esc(l.n)+'</b><br><small>'+esc(l.m)+' \u00b7 no longer on the board</small></div><button data-rm="'+i+'" aria-label="Remove">\u2715</button></div>';
+var y=x?x.x:null;return'<div class="sl-leg"><div><b>'+esc(l.n)+'</b> <small>'+esc(r.t)+' vs '+esc(r.o)+'</small><br>'+(y?l.side+' '+y.line+' '+esc(l.m)+' <b>'+fo(y.odds)+'</b> <small>'+sel.bk+' \u00b7 our chance '+Math.round(y.p*100)+'%</small>':l.side+' '+esc(l.m)+' <small>not at '+(sel?sel.bk:"any book")+'</small>')+'</div><div class="sl-act"><button data-fl="'+i+'">'+(l.side==="Over"?"Switch to Under":"Switch to Over")+'</button><button data-rm="'+i+'" aria-label="Remove">\u2715</button></div></div>'}).join("")+'</div>';
+if(!c.books.length)h+='<p class="pp-e">No single book has every leg right now'+(c.gone?' (some legs are no longer on the board)':'')+'. Remove a leg to price the rest.</p>';
+else{h+='<div class="sl-tot"><div><small>Parlay at '+sel.bk+'</small><div class="sl-big">'+(SLIP.legs.length>1?amer(sel.d):fo(sel.legs[0].x.odds))+'</div></div><div><small>Our chance all hit</small><div class="sl-big">'+(sel.p*100).toFixed(sel.p<.1?1:0)+'%</div></div><div><small>Expected return</small><div class="sl-big '+(sel.ev>=0?"pos":"neg")+'">'+(sel.ev>=0?"+":"")+sel.ev.toFixed(0)+'%</div></div></div>';
+h+='<label for="sl-st">Stake $</label><input id="sl-st" type="number" inputmode="decimal" min="0" value="'+STK+'"><p id="sl-o">To win <b>$'+((sel.d-1)*STK).toFixed(2)+'</b> \u00b7 pays <b>$'+(sel.d*STK).toFixed(2)+'</b></p>';
+h+='<p class="tm">Your state (BetMGM needs it for its link): <select id="sl-state"><option value="">Choose</option>'+STATES.map(function(x){return'<option'+(x===myState()?' selected':'')+'>'+x+'</option>'}).join("")+'</select></p>';
+h+='<div class="tw"><table class="nw"><thead><tr><th>Book</th><th>Parlay</th><th>Exp. return</th><th></th></tr></thead><tbody>'+c.books.map(function(b){var ls=b.legs.map(function(g){return fixLink(g.x.link,b.bk)}),mg=mergedLink(b.bk,ls,b.legs.map(function(g){return g.l.r?g.l.r.g:g.l.n})),href=mg||ls[0],multi=b.legs.length>1&&!mg;
+return'<tr><td><button class="sl-bk'+(b===sel?" on":"")+'" data-bk="'+b.bk+'">'+b.bk+'</button></td><td class="num">'+amer(b.d)+'</td><td class="num">'+(b.ev>=0?"+":"")+b.ev.toFixed(0)+'%</td><td><a class="sl-go" href="'+esc(href)+'" target="_blank" rel="noopener">'+(mg?"Open parlay":multi?"Open leg 1":"Open")+'</a>'+(multi?'<details><summary class="tm">Add each leg</summary>'+b.legs.map(function(g,i){return'<div class="tm"><a href="'+esc(ls[i])+'" target="_blank" rel="noopener">'+esc(g.l.n)+' '+g.l.side+' '+g.x.line+'</a></div>'}).join("")+'</details>':"")+'</td></tr>'}).join("")+'</tbody></table></div><p class="tm">Opens the book\'s own site or app with the bet on the slip. DraftKings, FanDuel and Caesars add every leg in one go, and BetMGM does too unless two legs are from the same game. If a book can only take one leg, use "Add each leg" for the rest. Your state or app may change where a link lands. 21+ only.</p>';
+var txt=SLIP.legs.map(function(l){var g=sel.legs.filter(function(q){return q.l===l})[0];return l.n+" "+l.side+" "+g.x.line+" "+l.m+" ("+fo(g.x.odds)+")"}).join("\n")+"\n"+sel.bk+" parlay "+amer(sel.d)}
+if(c.same)h+='<p class="sl-w">Some legs are from the same game or the same player. Those results are linked, so our chance (which treats legs as independent) is not reliable for them, and books can refuse or reprice them.</p>';
+h+='<p class="pp-f">Prices are the current lines at each book. Our chance multiplies each leg\'s model chance. Estimates, not guarantees. Nothing is bet here. For entertainment only.</p>'+'<div class="pp-b"><button class="sl-clr">Clear slip</button>'+(c.books.length&&SLIP.legs.length>1?'<button class="sl-post">Post parlay</button>':'')+(c.books.length?'<button class="sl-cp" data-t="'+esc(txt)+'">Copy</button>':'')+'<button class="pp-ok sl-close">Done</button></div>';
+box.innerHTML=h}
+var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function slateTxt(){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(window.SLATE||"");return m?MON[+m[2]-1]+" "+(+m[3])+" slate":"Tonight"}
 /* ---------- Matchup analyzer: one player's lines tonight against the opposing defense ---------- */
 var maOpen=null,MU=null,mg=document.getElementById("mg"),mp=document.getElementById("mp"),mo=document.getElementById("mo"),wantP=null;
 try{wantP=new URLSearchParams(location.search).get("player")}catch(e){}
@@ -122,11 +219,11 @@ function photo(P,n){return PHOTOS&&P.espn?'<img class="ma-ph" src="https://a.esp
 var MKS=["Points","Rebounds","Assists","PRA","3PM"],SHORT={Points:"PTS",Rebounds:"REB",Assists:"AST",PRA:"PRA","3PM":"3PM"};
 var POSN={G:"guards",F:"forwards",C:"centers"};
 function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function stat(g,m){return m==="Points"?g.p:m==="Rebounds"?g.r:m==="Assists"?g.a:m==="3PM"?g.t:g.p+g.r+g.a}
+function stat(g,m){var v=m==="Points"?g.p:m==="Rebounds"?g.r:m==="Assists"?g.a:m==="3PM"?g.t:(g.p==null||g.r==null||g.a==null?null:g.p+g.r+g.a);return v==null?null:v}
 /* Rank 1 = the defense allows the most of that stat: the best matchup for an Over. */
 function tier(rank){return rank<=10?{c:"ma-g",t:"Favorable"}:rank>=21?{c:"ma-b",t:"Tough"}:{c:"",t:"Neutral"}}
 function rk(rank){var x=tier(rank);return'<span class="ma-rk '+x.c+'">#'+rank+'<small>'+x.t+'</small></span>'}
-function hit(G,m,line,n){var L=G.slice(0,n);if(!L.length)return"\u2013";var o=L.filter(function(g){return stat(g,m)>line}).length;return o+"/"+L.length}
+function hit(G,m,line,n){var L=G.slice(0,n).filter(function(g){return stat(g,m)!=null});if(!L.length)return"\u2013";var o=L.filter(function(g){return stat(g,m)>line}).length;return o+"/"+L.length}
 function mode(a){var c={},b=null;a.forEach(function(v){c[v]=(c[v]||0)+1;if(b===null||c[v]>c[b])b=v});return b}
 function maPlayers(){if(!MU)return[];var seen={},L=[];R.forEach(function(r){if(MU.players[r.n]&&!seen[r.n]){seen[r.n]=1;L.push({n:r.n,g:r.g,k:tip(r),t:r.t,min:MU.players[r.n].min})}});
 return L.sort(function(a,b){return a.k-b.k||(a.g<b.g?-1:a.g>b.g?1:0)||(a.t<b.t?-1:a.t>b.t?1:0)||b.min-a.min})}
@@ -137,7 +234,7 @@ mp.innerHTML=sel.map(function(x){return'<option value="'+esc(x.n)+'">'+esc(x.n)+
 var k=keep||wantP;if(k&&sel.some(function(x){return x.n===k}))mp.value=k}
 /* Expanded line: projected range and last 5 games against tonight's consensus line, as on the board. */
 function maDetail(r,line){var x={proj:r.proj,sd:r.sd,side:r.side,line:line,l5:r.l5,m:r.m};
-return'<p class="shr"><button class="sh" data-m="'+r.m+'">Share this prop</button></p><div class="dtw"><div class="l5"><div class="l5h">Projected range</div>'+chart(x)+'</div>'+last5(x)+'</div>'}
+return'<p class="shr"><button class="sh" data-m="'+r.m+'">Share this prop</button><button class="sh pk" data-m="'+r.m+'">Post pick</button><button class="sh sl" data-m="'+r.m+'">Add to slip</button></p><div class="dtw"><div class="l5"><div class="l5h">Projected range</div>'+chart(x)+'</div>'+last5(x)+'</div>'}
 function maDraw(){
 if(!MU){mo.innerHTML='<p class="note">The Matchup Analyzer uses tonight\'s live data, which loads for members after each update.</p>';return}
 var n=mp.value,P=MU.players[n];if(!P){mo.innerHTML='<p class="note">No players with props for this game yet.</p>';return}
@@ -174,12 +271,12 @@ h+='</tbody></table></div><p class="tm ma-n">Vs. league is the opponent factor o
 var LN={};rows.forEach(function(r){LN[r.m]=mode(r.bs.map(function(b){return b.line}))});
 function glog(G){return'<div class="tw"><table class="ma-t"><thead><tr><th>Date</th><th>Opp</th><th>Min</th>'+["Points","Rebounds","Assists","3PM","PRA"].map(function(m){return'<th>'+SHORT[m]+(LN[m]!=null?' <small>'+LN[m]+'</small>':'')+'</th>'}).join("")+'</tr></thead><tbody>'
 +G.map(function(g){return'<tr><td>'+g.d.slice(5).replace("-","/")+(g.s==="last"?' <small>last season</small>':'')+'</td><td>'+(g.h?'vs ':'@ ')+g.o+'</td><td class="num">'+g.min+'</td>'+["Points","Rebounds","Assists","3PM","PRA"].map(function(m){var v=stat(g,m),l=LN[m];
-return'<td class="num'+(l==null?'':v>l?' ma-o':' ma-u')+'">'+v+'</td>'}).join("")+'</tr>'}).join("")+'</tbody></table></div>'}
+return v==null?'<td class="num">\u2013</td>':'<td class="num'+(l==null?'':v>l?' ma-o':' ma-u')+'">'+v+'</td>'}).join("")+'</tr>'}).join("")+'</tbody></table></div>'}
 h+='<h3 class="ma-h">Last '+Math.min(10,P.games.length)+' games</h3>'+(P.games.length?glog(P.games.slice(0,10))+'<p class="tm ma-n">Tonight\'s line is under each stat. Green cleared it, red fell short.</p>':'<p class="note">No games this season yet.</p>');
 h+='<h3 class="ma-h">Against '+P.o+'</h3>'+(P.vs.length?glog(P.vs):'<p class="note">No games against '+P.o+' this season or last.</p>');
 mo.innerHTML=h}
 function showPlayer(n){maOpen=null;tab(1);mg.value="all";maFill(n);mp.value=n;maDraw();window.scrollTo(0,0)}
-mo.addEventListener("click",function(e){var sb=e.target.closest(".sh");if(sb){e.stopPropagation();var m=sb.getAttribute("data-m"),r=R.filter(function(x){return x.n===mp.value&&x.m===m})[0];if(r)shareProp(r,sb);return}
+mo.addEventListener("click",function(e){var sb=e.target.closest(".sh");if(sb){e.stopPropagation();var m=sb.getAttribute("data-m"),r=R.filter(function(x){return x.n===mp.value&&x.m===m})[0];if(r){if(sb.classList.contains("pk"))postPick(r,sb);else if(sb.classList.contains("sl"))slipToggle(r);else shareProp(r,sb)}return}
 var t=e.target.closest(".ma-r");if(!t)return;var m=t.getAttribute("data-m");maOpen=maOpen===m?null:m;maDraw()});
 mo.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("ma-r")){e.preventDefault();e.target.click()}});
 mg.onchange=function(){maOpen=null;maFill(mp.value);maDraw()};
@@ -192,7 +289,7 @@ draw();
 try{if(new URLSearchParams(location.search).get("tab")==="matchup"||wantP)tab(1)}catch(e){}
 setInterval(function(){fg();draw()},60000);
 get("board.json").then(function(j){if(!j)return;window.SLATE=j.slate||"";if(j.model_weight!=null)MW=j.model_weight;if(j.proj_error!=null)PE=j.proj_error;if(j.pick_weight!=null)PW=j.pick_weight;if(j.pick_edge!=null)PICK=j.pick_edge;if(j.min_plays!=null)MINP=j.min_plays;var P=(j.props||[]).filter(function(p){return p.books&&p.books.length});if(!P.length)return;
-R=build(P);open=null;fill();draw();
+R=build(P);open=null;fill();draw();slipLoad();slipSync();slipWatch();
 document.getElementById("nt").textContent="Live board: "+R.length+" props. Updated "+(j.generated?new Date(j.generated).toLocaleString():"recently")+".";
 get("matchups.json").then(function(m){if(m&&m.players){MU=m;maFill(mp.value);maDraw()}else maDraw()})});
 maDraw();
