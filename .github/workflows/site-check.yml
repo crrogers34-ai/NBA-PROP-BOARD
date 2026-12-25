@@ -5,9 +5,9 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - run: |
-          for u in https://www.pickandrollanalytics.com/prop-board.html https://www.pickandrollanalytics.com/board.json https://pickandrollanalytics.com/board.json https://pickandrollanalytics.com/games.json https://pickandrollanalytics.com/prop-board.html; do
+          for u in https://pickandrollanalytics.com/api/c/me https://pickandrollanalytics.com/community.html https://www.pickandrollanalytics.com/prop-board.html https://www.pickandrollanalytics.com/board.json https://pickandrollanalytics.com/board.json https://pickandrollanalytics.com/games.json https://pickandrollanalytics.com/prop-board.html; do
             h=$(curl -sS -D - -o /tmp/b -H "Sec-Fetch-Mode: cors" -H "Accept: */*" -H "Accept-Encoding: gzip, br" "$u" 2>&1 | tr -d '\r' | grep -iE "^HTTP|content-type|content-length|content-encoding|cache-control|cf-cache|location|alt-svc" | tr '\n' ' ')
-            echo "::notice title=curl $u::$h size=$(stat -c%s /tmp/b)"
+            echo "::notice title=curl $u::$h size=$(stat -c%s /tmp/b) body=$(head -c 160 /tmp/b | tr -d "\n" | grep -a -o "[[:print:]]*" | head -1)"
           done
       - run: |
           npm i playwright@latest > /tmp/i.log 2>&1 && npx playwright install --with-deps webkit chromium >> /tmp/i.log 2>&1 || { echo "::notice title=install failed::$(tail -c 900 /tmp/i.log | tr '\n' ' ')"; exit 1; }
