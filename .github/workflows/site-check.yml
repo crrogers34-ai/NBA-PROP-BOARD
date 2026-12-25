@@ -1,0 +1,24 @@
+name: Site check
+on: workflow_dispatch
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for u in https://pickandrollanalytics.com/board.json https://pickandrollanalytics.com/games.json https://pickandrollanalytics.com/prop-board.html; do
+            h=$(curl -sS -D - -o /tmp/b -H "Sec-Fetch-Mode: cors" -H "Accept: */*" -H "Accept-Encoding: gzip, br" "$u" 2>&1 | tr -d '\r' | grep -iE "^HTTP|content-type|content-length|content-encoding|cache-control|cf-cache|location|alt-svc" | tr '\n' ' ')
+            echo "::notice title=curl $u::$h size=$(stat -c%s /tmp/b)"
+          done
+      - run: npm i playwright@1.57.0 && npx playwright install --with-deps webkit chromium
+      - run: |
+          cat > t.js <<'JS'
+          const pw=require('playwright');
+          (async()=>{for(const n of ['webkit','chromium']){const b=await pw[n].launch();const c=await b.newContext(n==='webkit'?pw.devices['iPhone 15']:{});const p=await c.newPage();const log=[];
+          p.on('requestfailed',r=>log.push('FAIL '+r.url()+' '+(r.failure()&&r.failure().errorText)));
+          p.on('response',r=>{if(/json/.test(r.url()))log.push(r.status()+' '+r.url())});
+          p.on('pageerror',e=>log.push('ERR '+e.message));
+          await p.goto('https://pickandrollanalytics.com/prop-board.html');await p.waitForTimeout(6000);
+          const nt=await p.$eval('#nt',e=>e.textContent).catch(()=>'?');
+          console.log('::notice title='+n+'::'+nt+' | '+log.join(' ; ').replace(/\n/g,' '));await b.close()}})();
+          JS
+          node t.js
