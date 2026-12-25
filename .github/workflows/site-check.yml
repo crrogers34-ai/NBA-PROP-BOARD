@@ -2,7 +2,7 @@ name: Site check
 on: workflow_dispatch
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - run: |
           for u in https://pickandrollanalytics.com/board.json https://pickandrollanalytics.com/games.json https://pickandrollanalytics.com/prop-board.html; do
@@ -10,7 +10,7 @@ jobs:
             echo "::notice title=curl $u::$h size=$(stat -c%s /tmp/b)"
           done
       - run: |
-          npm i playwright@1.57.0 > /tmp/i.log 2>&1 && npx playwright install --with-deps webkit chromium >> /tmp/i.log 2>&1 || { echo "::notice title=install failed::$(tail -c 900 /tmp/i.log | tr '\n' ' ')"; exit 1; }
+          npm i playwright@latest > /tmp/i.log 2>&1 && npx playwright install --with-deps webkit chromium >> /tmp/i.log 2>&1 || { echo "::notice title=install failed::$(tail -c 900 /tmp/i.log | tr '\n' ' ')"; exit 1; }
       - run: |
           cat > t.js <<'JS'
           const pw=require('playwright');
