@@ -13,9 +13,11 @@
   "workers_dev": true,
   // www and workers.dev redirect here (worker.js); login also needs this one address.
   "vars": { "CANONICAL_HOST": "pickandrollanalytics.com" },
+  // Every request runs worker.js first, so www/workers.dev pages redirect before anything loads
+  // (otherwise pages loaded on www while their data was redirected, and Safari blocked it).
   "assets": {
     "directory": "./",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*", "/board.json", "/probable.json", "/lines.json", "/trends.json", "/picks_log.json", "/firstbasket.json", "/matchups.json"]
+    "run_worker_first": true
   }
 }
