@@ -32,7 +32,7 @@
 </div><div id="mo"><p class="note">Loading tonight's matchups...</p></div></div>
 <p class="sub fine">For entertainment and information only. Not financial advice, and no outcome is guaranteed. 21+ where legal. If you or someone you know has a gambling problem, call 1-800-GAMBLER.</p>
 </div>
-<script src="sim.js"></script>
+<script src="sim.js?v=1225"></script>
 <script>
 var ORDER=["Points","Rebounds","Assists","3PM","PRA"];
 function build(P){markPlays(P,live);return P.map(function(d){
@@ -191,10 +191,10 @@ document.getElementById("t1").onclick=function(){tab(0)};document.getElementById
 draw();
 try{if(new URLSearchParams(location.search).get("tab")==="matchup"||wantP)tab(1)}catch(e){}
 setInterval(function(){fg();draw()},60000);
-get("board.json").then(function(j){if(!j)return;window.SLATE=j.slate||"";if(j.model_weight!=null)MW=j.model_weight;if(j.proj_error!=null)PE=j.proj_error;if(j.pick_weight!=null)PW=j.pick_weight;if(j.pick_edge!=null)PICK=j.pick_edge;if(j.min_plays!=null)MINP=j.min_plays;var P=(j.props||[]).filter(function(p){return p.books&&p.books.length});if(!P.length)return;
+get("board.json").then(function(j){if(!j){document.getElementById("nt").textContent="Sample data. The live board did not load ("+(window.LOADERR||"no data")+"). Try reloading.";return}window.SLATE=j.slate||"";if(j.model_weight!=null)MW=j.model_weight;if(j.proj_error!=null)PE=j.proj_error;if(j.pick_weight!=null)PW=j.pick_weight;if(j.pick_edge!=null)PICK=j.pick_edge;if(j.min_plays!=null)MINP=j.min_plays;var P=(j.props||[]).filter(function(p){return p.books&&p.books.length});if(!P.length)return;
 R=build(P);open=null;fill();draw();
 document.getElementById("nt").textContent="Live board: "+R.length+" props. Updated "+(j.generated?new Date(j.generated).toLocaleString():"recently")+".";
-get("matchups.json").then(function(m){if(m&&m.players){MU=m;maFill(mp.value);maDraw()}else maDraw()})});
+get("matchups.json").then(function(m){if(m&&m.players){MU=m;maFill(mp.value);maDraw()}else maDraw()})}).catch(function(e){document.getElementById("nt").textContent="Sample data. The live board loaded but could not be shown: "+((e&&e.message)||e);});
 maDraw();
 </script>
 <script src="config.js"></script><script src="auth.js" data-wall></script><script src="menu.js"></script>

@@ -76,5 +76,7 @@ function shareProp(r,btn){
   (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(all):Promise.reject()).then(function(){say("Copied")},function(){
     var t=document.createElement("textarea");t.value=all;t.setAttribute("readonly","");t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();
     var ok=false;try{ok=document.execCommand("copy")}catch(e){}document.body.removeChild(t);say(ok?"Copied":"Couldn't copy")})}
-function get(u){return fetch(u,{cache:"no-store",credentials:"same-origin"}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null})}
+/* Loads a data file. On failure it retries once with a plain request, and records why in window.LOADERR. */
+function get(u){function one(o){return fetch(o?u:u+(u.indexOf("?")<0?"?":"&")+"t="+Date.now(),o||undefined).then(function(r){if(!r.ok)throw new Error(u+" status "+r.status);return r.json()})}
+return one({cache:"no-store",credentials:"same-origin"}).catch(function(){return one(null)}).catch(function(e){window.LOADERR=(e&&e.message)||String(e);return null})}
 
