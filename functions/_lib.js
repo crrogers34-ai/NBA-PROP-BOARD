@@ -29,7 +29,10 @@ export function getCookie(request, name) {
 export function cookieStr(name, value, maxAge, path = "/") {
   return `${name}=${value}; Path=${path}; Max-Age=${maxAge}; HttpOnly; Secure; SameSite=Lax`;
 }
-export const enforcing = (env) => !!(env.WHOP_CLIENT_ID && env.SESSION_SECRET && env.WHOP_API_KEY && env.WHOP_PRODUCT_ID);
+// Membership lock switch. false = the whole site is open to everyone, even with the Whop settings in place.
+// Set to true (and push) to turn the members-only lock back on.
+export const LOCK_ON = false;
+export const enforcing = (env) => LOCK_ON && !!(env.WHOP_CLIENT_ID && env.SESSION_SECRET && env.WHOP_API_KEY && env.WHOP_PRODUCT_ID);
 
 // Asks Whop whether this user currently has access to any of your products.
 // WHOP_PRODUCT_ID can hold one ID or several separated by commas (for example: prod_aaa,prod_bbb).

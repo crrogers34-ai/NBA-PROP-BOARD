@@ -5,6 +5,7 @@ import { onRequestGet as callback } from "./functions/api/callback.js";
 import { onRequestGet as me } from "./functions/api/me.js";
 import { onRequestGet as logout } from "./functions/api/logout.js";
 import { sharePage, shareImage } from "./share.js";
+import { LOCK_ON } from "./functions/_lib.js";
 
 const ROUTES = { "/api/login": login, "/api/callback": callback, "/api/me": me, "/api/logout": logout };
 const NAMES = ["WHOP_CLIENT_ID", "WHOP_API_KEY", "WHOP_PRODUCT_ID", "SESSION_SECRET"];
@@ -24,7 +25,7 @@ export default {
     const path = u.pathname;
     if (path === "/api/ping") {
       // Setup check: shows this code is live and which setting names are missing (never the values).
-      return new Response(JSON.stringify({ worker: "v3", missing: NAMES.filter((k) => !env[k]),
+      return new Response(JSON.stringify({ worker: "v3", lock: LOCK_ON ? "on" : "off (site open to everyone)", missing: NAMES.filter((k) => !env[k]),
         updates: env.GH_DISPATCH_TOKEN ? "scheduled by Cloudflare at " + UPDATE_TIMES.join(", ") + " New York time"
           : "add GH_DISPATCH_TOKEN to schedule updates" }), {
         headers: { "content-type": "application/json", "cache-control": "no-store" },
