@@ -50,11 +50,11 @@ return pts+1.2*r+1.5*a+3*s+3*b-to}
 var MW=0.25,PE=0.12,PW=0.4,PICK=7,MINP=25;   /* defaults; the live board.json carries the values in use */
 function wsd(d){return Math.sqrt(d.sd*d.sd+Math.pow(PE*d.proj,2))}
 function blend(d,b,sd){var io=imp(b.ov),iu=imp(b.un),pm=1-cdf((b.line-d.proj)/(sd||wsd(d))),po=MW*pm+(1-MW)*(io/(io+iu)),eo=po-io,eu=(1-po)-iu,o=eo>=eu;
-return{bk:b.bk,line:b.line,ov:b.ov,un:b.un,side:o?"Over":"Under",odds:o?b.ov:b.un,p:o?po:1-po,e:Math.max(eo,eu)*100}}
+return{bk:b.bk,line:b.line,ov:b.ov,un:b.un,lov:b.lov,lun:b.lun,side:o?"Over":"Under",odds:o?b.ov:b.un,p:o?po:1-po,e:Math.max(eo,eu)*100}}
 /* Plays (same rule as build_nba.py mark_plays): each player's best prop by its edge with model weight PW;
    a play at PICK% or more, topped up to MINP plays. The board shows the edge at the lower weight MW. */
 function sideEdge(d,b,sd,side){var io=imp(b.ov),iu=imp(b.un),po=MW*(1-cdf((b.line-d.proj)/(sd||wsd(d))))+(1-MW)*(io/(io+iu)),o=side==="Over";
-return{bk:b.bk,line:b.line,ov:b.ov,un:b.un,side:side,odds:o?b.ov:b.un,p:o?po:1-po,e:(o?po-io:1-po-iu)*100}}
+return{bk:b.bk,line:b.line,ov:b.ov,un:b.un,lov:b.lov,lun:b.lun,side:side,odds:o?b.ov:b.un,p:o?po:1-po,e:(o?po-io:1-po-iu)*100}}
 /* Filters (same as build_nba.py passes_filters): minus-odds prices only, and the last-5 average must sit
    on our side of the line (skipped with fewer than 3 recent games). */
 function passes(d,x){if(x.odds>=0||d.role==="New team"||d.flux)return false;var L=(d.last5||[]).filter(function(g){return g.v!=null}).map(function(g){return g.v});

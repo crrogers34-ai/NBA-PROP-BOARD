@@ -12,6 +12,8 @@
   ],
   "workers_dev": true,
   // www and workers.dev redirect here (worker.js); login also needs this one address.
+  // The community page keeps members' picks in a D1 database. Wrangler creates it on the first deploy.
+  "d1_databases": [{ "binding": "DB", "database_name": "pickandroll-community" }],
   "vars": { "CANONICAL_HOST": "pickandrollanalytics.com" },
   // Every request runs worker.js first, so www/workers.dev pages redirect before anything loads
   // (otherwise pages loaded on www while their data was redirected, and Safari blocked it).

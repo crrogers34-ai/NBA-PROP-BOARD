@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Community | Pick &amp; Roll Analytics</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="side">&#9776;</button><a class="brand" href="index.html">PICK <b>&amp;</b> ROLL ANALYTICS</a><div class="acct"><a href="login.html">Login</a><a class="su" href="pricing.html">Sign up</a></div></header>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="side" id="side" aria-label="Main menu"><nav><a href="index.html">Home</a><a href="prop-board.html">Prop Board</a><a href="prop-board.html?tab=matchup">Matchup Analyzer</a><a href="community.html" aria-current="page">Community</a><a href="most-probable.html">Most Probable</a><a href="parlay-builder.html">Parlay Builder</a><a href="first-basket.html">First Basket</a><a href="rest-travel.html">Rest &amp; Travel</a><a href="about.html">About</a><a href="pricing.html">Pricing</a></nav></aside>
+<div class="wrap">
+<h1>Community</h1>
+<p class="note">Members post props from the board, every pick is graded from real box scores, and the leaderboard ranks everyone by units won (1 unit per pick at the price posted). For entertainment only. Nothing here is advice, and no bets are placed on this site. 21+ where legal. Problem gambling help: 1-800-GAMBLER.</p>
+<div id="acct" class="note" aria-live="polite">Loading...</div>
+<div class="tabs" id="ct" role="tablist"><button role="tab" aria-selected="false" data-t="rc">Feed</button><button role="tab" aria-selected="false" data-t="lb">Leaderboard</button><button role="tab" aria-selected="false" data-t="my">My picks</button></div>
+<div id="cb"></div>
+</div>
+<style>.cm-b{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--line)}.cm-w{color:var(--pos);border-color:var(--pos)}.cm-l{color:var(--neg);border-color:var(--neg)}.cm-f{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.cm-f input{font:16px 'Source Sans 3',sans-serif;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);min-width:200px}.cm-f button,.cm-x{font:600 15px 'Source Sans 3',sans-serif;padding:8px 16px;border-radius:6px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}.cm-x{padding:2px 10px;font-size:13px;background:none;color:var(--ink);border-color:var(--line)}#cb table{min-width:560px}.cm-p{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:0 0 12px}.cm-h{font-size:14px;color:var(--mute,#667)}.cm-pk{font:700 20px 'Barlow Condensed',sans-serif;margin-top:4px}.cm-pl{margin:2px 0 8px}.cm-a{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.cm-a button{font:600 14px 'Source Sans 3',sans-serif;padding:6px 14px;min-height:36px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.cm-a button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.cm-a button:disabled{opacity:.5;cursor:default}.cm-s{font-size:13px;margin-top:8px}.cm-c{border-top:1px solid var(--line);margin-top:10px;padding-top:8px}.cm-c p{margin:0 0 8px;font-size:15px;overflow-wrap:anywhere}.cm-c small{color:var(--mute,#667)}.cm-c small button{background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;padding:0 0 0 6px}.cm-c form{display:flex;gap:8px}.cm-c input{flex:1;font:16px 'Source Sans 3',sans-serif;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-width:0}.cm-c form button{font:600 14px 'Source Sans 3',sans-serif;padding:8px 14px;border-radius:6px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}.cm-e{color:var(--neg);font-size:13px;margin:4px 0 0}.cm-n{margin:0 0 10px;padding:8px 12px;background:var(--bg);border-left:3px solid var(--flag);border-radius:4px;font-size:15px;overflow-wrap:anywhere}
+h1{display:inline-block;border-bottom:4px solid var(--flag);padding-bottom:4px;margin-bottom:14px}
+#acct{background:var(--ink);color:var(--bg);border-left-color:var(--flag);border-radius:8px;padding:12px 14px;font-size:15px}#acct a{color:var(--flag);font-weight:600}#acct b{color:var(--flag)}
+#ct button[aria-selected=true]{background:var(--ink);color:var(--flag);border-color:var(--ink)}
+.cm-p{border-left:5px solid var(--flag);box-shadow:0 1px 4px rgba(0,0,0,.08);padding:14px 16px}
+.cm-p.win{border-left-color:var(--pos)}.cm-p.loss{border-left-color:var(--neg)}
+.cm-pk{font-size:24px;color:var(--ink)}.cm-pl{font-size:16px}
+.cm-a button[data-r=tail]{border-color:var(--pos);color:var(--pos)}.cm-a button[data-r=fade]{border-color:var(--neg);color:var(--neg)}
+.cm-a button[data-r=tail][aria-pressed=true]{background:var(--pos);border-color:var(--pos);color:#fff}.cm-a button[data-r=fade][aria-pressed=true]{background:var(--neg);border-color:var(--neg);color:#fff}
+.cm-a button:hover:not(:disabled){filter:brightness(.96);transform:translateY(-1px)}
+.cm-f button,.cm-c form button{background:var(--flag);color:var(--ink);border-color:var(--flag)}
+.cm-x{background:var(--card)}
+#cb thead th{background:var(--ink);color:var(--bg)}.cm-h a{color:var(--ink);text-decoration:none}.cm-h a:hover{text-decoration:underline}#cb td a{color:var(--ink);font-weight:600}
+</style>
+<script>
+(function(){
+var A=document.getElementById("acct"),B=document.getElementById("cb"),tabs=document.querySelectorAll("#ct button"),ME=null,tab="rc",per="season";
+function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function wd(w){var t=String(w||"");if(t.length!==8)return t;var d=new Date(+t.slice(0,4),+t.slice(4,6)-1,+t.slice(6,8));return d.toLocaleDateString(undefined,{month:"short",day:"numeric"})}
+function fo(o){return o>0?"+"+o:""+o}
+function api(p,body){var o={cache:"no-store"};if(body){o.method="POST";o.headers={"content-type":"application/json"};o.body=JSON.stringify(body)}return fetch("/api/c/"+p,o).then(function(r){return r.json().catch(function(){return{}}).then(function(j){j._s=r.status;return j})})}
+function setup(j){B.innerHTML='<p class="note">'+esc(j.message||"The community is opening soon. Check back shortly.")+'</p>'}
+function rec(r){return r.w+"-"+r.l+(r.p?"-"+r.p:"")}
+function pr(n){return(n>0?"+":"")+n.toFixed(2)}
+function pickT(h,mine){return'<div class="tw"><table class="nw"><thead><tr>'+(h?'<th>User</th>':'')+'<th>Date</th><th>Player</th><th>Pick</th><th>Price</th><th>Result</th>'+(mine?'<th></th>':'')+'</tr></thead><tbody>'}
+function pickR(p,h,mine){var res=p.result?'<span class="cm-b '+(p.result==="win"?"cm-w":p.result==="loss"?"cm-l":"")+'">'+p.result+(p.actual!=null?' ('+p.actual+')':'')+'</span>':(p.kick<Date.now()?'<span class="cm-b">in play</span>':'<span class="cm-b">pending</span>');
+return'<tr>'+(h?'<td><a href="community.html?u='+encodeURIComponent(p.handle)+'">'+esc(p.handle)+'</a></td>':'')+'<td>'+wd(p.week)+'</td><td>'+esc(p.n)+' <small>'+esc(p.t||"")+'</small></td><td>'+p.side+' '+p.line+' '+esc(p.m)+'</td><td class="num">'+fo(p.odds)+' <small>'+p.bk+'</small></td><td>'+res+'</td>'+(mine?'<td>'+(!p.result&&p.kick>Date.now()?'<button class="cm-x" data-id="'+p.id+'">Remove</button>':'')+'</td>':'')+'</tr>'}
+function lb(){B.innerHTML='<p class="note">Loading...</p>';api("leaderboard?p="+per).then(function(j){
+if(j._s===503||!j.list)return setup(j);
+var h='<div class="seg" id="pp"><button data-p="season" aria-pressed="'+(per==="season")+'">Season</button><button data-p="30d" aria-pressed="'+(per==="30d")+'">Last 30 days</button></div>';
+if(!j.list.length)h+='<p class="note">Nobody has '+j.min+' graded picks yet. Post picks from the Matchup Analyzer or Prop Board and they will show up here once the games are final.</p>';
+else{h+='<div class="tw"><table class="nw"><thead><tr><th>#</th><th>User</th><th>Record</th><th>Units</th><th>ROI</th><th>Win %</th><th>Last 10</th></tr></thead><tbody>'+j.list.map(function(x,i){return'<tr><td>'+(i+1)+'</td><td><a href="community.html?u='+encodeURIComponent(x.handle)+'">'+esc(x.handle)+'</a></td><td class="num">'+rec(x)+'</td><td class="num '+(x.units>=0?"pos":"neg")+'">'+pr(x.units)+'</td><td class="num">'+x.roi+'%</td><td class="num">'+x.pct+'%</td><td class="num">'+x.last10+'</td></tr>'}).join("")+'</tbody></table></div><p class="tm">Needs '+j.min+' graded picks to be listed. Pushes and voided picks (player did not play) do not count.</p>'}
+if(j.teaser)h+='<p class="note">You are seeing the top 10. <a href="pricing.html">Become a member</a> to see everyone, post your own picks and follow what others are picking.</p>';
+B.innerHTML=h;document.getElementById("pp").onclick=function(e){var b=e.target.closest("button");if(b){per=b.getAttribute("data-p");lb()}}})}
+var OPEN={},LAST=0;
+function ago(t){var m=Math.max(1,Math.round((Date.now()-t)/60000));return m<60?m+"m ago":m<1440?Math.round(m/60)+"h ago":Math.round(m/1440)+"d ago"}
+function stl(w,l){return w+"-"+l}
+function pcard(p){var live=p.kick>Date.now(),res=p.result?'<span class="cm-b '+(p.result==="win"?"cm-w":p.result==="loss"?"cm-l":"")+'">'+p.result+'</span>':(live?'':'<span class="cm-b">in play</span>'),off=!live||p.you,t=p.mine==="tail";
+return'<article class="cm-p'+(p.result==="win"?" win":p.result==="loss"?" loss":"")+'" data-id="'+p.id+'" data-par="1"><div class="cm-h"><a href="community.html?u='+encodeURIComponent(p.handle)+'"><b>'+esc(p.handle)+'</b></a> \u00b7 '+ago(p.posted)+' \u00b7 '+wd(p.week)+(p.you?' \u00b7 you':'')+'</div>'
++'<div class="cm-pk">'+p.legs.length+'-leg parlay <small>'+fo(p.odds)+' '+p.bk+'</small> '+res+'</div>'
++p.legs.map(function(l){return'<div class="cm-pl">'+(l.res==="win"?'<span class="pos">\u2713</span> ':l.res==="loss"?'<span class="neg">\u2717</span> ':l.res?'\u2013 ':'')+esc(l.n)+' <small>'+esc(l.t||"")+'</small> \u00b7 '+l.side+' '+l.line+' '+esc(l.m)+' <span class="num">'+fo(l.odds)+'</span>'+(l.v!=null?' <small>('+l.v+')</small>':'')+'</div>'}).join("")
++(p.note?'<p class="cm-n">\u201c'+esc(p.note)+'\u201d</p>':'')
++'<div class="cm-a"><button data-r="ptail" aria-pressed="'+t+'"'+(off?' disabled':'')+'>Tail \u00b7 '+p.tails+'</button><button data-r="c">Comments \u00b7 '+p.cmts+'</button></div>'
++((p.tw+p.tl)?'<div class="cm-s">Tailers '+stl(p.tw,p.tl)+'</div>':'')
++(OPEN[p.id]?'<div class="cm-c" id="cc'+p.id+'">Loading...</div>':'')+'</article>'}
+function card(p){if(p.type==="parlay")return pcard(p);var live=p.kick>Date.now(),res=p.result?'<span class="cm-b '+(p.result==="win"?"cm-w":p.result==="loss"?"cm-l":"")+'">'+p.result+(p.actual!=null?' ('+p.actual+')':'')+'</span>':(live?'':'<span class="cm-b">in play</span>');
+var off=!live||p.you,t=p.mine==="tail",f=p.mine==="fade";
+return'<article class="cm-p'+(p.result==="win"?" win":p.result==="loss"?" loss":"")+'" data-id="'+p.id+'"><div class="cm-h"><a href="community.html?u='+encodeURIComponent(p.handle)+'"><b>'+esc(p.handle)+'</b></a> \u00b7 '+ago(p.posted)+' \u00b7 '+wd(p.week)+(p.you?' \u00b7 you':'')+'</div>'
++'<div class="cm-pk">'+esc(p.n)+' <small>'+esc(p.t||"")+'</small></div><div class="cm-pl">'+p.side+' '+p.line+' '+esc(p.m)+' <span class="num">'+fo(p.odds)+' <small>'+p.bk+'</small></span> '+res+'</div>'
++(p.note?'<p class="cm-n">\u201c'+esc(p.note)+'\u201d</p>':'')
++'<div class="cm-a"><button data-r="tail" aria-pressed="'+t+'"'+(off?' disabled':'')+'>Tail \u00b7 '+p.tails+'</button><button data-r="fade" aria-pressed="'+f+'"'+(off?' disabled':'')+'>Fade \u00b7 '+p.fades+'</button><button data-r="c">Comments \u00b7 '+p.cmts+'</button></div>'
++((p.tw+p.tl+p.fw+p.fl)?'<div class="cm-s">Tailers '+stl(p.tw,p.tl)+' \u00b7 Faders '+stl(p.fw,p.fl)+'</div>':'')
++(OPEN[p.id]?'<div class="cm-c" id="cc'+p.id+'">Loading...</div>':'')+'</article>'}
+function comments(id){api("comments?id="+id).then(function(j){var el=document.getElementById("cc"+id);if(!el)return;
+el.innerHTML=(j.comments||[]).map(function(c){return'<p><b>'+esc(c.handle)+'</b> '+esc(c.body)+' <small>'+ago(c.created)+(c.you?'<button data-cd="'+c.id+'">delete</button>':'<button data-cr="'+c.id+'">report</button>')+'</small></p>'}).join("")
++'<form data-cf="'+id+'"><input maxlength="280" placeholder="Add a comment" aria-label="Add a comment" autocomplete="off"><button>Post</button></form><div class="cm-e" role="alert"></div>'})}
+function feed(more){api("feed"+(more&&LAST?"?before="+LAST:"")).then(function(j){if(j._s===503)return setup(j);var P=j.picks||[];
+if(!more)B.innerHTML='<div id="fl"></div><button id="fm" class="cm-x" hidden>Load more</button>';
+var fl=document.getElementById("fl");
+if(!P.length&&!more){fl.innerHTML='<p class="note">No picks yet. Open the <a href="prop-board.html?tab=matchup">Matchup Analyzer</a> or <a href="prop-board.html">Prop Board</a>, open a prop and tap Post pick.</p>';return}
+if(more)fl.insertAdjacentHTML("beforeend",P.map(card).join(""));else fl.innerHTML=P.map(card).join("");
+if(P.length)LAST=P[P.length-1].posted;var fm=document.getElementById("fm");fm.hidden=P.length<25;fm.onclick=function(){feed(true)};
+P.forEach(function(p){if(OPEN[p.id])comments(p.id)});
+fl.onclick=function(e){var b=e.target.closest("button"),a=e.target.closest(".cm-p");if(!b||!a)return;var id=a.getAttribute("data-id"),r=b.getAttribute("data-r");
+if(r==="c"){OPEN[id]=!OPEN[id];var c=document.getElementById("cc"+id);if(c){c.remove();delete OPEN[id]}else{a.insertAdjacentHTML("beforeend",'<div class="cm-c" id="cc'+id+'">Loading...</div>');OPEN[id]=1;comments(id)}return}
+if(r==="ptail"){api("ptail",{id:id}).then(function(x){if(x.error){var o=b.textContent;b.textContent=x.error.length>34?"Can't do that":x.error;setTimeout(function(){b.textContent=o},2200);return}LAST=0;refresh()});return}
+if(r&&r!=="c"){api("react",{id:id,kind:r}).then(function(x){if(x.error){var o=b.textContent;b.textContent=x.error.length>34?"Can't do that":x.error;setTimeout(function(){b.textContent=o},2200);return}LAST=0;refresh()})}
+var cd=b.getAttribute("data-cd"),cr=b.getAttribute("data-cr");
+if(cd)api("comment/delete",{id:cd}).then(function(){comments(id)});
+if(cr)api("report",{id:cr}).then(function(){b.textContent="reported";b.disabled=true})};
+fl.onsubmit=function(e){e.preventDefault();var f=e.target,id=f.getAttribute("data-cf"),i=f.querySelector("input");api("comment",{id:id,body:i.value}).then(function(x){if(x.error){f.parentNode.querySelector(".cm-e").textContent=x.error;return}LAST=0;refresh()})}})}
+function refresh(){var n=document.getElementById("fl"),top=n?n.children.length:0;api("feed").then(function(j){var P=j.picks||[],fl=document.getElementById("fl");if(!fl)return;
+fl.innerHTML=P.map(card).join("");if(P.length)LAST=P[P.length-1].posted;P.forEach(function(p){if(OPEN[p.id])comments(p.id)})})}
+function rc(){if(!ME||!ME.member){B.innerHTML='<p class="note">The feed is for members. <a href="pricing.html">Join</a> or <a href="login.html">log in</a>, then post picks, tail or fade other members and comment.</p>';return}
+LAST=0;feed(false)}
+function my(){if(!ME||!ME.loggedIn){B.innerHTML='<p class="note"><a href="login.html">Log in</a> to see your picks.</p>';return}
+api("mine").then(function(j){if(j._s===503)return setup(j);var h='<p><b>'+(j.record?rec(j.record):"0-0")+'</b> \u00b7 '+(j.record?pr(j.record.units):"0.00")+' units</p>';
+if(j.parlays&&j.parlays.length)h+='<h3>Parlays</h3>'+j.parlays.map(function(p){return'<p><b>'+p.legs.length+'-leg '+fo(p.odds)+' '+p.bk+'</b> \u00b7 '+(p.tail?'tailed \u00b7 ':'')+(p.result||(p.kick>Date.now()?'pending':'in play'))+'<br><small>'+p.legs.map(function(l){return esc(l.n)+' '+l.side+' '+l.line+' '+esc(l.m)}).join(' \u00b7 ')+'</small>'+(p.result||p.kick<=Date.now()?'':' <button class="cm-x" data-up="'+p.id+'">Remove</button>')+'</p>'}).join('');
+h+=j.picks&&j.picks.length?pickT(false,true)+j.picks.map(function(p){return pickR(p,false,true)}).join("")+'</tbody></table></div>':'<p class="note">You have not posted a pick yet. Open the <a href="prop-board.html?tab=matchup">Matchup Analyzer</a> or <a href="prop-board.html">Prop Board</a>, open a prop and tap Post pick.</p>';B.innerHTML=h;
+B.onclick=function(e){var b=e.target.closest(".cm-x");if(!b)return;if(b.getAttribute("data-up")){api("unparlay",{id:b.getAttribute("data-up")}).then(my);return}api("unpick",{id:b.getAttribute("data-id")}).then(my)}})}
+function prof(u){api("profile?h="+encodeURIComponent(u)).then(function(j){if(j._s===503)return setup(j);if(j.error){B.innerHTML='<p class="note">'+esc(j.error)+'. <a href="community.html">Back</a></p>';return}
+var r=j.record,h='<p><a href="community.html">\u2190 Leaderboard</a></p><h2>'+esc(j.handle)+'</h2><p><b>'+rec(r)+'</b> \u00b7 '+pr(r.units)+' units \u00b7 ROI '+r.roi+'% \u00b7 '+r.pct+'% wins'+(j.pending?' \u00b7 '+j.pending+' pending':'')+'</p>';
+if(j.picks)h+=j.picks.length?pickT(false)+j.picks.map(function(p){return pickR(p,false)}).join("")+'</tbody></table></div>':'<p class="note">No picks yet.</p>';
+else h+='<p class="note">Members can see every pick. <a href="pricing.html">Join</a> or <a href="login.html">log in</a>.</p>';B.innerHTML=h})}
+function show(){tabs.forEach(function(b){b.setAttribute("aria-selected",String(b.getAttribute("data-t")===tab))});tab==="lb"?lb():tab==="rc"?rc():my()}
+tabs.forEach(function(b){b.onclick=function(){tab=b.getAttribute("data-t");show()}});
+function acct(){api("me").then(function(j){ME=j;
+if(j._s===503){A.innerHTML=esc(j.message||"The community is opening soon.");return start()}
+if(!j.loggedIn)A.innerHTML='<a href="login.html">Log in</a> or <a href="pricing.html">become a member</a> to post picks and join the leaderboard.';
+else if(!j.member)A.innerHTML='Your account is not an active member. <a href="pricing.html">Join</a> to post picks and see everyone\'s.';
+else if(!j.handle)A.innerHTML='Pick a username to join. Letters, numbers and underscores, 3 to 20 characters. Others will see it on the leaderboard.<form class="cm-f" id="hf"><input id="hn" maxlength="20" autocomplete="off" placeholder="username" aria-label="Username"><button>Save</button></form><span id="he" class="neg"></span>';
+else A.innerHTML='Posting as <b>'+esc(j.handle)+'</b>. Add picks from the <a href="prop-board.html?tab=matchup">Matchup Analyzer</a> or the <a href="prop-board.html">Prop Board</a> (open a prop, tap Post pick).';
+var f=document.getElementById("hf");if(f)f.onsubmit=function(e){e.preventDefault();api("handle",{handle:document.getElementById("hn").value}).then(function(r){if(r.handle)acct();else document.getElementById("he").textContent=r.error||"Could not save that name."})};
+start()})}
+function start(){var u=new URLSearchParams(location.search).get("u");if(u){document.getElementById("ct").hidden=true;prof(u)}else{tab=ME&&ME.member?"rc":"lb";show()}}
+acct();
+})();
+</script>
+<script src="config.js"></script><script src="auth.js"></script><script src="menu.js"></script>
+</body>
+</html>

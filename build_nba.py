@@ -1203,6 +1203,10 @@ def grade_only(args, season, slate_day):
         log(f"Props graded: {n}")
     except Exception as ex:
         log(f"Could not grade props: {ex}")
+    try:
+        log(f"community.json: {calibrate.write_community(args.out)} recent props")
+    except Exception as ex:
+        log(f"Could not write community.json: {ex}")
     if used == "espn":
         try:
             fr = grade_first_baskets(args.out, espn_source.first_baskets(season, args.cache), slate_day)
@@ -1336,6 +1340,10 @@ def build(args, fetch_logs_fn=None, fetch_roster_fn=None, odds_fn=odds_get, abbr
             + (f"; score market {sc['market_only']}, old {sc['old_settings']}, new {sc['new_settings']}" if sc else ""))
     except Exception as ex:
         log(f"Calibration skipped, using defaults: {ex}")
+    try:   # recent props for the community page to check and grade members' picks (see community.js)
+        log(f"community.json: {calibrate.write_community(args.out)} recent props")
+    except Exception as ex:
+        log(f"Could not write community.json: {ex}")
     # The fitted corrections are logged in calibration.json but not applied to the board yet.
     locked = 0
     try:

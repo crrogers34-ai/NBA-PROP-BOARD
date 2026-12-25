@@ -112,6 +112,20 @@ def grade_props(out_dir, logs, slate_day, col):
     return n, list(rows.values())
 
 
+def write_community(out_dir, days=4, now=None):
+    """community.json: the last `days` slates of props_log.json, small enough for the community page's server to read
+    on every post. Each prop id maps to [line, tip-off, team, actual or None, void 1/0]. "oldest" is the first slate
+    kept: an ungraded member pick older than that is voided rather than left pending forever."""
+    rows = _load(os.path.join(out_dir, "props_log.json"))
+    now = now or datetime.now(timezone.utc)
+    oldest = (now - timedelta(days=days)).date().isoformat()
+    out = {k: [x["line"], x.get("kick") or "", x.get("t") or "", x.get("actual"), 1 if x.get("void") else 0]
+           for k, x in rows.items() if x["d"] >= oldest}
+    with open(os.path.join(out_dir, "community.json"), "w") as f:
+        json.dump({"generated": now.isoformat(timespec="seconds"), "oldest": oldest, "props": out}, f, separators=(",", ":"))
+    return len(out)
+
+
 def _p_over(x, bias, scale, pe):
     proj = x["proj"] * bias
     sd = math.sqrt((x["sd"] * scale) ** 2 + (pe * proj) ** 2)
