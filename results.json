@@ -1,29 +1,29 @@
 {
- "generated": "2026-12-28T03:24:23.282093+00:00",
+ "generated": "2026-12-28T17:23:24.187205+00:00",
  "pick_edge": 7.0,
  "overall": {
-  "picks": 1235,
-  "wins": 633,
-  "losses": 602,
+  "picks": 1263,
+  "wins": 646,
+  "losses": 617,
   "pushes": 0,
-  "hit_rate": 0.513,
-  "units": -41.31
+  "hit_rate": 0.511,
+  "units": -44.62
  },
  "since_filters": {
-  "picks": 430,
-  "wins": 227,
-  "losses": 203,
+  "picks": 458,
+  "wins": 240,
+  "losses": 218,
   "pushes": 0,
-  "hit_rate": 0.528,
-  "units": -16.1,
+  "hit_rate": 0.524,
+  "units": -19.41,
   "start": "2026-12-07",
   "top": {
-   "picks": 123,
-   "wins": 65,
-   "losses": 58,
+   "picks": 151,
+   "wins": 78,
+   "losses": 73,
    "pushes": 0,
-   "hit_rate": 0.528,
-   "units": -2.87
+   "hit_rate": 0.517,
+   "units": -6.17
   },
   "fill": {
    "picks": 307,
@@ -44,36 +44,36 @@
    "units": -16.02
   },
   "Assists": {
-   "picks": 203,
-   "wins": 96,
-   "losses": 107,
+   "picks": 206,
+   "wins": 97,
+   "losses": 109,
    "pushes": 0,
-   "hit_rate": 0.473,
-   "units": -25.12
+   "hit_rate": 0.471,
+   "units": -26.49
   },
   "PRA": {
-   "picks": 172,
-   "wins": 93,
-   "losses": 79,
+   "picks": 178,
+   "wins": 96,
+   "losses": 82,
    "pushes": 0,
-   "hit_rate": 0.541,
-   "units": 3.79
+   "hit_rate": 0.539,
+   "units": 3.69
   },
   "Points": {
-   "picks": 371,
-   "wins": 208,
-   "losses": 163,
+   "picks": 387,
+   "wins": 216,
+   "losses": 171,
    "pushes": 0,
-   "hit_rate": 0.561,
-   "units": 22.55
+   "hit_rate": 0.558,
+   "units": 21.9
   },
   "Rebounds": {
-   "picks": 339,
-   "wins": 166,
-   "losses": 173,
+   "picks": 342,
+   "wins": 167,
+   "losses": 175,
    "pushes": 0,
-   "hit_rate": 0.49,
-   "units": -26.5
+   "hit_rate": 0.488,
+   "units": -27.7
   }
  },
  "by_date": {
@@ -364,7 +364,15 @@
    "pushes": 0,
    "hit_rate": 0.542,
    "units": -0.24
+  },
+  "2026-12-27": {
+   "picks": 28,
+   "wins": 13,
+   "losses": 15,
+   "pushes": 0,
+   "hit_rate": 0.464,
+   "units": -3.31
   }
  },
- "pending": 30
+ "pending": 27
 }
