@@ -46,6 +46,7 @@ BOOK_HOME = {"DK": "https://sportsbook.draftkings.com", "FD": "https://sportsboo
              "MGM": "https://sports.betmgm.com", "CZR": "https://sportsbook.caesars.com"}
 # Alternate lines (the ladder of "20+, 25+, 30+" prices) for the Parlay Builder's Ladder legs tab.
 # Pulled in the same request as the main props; each alternate market that comes back costs one more API credit.
+ALT_MIN_CREDITS = 3000   # stop pulling alternates below this many Odds API credits
 ALT_MARKETS = {"player_points_alternate": "Points", "player_rebounds_alternate": "Rebounds",
                "player_assists_alternate": "Assists", "player_threes_alternate": "3PM",
                "player_points_rebounds_assists_alternate": "PRA"}
@@ -1314,13 +1315,22 @@ def build(args, fetch_logs_fn=None, fetch_roster_fn=None, odds_fn=odds_get, abbr
     log(f"  {len(P)} players projected")
 
     log("Odds: player props")
+    # Alternates nearly double the credits a run uses, so pull them only in the afternoon/evening runs
+    # (2 PM and 6:30 PM) and only while the account has credits to spare. The morning run keeps yesterday's.
+    hr = datetime.now(ET).hour
+    want_alts = 12 <= hr < 21 and int(CREDITS.get("left") or 99999) > ALT_MIN_CREDITS
+    if not want_alts:
+        log(f"  alternate lines: not this run (hour {hr} ET, credits {CREDITS.get('left')})")
     props, alts = {}, {}
     for g in games:
         try:
             try:   # main lines and alternates in one request
+                if not want_alts:
+                    raise RuntimeError("not this run")
                 ev = odds_fn(f"/events/{g['event']}/odds", key, markets=",".join(list(PROP_MARKETS) + list(ALT_MARKETS)))
             except Exception as ex:
-                log(f"  alternate lines for {g['away']} at {g['home']} skipped: {ex}")
+                if want_alts:
+                    log(f"  alternate lines for {g['away']} at {g['home']} skipped: {ex}")
                 ev = odds_fn(f"/events/{g['event']}/odds", key, markets=",".join(PROP_MARKETS))
             props.update(parse_props(ev))
             alts.update(parse_alts(ev))
@@ -1572,6 +1582,15 @@ def build(args, fetch_logs_fn=None, fetch_roster_fn=None, odds_fn=odds_get, abbr
         ladders.append({k: p[k] for k in ("n", "t", "o", "m", "g", "when", "kick", "proj", "sd", "inj", "role", "flux")}
                        | {"books": [{k: b[k] for k in ("bk", "line", "ov", "un")} for b in p["books"]],
                           "l5": [x["v"] for x in p["last5"]], "rungs": rungs})
+    if not alts:   # no alternates this run: keep the last ones for props still on tonight's slate
+        try:
+            with open(os.path.join(args.out, "ladders.json")) as f:
+                old = json.load(f)
+            if old.get("slate") == slate_day.isoformat():
+                live = {(x["n"], x["m"]) for x in board}
+                ladders = [x for x in old.get("props", []) if (x["n"], x["m"]) in live]
+        except Exception:
+            pass
     log(f"  ladders.json: {len(ladders)} props with alternate lines")
 
     files = {

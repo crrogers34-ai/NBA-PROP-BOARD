@@ -143,6 +143,8 @@ fillGames();choose()});
    books. Our chance at any line = MW x model chance (our projection) + (1 - MW) x market chance (that mean),
    using the same widened range as the Prop Board. */
 var LD=null;
+/* BetMGM links need the state the member bets in (saved by the Prop Board's slip); without one, its home page. */
+function ldLink(u){if(!u||u.indexOf("{state}")<0)return u||"#";var st="";try{st=localStorage.getItem("prstate")||""}catch(e){}return st?u.replace("{state}",st.toLowerCase()):"https://sports.betmgm.com/"}
 function qn(p){/* inverse normal CDF (Acklam) */var a=[-39.69683028665376,220.9460984245205,-275.9285104469687,138.357751867269,-30.66479806614716,2.506628277459239],b=[-54.47609879822406,161.5858368580409,-155.6989798598866,66.80131188771972,-13.28068155288572],c=[-.007784894002430293,-.3223964580411365,-2.400758277161838,-2.549732539343734,4.374664141464968,2.938163982698783],d=[.007784695709041462,.3224671290700398,2.445134137142996,3.754408661907416],q,r;
 p=Math.min(Math.max(p,1e-9),1-1e-9);if(p<.02425){q=Math.sqrt(-2*Math.log(p));return(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1)}
 if(p>1-.02425){q=Math.sqrt(-2*Math.log(1-p));return-(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1)}
@@ -160,15 +162,15 @@ function ladderDraw(){var box=document.getElementById("lls"),st=document.getElem
 if(!LD||!LD.props||!LD.props.length){st.textContent="No alternate lines posted yet. They load with the next board update.";box.innerHTML="";return}
 var g=document.getElementById("lg").value,m=document.getElementById("lm").value,sd=document.getElementById("ls").value,lo=+document.getElementById("lo").value,now=Date.now(),cards=[];
 LD.props.forEach(function(d){if(g&&d.g!==g||m&&d.m!==m||d.flux)return;if(d.kick&&Date.parse(d.kick)<=now)return;
-var R=ladderRows(d).filter(function(r){return(!sd||r.side===sd)&&r.odds>=lo&&r.p>=.02});if(!R.length)return;
+var R=ladderRows(d).filter(function(r){return(!sd||r.side===sd)&&r.odds>=lo&&r.p>=.05}).slice(0,10);if(!R.length)return;
 var val=R.filter(function(r){return r.e>=3&&r.ev>0});if(!val.length)return;
-var top=val.slice().sort(function(a,b){return b.ev-a.ev})[0];cards.push({d:d,R:R,val:val,top:top})});
-cards.sort(function(a,b){return b.top.ev-a.top.ev});
+var top=val.slice().sort(function(a,b){return b.e-a.e})[0];cards.push({d:d,R:R,val:val,top:top})});
+cards.sort(function(a,b){return b.top.e-a.top.e});
 st.textContent=cards.length?cards.length+" ladders with value at these settings. Best first.":"No alternate lines show value at these settings. Try a lower minimum or Both sides.";
 box.innerHTML=cards.slice(0,30).map(function(c){var d=c.d,main=(d.books||[])[0];
 var rows=c.R.map(function(r){var v=r.e>=3&&r.ev>0,lab=r.side==="Over"?(Math.ceil(r.line))+"+":"Under "+r.line;
-return'<tr class="'+(v?"ld-v":"")+'"><td>'+lab+'</td><td class="num"><a href="'+esc(r.link)+'" target="_blank" rel="noopener">'+fo(r.odds)+'</a> <small>'+r.bk+'</small></td><td class="num">'+(r.p*100).toFixed(0)+'%</td><td class="num">'+am(1/r.p)+'</td><td class="num '+(r.e>0?"pos":"neg")+'">'+(r.e>=0?"+":"")+r.e.toFixed(1)+'%</td></tr>'}).join("");
-return'<div class="pl-card"><div class="pl-top"><b>'+esc(d.n)+' \u00b7 '+esc(d.m)+'</b><span class="num pos">best +'+(c.top.ev*100).toFixed(0)+'% ev</span></div>'
+return'<tr class="'+(v?"ld-v":"")+'"><td>'+lab+'</td><td class="num"><a href="'+esc(ldLink(r.link))+'" target="_blank" rel="noopener">'+fo(r.odds)+'</a> <small>'+r.bk+'</small></td><td class="num">'+(r.p*100).toFixed(0)+'%</td><td class="num">'+am(1/r.p)+'</td><td class="num '+(r.e>0?"pos":"neg")+'">'+(r.e>=0?"+":"")+r.e.toFixed(1)+'%</td></tr>'}).join("");
+return'<div class="pl-card"><div class="pl-top"><b>'+esc(d.n)+' \u00b7 '+esc(d.m)+'</b><span class="num pos">+'+c.top.e.toFixed(1)+'% edge</span></div>'
 +'<p class="tm">'+esc(d.t)+' vs '+esc(d.o)+' \u00b7 '+esc(d.when||"")+' \u00b7 our projection <b>'+d.proj+'</b>'+(main?' \u00b7 main line '+main.line:'')+(d.l5&&d.l5.length?' \u00b7 last '+d.l5.length+': '+d.l5.join(", "):'')+(d.inj?' \u00b7 <b>'+esc(d.inj)+'</b>':'')+'</p>'
 +'<table class="ld-t"><thead><tr><th>Line</th><th class="num">Best price</th><th class="num">Our chance</th><th class="num">Fair</th><th class="num">Edge</th></tr></thead><tbody>'+rows+'</tbody></table></div>'}).join("")}
 function tabTo(k){var L=k==="l";document.getElementById("tp").setAttribute("aria-selected",!L);document.getElementById("tl").setAttribute("aria-selected",L);
