@@ -44,6 +44,11 @@ ODDS_BASE = "https://api.the-odds-api.com/v4/sports/basketball_nba"
 BOOKS = {"draftkings": "DK", "fanduel": "FD", "betmgm": "MGM", "williamhill_us": "CZR"}
 BOOK_HOME = {"DK": "https://sportsbook.draftkings.com", "FD": "https://sportsbook.fanduel.com",
              "MGM": "https://sports.betmgm.com", "CZR": "https://sportsbook.caesars.com"}
+# Alternate lines (the ladder of "20+, 25+, 30+" prices) for the Parlay Builder's Ladder legs tab.
+# Pulled in the same request as the main props; each alternate market that comes back costs one more API credit.
+ALT_MARKETS = {"player_points_alternate": "Points", "player_rebounds_alternate": "Rebounds",
+               "player_assists_alternate": "Assists", "player_threes_alternate": "3PM",
+               "player_points_rebounds_assists_alternate": "PRA"}
 PROP_MARKETS = {"player_points": "Points", "player_rebounds": "Rebounds", "player_assists": "Assists",
                 "player_threes": "3PM", "player_points_rebounds_assists": "PRA"}
 STATS = ["Points", "Rebounds", "Assists", "3PM", "Steals", "Blocks", "Turnovers"]
@@ -308,6 +313,7 @@ def team_lookup():
 
 
 # ---------------------------------------------------------------- The Odds API
+CREDITS = {}   # last credits-left / used reading from The Odds API, saved in board.json
 def odds_get(path, key, **params):
     params.update(apiKey=key, regions="us", oddsFormat="american", bookmakers=",".join(BOOKS),
                   includeLinks="true", includeSids="true")
@@ -321,6 +327,7 @@ def odds_get(path, key, **params):
     left = r.headers.get("x-requests-remaining")
     if left is not None:
         log(f"  odds API credits left: {left}")
+        CREDITS["left"], CREDITS["used"] = left, r.headers.get("x-requests-used")
     return r.json()
 
 
@@ -404,6 +411,26 @@ def parse_props(ev_odds):
                 k = (norm(who), m)
                 out.setdefault(k, {"name": who, "books": {}})["books"][bk] = {
                     "bk": bk, "line": pt, "ov": v["over"][0], "un": v["under"][0], "lov": v["over"][1], "lun": v["under"][1]}
+    return out
+
+
+def parse_alts(ev):
+    """Alternate lines -> {(name, market): {"name":, "rungs": {(side, line): {book: [price, link]}}}}."""
+    out = {}
+    for bm in ev.get("bookmakers", []):
+        bk = BOOKS.get(bm["key"])
+        if not bk:
+            continue
+        for mkt in bm.get("markets", []):
+            m = ALT_MARKETS.get(mkt["key"])
+            if not m:
+                continue
+            for o in mkt.get("outcomes", []):
+                who, pt, side = o.get("description"), o.get("point"), (o.get("name") or "").title()
+                if not who or pt is None or side not in ("Over", "Under") or not -1000 <= o["price"] <= 2500:
+                    continue
+                r = out.setdefault((norm(who), m), {"name": who, "rungs": {}})["rungs"]
+                r.setdefault((side, pt), {})[bk] = [o["price"], outcome_link(o, mkt, bm, bk)]
     return out
 
 
@@ -1287,13 +1314,19 @@ def build(args, fetch_logs_fn=None, fetch_roster_fn=None, odds_fn=odds_get, abbr
     log(f"  {len(P)} players projected")
 
     log("Odds: player props")
-    props = {}
+    props, alts = {}, {}
     for g in games:
         try:
-            ev = odds_fn(f"/events/{g['event']}/odds", key, markets=",".join(PROP_MARKETS))
+            try:   # main lines and alternates in one request
+                ev = odds_fn(f"/events/{g['event']}/odds", key, markets=",".join(list(PROP_MARKETS) + list(ALT_MARKETS)))
+            except Exception as ex:
+                log(f"  alternate lines for {g['away']} at {g['home']} skipped: {ex}")
+                ev = odds_fn(f"/events/{g['event']}/odds", key, markets=",".join(PROP_MARKETS))
             props.update(parse_props(ev))
+            alts.update(parse_alts(ev))
         except Exception as ex:
             log(f"  props for {g['away']} at {g['home']} skipped: {ex}")
+    log(f"  {sum(len(v['rungs']) for v in alts.values())} alternate lines for {len(alts)} props")
 
     log("Odds: first basket")
     fb_odds, fb_n = {}, 0
@@ -1528,10 +1561,24 @@ def build(args, fetch_logs_fn=None, fetch_roster_fn=None, odds_fn=odds_get, abbr
         inj_teams[t].sort(key=lambda x: (not x["out"], -(x["min"] or 0)))
     log(f"  injury report: {sum(len(v) for v in inj_teams.values())} players on tonight's teams")
 
+    # Ladder legs: each board prop's alternate lines, cheapest-first, with the main line prices the page uses
+    # to read the market's view of the player (see parlay-builder.html).
+    ladders = []
+    for p in board:
+        a = alts.get((norm(p["n"]), p["m"]))
+        if not a:
+            continue
+        rungs = sorted(([sd_, ln, bks] for (sd_, ln), bks in a["rungs"].items()), key=lambda r: (r[0], r[1]))
+        ladders.append({k: p[k] for k in ("n", "t", "o", "m", "g", "when", "kick", "proj", "sd", "inj", "role", "flux")}
+                       | {"books": [{k: b[k] for k in ("bk", "line", "ov", "un")} for b in p["books"]],
+                          "l5": [x["v"] for x in p["last5"]], "rungs": rungs})
+    log(f"  ladders.json: {len(ladders)} props with alternate lines")
+
     files = {
         "board.json": {"generated": now, "slate": slate_day.isoformat(), "model_weight": MODEL_WEIGHT,
                        "proj_error": PROJ_ERROR, "pick_weight": PICK_WEIGHT, "pick_edge": PICK_EDGE,
-                       "min_plays": MIN_PLAYS, "props": [{k: v for k, v in p.items() if k != "_pick_edge"} for p in board]},
+                       "min_plays": MIN_PLAYS, "credits_left": CREDITS.get("left"), "props": [{k: v for k, v in p.items() if k != "_pick_edge"} for p in board]},
+        "ladders.json": {"generated": now, "slate": slate_day.isoformat(), "props": ladders},
         "probable.json": {"generated": now, "teams": teams, "players": players},
         "games.json": {"generated": now, "games": games, "perfect": perfect[:8]},
         "lines.json": {"generated": now, "games": lines_out},

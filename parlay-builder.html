@@ -14,6 +14,8 @@
 <div class="wrap wide">
 <h1>Parlay Builder</h1>
 <p class="sub">Pick a game and set your boost rules. We simulate the game 10,000 times to see which legs hit together, then suggest same-game parlays that fit.</p>
+<div class="tabs" role="tablist"><button role="tab" id="tp" aria-selected="true">Parlays</button><button role="tab" id="tl" aria-selected="false">Ladder legs</button></div>
+<div id="paneP">
 <div class="ctl pl-ctl">
 <label>Game <select id="pg"></select></label>
 <label>Book <select id="pk"><option value="DK">DraftKings</option><option value="FD">FanDuel</option><option value="MGM">BetMGM</option><option value="CZR">Caesars</option></select></label>
@@ -28,6 +30,19 @@
 <h2 class="ma-h">Watch a simulated game</h2>
 <p class="tm">One play-by-play run of the same game. Hit Simulate again as often as you like; the recommendations above come from all 10,000.</p>
 <div id="psim"></div>
+</div>
+<div id="paneL" hidden>
+<p class="tm">Alternate lines worth a look for ladder parlays: the same player at higher and higher lines, priced plus money. For every step of each player's ladder we work out our chance the same way as the Prop Board (our projection blended with the market's read of the player from his main line) and compare it to the best price at any book.</p>
+<div class="ctl pl-ctl">
+<label>Game <select id="lg"><option value="">All games</option></select></label>
+<label>Market <select id="lm"><option value="">All markets</option><option>Points</option><option>Rebounds</option><option>Assists</option><option>3PM</option><option>PRA</option></select></label>
+<label>Side <select id="ls"><option value="Over" selected>Overs</option><option value="Under">Unders</option><option value="">Both</option></select></label>
+<label>Min odds <select id="lo"><option value="-200">Any</option><option value="100" selected>+100</option><option value="150">+150</option><option value="200">+200</option><option value="300">+300</option><option value="500">+500</option></select></label>
+</div>
+<p class="note" id="lst">Loading alternate lines...</p>
+<div id="lls"></div>
+<p class="tm pl-n"><b>Our chance</b> blends our projection (a quarter of the weight, the same as the Prop Board) with what the main line says about the player. <b>Edge</b> is our chance minus the chance the price implies. Value rungs (edge 3% or more) are highlighted. Far-out lines lean hardest on the tails of the range, where any model is least certain, so the bigger the price, the rougher the estimate. Ladder each step as its own bet or parlay a few steps from different players. Each step's chance stands on its own; steps from the same player are linked, so a parlay of two rungs on one player is not two independent legs.</p>
+</div>
 <p class="sub fine">For entertainment and information only. Not financial advice, and no outcome is guaranteed. 21+ where legal. If you or someone you know has a gambling problem, call 1-800-GAMBLER.</p>
 </div>
 <script src="sim.js"></script>
@@ -122,6 +137,47 @@ Promise.all([get("games.json"),get("probable.json"),get("board.json"),get("lines
 if(BD&&BD.model_weight!=null)MW=BD.model_weight;if(BD&&BD.proj_error!=null)PE=BD.proj_error;
 if(!GJ||!GJ.games||!GJ.games.length||!PR||!BD){pst.textContent="The Parlay Builder uses tonight's live data, which loads for members after each update.";return}
 fillGames();choose()});
+
+/* ---------- Ladder legs: alternate lines (ladders.json) with our chance at each step.
+   The market's read of the player: the mean that makes the main line's no-vig price come out right, averaged over
+   books. Our chance at any line = MW x model chance (our projection) + (1 - MW) x market chance (that mean),
+   using the same widened range as the Prop Board. */
+var LD=null;
+function qn(p){/* inverse normal CDF (Acklam) */var a=[-39.69683028665376,220.9460984245205,-275.9285104469687,138.357751867269,-30.66479806614716,2.506628277459239],b=[-54.47609879822406,161.5858368580409,-155.6989798598866,66.80131188771972,-13.28068155288572],c=[-.007784894002430293,-.3223964580411365,-2.400758277161838,-2.549732539343734,4.374664141464968,2.938163982698783],d=[.007784695709041462,.3224671290700398,2.445134137142996,3.754408661907416],q,r;
+p=Math.min(Math.max(p,1e-9),1-1e-9);if(p<.02425){q=Math.sqrt(-2*Math.log(p));return(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1)}
+if(p>1-.02425){q=Math.sqrt(-2*Math.log(1-p));return-(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1)}
+q=p-.5;r=q*q;return(((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1)}
+function mktMean(d,s){var m=[];(d.books||[]).forEach(function(b){if(b.ov==null||b.un==null)return;var io=imp(b.ov),iu=imp(b.un),po=io/(io+iu);m.push(b.line-s*qn(1-po))});
+return m.length?m.reduce(function(x,y){return x+y},0)/m.length:d.proj}
+function ladderRows(d){var s=wsd(d),mu=mktMean(d,s);
+return d.rungs.map(function(r){var side=r[0],L=r[1],bk=null,best=null,link="";
+Object.keys(r[2]).forEach(function(k){var v=r[2][k];if(best==null||dec(v[0])>dec(best)){best=v[0];bk=k;link=v[1]}});
+var pm=1-cdf((L-d.proj)/s),pk=1-cdf((L-mu)/s),po=MW*pm+(1-MW)*pk,p=side==="Over"?po:1-po;
+return{side:side,line:L,odds:best,bk:bk,link:link,p:p,e:(p-imp(best))*100,ev:p*dec(best)-1,n:Object.keys(r[2]).length}})}
+function ladderFill(){var lg=document.getElementById("lg"),seen={};(LD.props||[]).forEach(function(d){seen[d.g]=d.when||""});
+Object.keys(seen).sort(function(a,b){return(seen[a]>seen[b])-(seen[a]<seen[b])}).forEach(function(g){var o=document.createElement("option");o.value=g;o.textContent=g.replace("@"," at ")+" \u00b7 "+seen[g];lg.appendChild(o)})}
+function ladderDraw(){var box=document.getElementById("lls"),st=document.getElementById("lst");
+if(!LD||!LD.props||!LD.props.length){st.textContent="No alternate lines posted yet. They load with the next board update.";box.innerHTML="";return}
+var g=document.getElementById("lg").value,m=document.getElementById("lm").value,sd=document.getElementById("ls").value,lo=+document.getElementById("lo").value,now=Date.now(),cards=[];
+LD.props.forEach(function(d){if(g&&d.g!==g||m&&d.m!==m||d.flux)return;if(d.kick&&Date.parse(d.kick)<=now)return;
+var R=ladderRows(d).filter(function(r){return(!sd||r.side===sd)&&r.odds>=lo&&r.p>=.02});if(!R.length)return;
+var val=R.filter(function(r){return r.e>=3&&r.ev>0});if(!val.length)return;
+var top=val.slice().sort(function(a,b){return b.ev-a.ev})[0];cards.push({d:d,R:R,val:val,top:top})});
+cards.sort(function(a,b){return b.top.ev-a.top.ev});
+st.textContent=cards.length?cards.length+" ladders with value at these settings. Best first.":"No alternate lines show value at these settings. Try a lower minimum or Both sides.";
+box.innerHTML=cards.slice(0,30).map(function(c){var d=c.d,main=(d.books||[])[0];
+var rows=c.R.map(function(r){var v=r.e>=3&&r.ev>0,lab=r.side==="Over"?(Math.ceil(r.line))+"+":"Under "+r.line;
+return'<tr class="'+(v?"ld-v":"")+'"><td>'+lab+'</td><td class="num"><a href="'+esc(r.link)+'" target="_blank" rel="noopener">'+fo(r.odds)+'</a> <small>'+r.bk+'</small></td><td class="num">'+(r.p*100).toFixed(0)+'%</td><td class="num">'+am(1/r.p)+'</td><td class="num '+(r.e>0?"pos":"neg")+'">'+(r.e>=0?"+":"")+r.e.toFixed(1)+'%</td></tr>'}).join("");
+return'<div class="pl-card"><div class="pl-top"><b>'+esc(d.n)+' \u00b7 '+esc(d.m)+'</b><span class="num pos">best +'+(c.top.ev*100).toFixed(0)+'% ev</span></div>'
++'<p class="tm">'+esc(d.t)+' vs '+esc(d.o)+' \u00b7 '+esc(d.when||"")+' \u00b7 our projection <b>'+d.proj+'</b>'+(main?' \u00b7 main line '+main.line:'')+(d.l5&&d.l5.length?' \u00b7 last '+d.l5.length+': '+d.l5.join(", "):'')+(d.inj?' \u00b7 <b>'+esc(d.inj)+'</b>':'')+'</p>'
++'<table class="ld-t"><thead><tr><th>Line</th><th class="num">Best price</th><th class="num">Our chance</th><th class="num">Fair</th><th class="num">Edge</th></tr></thead><tbody>'+rows+'</tbody></table></div>'}).join("")}
+function tabTo(k){var L=k==="l";document.getElementById("tp").setAttribute("aria-selected",!L);document.getElementById("tl").setAttribute("aria-selected",L);
+document.getElementById("paneP").hidden=L;document.getElementById("paneL").hidden=!L;
+try{history.replaceState(null,"",L?"?tab=ladder":location.pathname)}catch(e){}
+if(L&&!LD)get("ladders.json").then(function(j){LD=j||{props:[]};if(LD.props&&LD.props.length)ladderFill();ladderDraw()})}
+document.getElementById("tp").onclick=function(){tabTo("p")};document.getElementById("tl").onclick=function(){tabTo("l")};
+["lg","lm","ls","lo"].forEach(function(id){document.getElementById(id).onchange=ladderDraw});
+if(/[?&]tab=ladder/.test(location.search))tabTo("l");
 </script>
 <script src="config.js"></script><script src="auth.js" data-wall></script><script src="menu.js"></script>
 </body>
