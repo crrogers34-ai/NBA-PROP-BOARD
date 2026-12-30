@@ -1,36 +1,126 @@
 {
- "generated": "2026-12-30T03:47:12+00:00",
- "games": 271,
- "pending": 9,
- "avg_chance_actual": 0.0951,
- "avg_book_chance_actual": 0.104,
- "book_games": 252,
- "top3": 0.317,
+ "generated": "2026-12-30T15:17:03+00:00",
+ "games": 280,
+ "pending": 0,
+ "avg_chance_actual": 0.0948,
+ "avg_book_chance_actual": 0.1036,
+ "book_games": 261,
+ "top3": 0.314,
  "team_first_right": 0.557,
- "tip_winner_scored_first": 0.572,
+ "tip_winner_scored_first": 0.582,
  "starter_share": 1.0,
  "how_actual": {
   "Three": 0.321,
-  "Jump shot": 0.28,
-  "Layup": 0.214,
-  "Dunk": 0.118,
-  "Floater": 0.059,
+  "Jump shot": 0.279,
+  "Layup": 0.211,
+  "Dunk": 0.121,
+  "Floater": 0.061,
   "Hook shot": 0.007
  },
  "how_sim": {
   "Three": 0.33,
   "Layup": 0.239,
-  "Jump shot": 0.221,
+  "Jump shot": 0.22,
   "Dunk": 0.078,
   "Floater": 0.075,
   "Hook shot": 0.058
  },
  "bets": {
-  "count": 791,
-  "wins": 79,
-  "units": -42.69
+  "count": 817,
+  "wins": 82,
+  "units": -35.99
  },
  "recent": [
+  {
+   "date": "2026-12-29",
+   "game": "BKN at POR",
+   "n": "Damian Lillard",
+   "t": "POR",
+   "how": "Three",
+   "p": 0.0,
+   "rank": null,
+   "p_book": 0.0953
+  },
+  {
+   "date": "2026-12-29",
+   "game": "CHI at ATL",
+   "n": "Isaac Okoro",
+   "t": "CHI",
+   "how": "Layup",
+   "p": 0.0611,
+   "rank": 10,
+   "p_book": 0.0733
+  },
+  {
+   "date": "2026-12-29",
+   "game": "HOU at LAL",
+   "n": "Fred VanVleet",
+   "t": "HOU",
+   "how": "Three",
+   "p": 0.0696,
+   "rank": 8,
+   "p_book": 0.0592
+  },
+  {
+   "date": "2026-12-29",
+   "game": "LAC at IND",
+   "n": "Aaron Gordon",
+   "t": "LAC",
+   "how": "Dunk",
+   "p": 0.0848,
+   "rank": 7,
+   "p_book": 0.0945
+  },
+  {
+   "date": "2026-12-29",
+   "game": "MIA at DAL",
+   "n": "Cooper Flagg",
+   "t": "DAL",
+   "how": "Jump shot",
+   "p": 0.167,
+   "rank": 1,
+   "p_book": 0.1292
+  },
+  {
+   "date": "2026-12-29",
+   "game": "MIL at OKC",
+   "n": "Brayden Burries",
+   "t": "MIL",
+   "how": "Floater",
+   "p": 0.1043,
+   "rank": 4,
+   "p_book": 0.0843
+  },
+  {
+   "date": "2026-12-29",
+   "game": "ORL at CHA",
+   "n": "Brandon Miller",
+   "t": "CHA",
+   "how": "Jump shot",
+   "p": 0.1325,
+   "rank": 2,
+   "p_book": 0.1223
+  },
+  {
+   "date": "2026-12-29",
+   "game": "PHI at SAC",
+   "n": "Dominick Barlow",
+   "t": "PHI",
+   "how": "Dunk",
+   "p": 0.0581,
+   "rank": 10,
+   "p_book": 0.0851
+  },
+  {
+   "date": "2026-12-29",
+   "game": "SAS at MEM",
+   "n": "Jaylen Wells",
+   "t": "MEM",
+   "how": "Three",
+   "p": 0.0687,
+   "rank": 9,
+   "p_book": 0.0713
+  },
   {
    "date": "2026-12-28",
    "game": "CLE at BOS",
@@ -90,115 +180,25 @@
    "p": 0.0951,
    "rank": 7,
    "p_book": 0.1108
-  },
-  {
-   "date": "2026-12-27",
-   "game": "CHA at MIA",
-   "n": "Pelle Larsson",
-   "t": "MIA",
-   "how": "Layup",
-   "p": 0.0835,
-   "rank": 7,
-   "p_book": 0.0747
-  },
-  {
-   "date": "2026-12-27",
-   "game": "IND at DEN",
-   "n": "Nikola Jokic",
-   "t": "DEN",
-   "how": "Jump shot",
-   "p": 0.1273,
-   "rank": 3,
-   "p_book": 0.1521
-  },
-  {
-   "date": "2026-12-27",
-   "game": "MEM at LAL",
-   "n": "Cam Spencer",
-   "t": "MEM",
-   "how": "Jump shot",
-   "p": 0.1133,
-   "rank": 4,
-   "p_book": 0.1032
-  },
-  {
-   "date": "2026-12-27",
-   "game": "MIL at ORL",
-   "n": "Jalen Suggs",
-   "t": "ORL",
-   "how": "Floater",
-   "p": 0.1322,
-   "rank": 2,
-   "p_book": 0.0911
-  },
-  {
-   "date": "2026-12-27",
-   "game": "MIN at GSW",
-   "n": "LaMelo Ball",
-   "t": "MIN",
-   "how": "Floater",
-   "p": 0.1353,
-   "rank": 2,
-   "p_book": 0.143
-  },
-  {
-   "date": "2026-12-27",
-   "game": "OKC at HOU",
-   "n": "Jabari Smith Jr.",
-   "t": "HOU",
-   "how": "Three",
-   "p": 0.0001,
-   "rank": 14,
-   "p_book": 0.0886
-  },
-  {
-   "date": "2026-12-27",
-   "game": "PHI at LAC",
-   "n": "Joel Embiid",
-   "t": "PHI",
-   "how": "Three",
-   "p": 0,
-   "rank": null,
-   "p_book": 0.1016
-  },
-  {
-   "date": "2026-12-27",
-   "game": "POR at DET",
-   "n": "Toumani Camara",
-   "t": "POR",
-   "how": "Three",
-   "p": 0.0919,
-   "rank": 8,
-   "p_book": 0.0887
-  },
-  {
-   "date": "2026-12-27",
-   "game": "UTA at SAC",
-   "n": "De'Andre Hunter",
-   "t": "SAC",
-   "how": "Three",
-   "p": 0.0765,
-   "rank": 10,
-   "p_book": 0.0912
   }
  ],
  "season": {
-  "games": 482,
+  "games": 491,
   "how": {
    "Three": 0.32,
-   "Jump shot": 0.278,
-   "Layup": 0.214,
-   "Dunk": 0.12,
-   "Floater": 0.064,
+   "Jump shot": 0.277,
+   "Layup": 0.212,
+   "Dunk": 0.122,
+   "Floater": 0.065,
    "Hook shot": 0.004
   },
   "position": {
-   "Guard": 0.442,
-   "Forward": 0.394,
-   "Center": 0.164
+   "Guard": 0.44,
+   "Forward": 0.399,
+   "Center": 0.161
   },
   "starter_share": 1.0,
-  "tip_winner_scored_first": 0.585,
+  "tip_winner_scored_first": 0.591,
   "first_quarter": 1.0
  }
 }
