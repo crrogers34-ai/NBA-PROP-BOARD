@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-30T15:17:03+00:00",
+ "generated": "2026-12-30T19:33:47+00:00",
  "games": 280,
- "pending": 0,
+ "pending": 6,
  "avg_chance_actual": 0.0948,
  "avg_book_chance_actual": 0.1036,
  "book_games": 261,
@@ -37,7 +37,7 @@
    "n": "Damian Lillard",
    "t": "POR",
    "how": "Three",
-   "p": 0.0,
+   "p": 0,
    "rank": null,
    "p_book": 0.0953
   },
