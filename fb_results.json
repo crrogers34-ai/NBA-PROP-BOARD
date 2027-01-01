@@ -1,24 +1,24 @@
 {
- "generated": "2027-01-01T04:05:47+00:00",
- "games": 286,
- "pending": 8,
- "avg_chance_actual": 0.095,
- "avg_book_chance_actual": 0.1036,
- "book_games": 267,
- "top3": 0.318,
- "team_first_right": 0.563,
- "tip_winner_scored_first": 0.587,
+ "generated": "2027-01-01T16:07:00+00:00",
+ "games": 294,
+ "pending": 0,
+ "avg_chance_actual": 0.0953,
+ "avg_book_chance_actual": 0.1043,
+ "book_games": 274,
+ "top3": 0.323,
+ "team_first_right": 0.561,
+ "tip_winner_scored_first": 0.582,
  "starter_share": 1.0,
  "how_actual": {
-  "Three": 0.318,
-  "Jump shot": 0.283,
-  "Layup": 0.213,
-  "Dunk": 0.119,
-  "Floater": 0.059,
+  "Three": 0.31,
+  "Jump shot": 0.293,
+  "Layup": 0.218,
+  "Dunk": 0.116,
+  "Floater": 0.058,
   "Hook shot": 0.007
  },
  "how_sim": {
-  "Three": 0.33,
+  "Three": 0.329,
   "Layup": 0.239,
   "Jump shot": 0.22,
   "Dunk": 0.078,
@@ -26,11 +26,91 @@
   "Hook shot": 0.058
  },
  "bets": {
-  "count": 829,
-  "wins": 83,
-  "units": -41.99
+  "count": 850,
+  "wins": 84,
+  "units": -55.24
  },
  "recent": [
+  {
+   "date": "2026-12-31",
+   "game": "BKN at SAC",
+   "n": "Domantas Sabonis",
+   "t": "SAC",
+   "how": "Jump shot",
+   "p": 0.1065,
+   "rank": 5,
+   "p_book": 0.1135
+  },
+  {
+   "date": "2026-12-31",
+   "game": "DEN at MIN",
+   "n": "Nikola Jokic",
+   "t": "DEN",
+   "how": "Layup",
+   "p": 0.1472,
+   "rank": 2,
+   "p_book": 0.1382
+  },
+  {
+   "date": "2026-12-31",
+   "game": "LAC at CLE",
+   "n": "Evan Mobley",
+   "t": "CLE",
+   "how": "Jump shot",
+   "p": 0.1056,
+   "rank": 4,
+   "p_book": 0.1326
+  },
+  {
+   "date": "2026-12-31",
+   "game": "LAL at NOP",
+   "n": "Jalen Green",
+   "t": "NOP",
+   "how": "Jump shot",
+   "p": 0.1318,
+   "rank": 3,
+   "p_book": 0.1061
+  },
+  {
+   "date": "2026-12-31",
+   "game": "MIA at OKC",
+   "n": "Giannis Antetokounmpo",
+   "t": "MIA",
+   "how": "Jump shot",
+   "p": 0.1298,
+   "rank": 3,
+   "p_book": 0.1499
+  },
+  {
+   "date": "2026-12-31",
+   "game": "MIL at ATL",
+   "n": "Kel'el Ware",
+   "t": "MIL",
+   "how": "Jump shot",
+   "p": 0.1089,
+   "rank": 4,
+   "p_book": 0.1249
+  },
+  {
+   "date": "2026-12-31",
+   "game": "NYK at PHX",
+   "n": "Pacome Dadiet",
+   "t": "NYK",
+   "how": "Layup",
+   "p": 0.0001,
+   "rank": 14,
+   "p_book": 0.0
+  },
+  {
+   "date": "2026-12-31",
+   "game": "ORL at IND",
+   "n": "Desmond Bane",
+   "t": "ORL",
+   "how": "Layup",
+   "p": 0.1302,
+   "rank": 2,
+   "p_book": 0.1404
+  },
   {
    "date": "2026-12-30",
    "game": "BOS at CHI",
@@ -100,105 +180,25 @@
    "p": 0,
    "rank": null,
    "p_book": 0.0953
-  },
-  {
-   "date": "2026-12-29",
-   "game": "CHI at ATL",
-   "n": "Isaac Okoro",
-   "t": "CHI",
-   "how": "Layup",
-   "p": 0.0611,
-   "rank": 10,
-   "p_book": 0.0733
-  },
-  {
-   "date": "2026-12-29",
-   "game": "HOU at LAL",
-   "n": "Fred VanVleet",
-   "t": "HOU",
-   "how": "Three",
-   "p": 0.0696,
-   "rank": 8,
-   "p_book": 0.0592
-  },
-  {
-   "date": "2026-12-29",
-   "game": "LAC at IND",
-   "n": "Aaron Gordon",
-   "t": "LAC",
-   "how": "Dunk",
-   "p": 0.0848,
-   "rank": 7,
-   "p_book": 0.0945
-  },
-  {
-   "date": "2026-12-29",
-   "game": "MIA at DAL",
-   "n": "Cooper Flagg",
-   "t": "DAL",
-   "how": "Jump shot",
-   "p": 0.167,
-   "rank": 1,
-   "p_book": 0.1292
-  },
-  {
-   "date": "2026-12-29",
-   "game": "MIL at OKC",
-   "n": "Brayden Burries",
-   "t": "MIL",
-   "how": "Floater",
-   "p": 0.1043,
-   "rank": 4,
-   "p_book": 0.0843
-  },
-  {
-   "date": "2026-12-29",
-   "game": "ORL at CHA",
-   "n": "Brandon Miller",
-   "t": "CHA",
-   "how": "Jump shot",
-   "p": 0.1325,
-   "rank": 2,
-   "p_book": 0.1223
-  },
-  {
-   "date": "2026-12-29",
-   "game": "PHI at SAC",
-   "n": "Dominick Barlow",
-   "t": "PHI",
-   "how": "Dunk",
-   "p": 0.0581,
-   "rank": 10,
-   "p_book": 0.0851
-  },
-  {
-   "date": "2026-12-29",
-   "game": "SAS at MEM",
-   "n": "Jaylen Wells",
-   "t": "MEM",
-   "how": "Three",
-   "p": 0.0687,
-   "rank": 9,
-   "p_book": 0.0713
   }
  ],
  "season": {
-  "games": 497,
+  "games": 506,
   "how": {
-   "Three": 0.318,
-   "Jump shot": 0.28,
-   "Layup": 0.213,
-   "Dunk": 0.121,
-   "Floater": 0.064,
+   "Three": 0.312,
+   "Jump shot": 0.285,
+   "Layup": 0.217,
+   "Dunk": 0.119,
+   "Floater": 0.063,
    "Hook shot": 0.004
   },
   "position": {
-   "Guard": 0.445,
-   "Forward": 0.396,
-   "Center": 0.159
+   "Guard": 0.441,
+   "Forward": 0.397,
+   "Center": 0.162
   },
   "starter_share": 1.0,
-  "tip_winner_scored_first": 0.594,
+  "tip_winner_scored_first": 0.589,
   "first_quarter": 1.0
  }
 }
