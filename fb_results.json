@@ -1,20 +1,20 @@
 {
- "generated": "2027-01-02T03:44:05+00:00",
- "games": 294,
- "pending": 6,
- "avg_chance_actual": 0.0953,
- "avg_book_chance_actual": 0.1043,
- "book_games": 274,
+ "generated": "2027-01-02T17:22:11+00:00",
+ "games": 300,
+ "pending": 0,
+ "avg_chance_actual": 0.0947,
+ "avg_book_chance_actual": 0.104,
+ "book_games": 279,
  "top3": 0.323,
- "team_first_right": 0.561,
- "tip_winner_scored_first": 0.582,
+ "team_first_right": 0.557,
+ "tip_winner_scored_first": 0.58,
  "starter_share": 1.0,
  "how_actual": {
-  "Three": 0.31,
+  "Three": 0.307,
   "Jump shot": 0.293,
-  "Layup": 0.218,
-  "Dunk": 0.116,
-  "Floater": 0.058,
+  "Layup": 0.213,
+  "Dunk": 0.12,
+  "Floater": 0.06,
   "Hook shot": 0.007
  },
  "how_sim": {
@@ -26,11 +26,71 @@
   "Hook shot": 0.058
  },
  "bets": {
-  "count": 850,
-  "wins": 84,
-  "units": -55.24
+  "count": 864,
+  "wins": 85,
+  "units": -57.64
  },
  "recent": [
+  {
+   "date": "2027-01-01",
+   "game": "BOS at UTA",
+   "n": "Paul George",
+   "t": "BOS",
+   "how": "Jump shot",
+   "p": 0.1221,
+   "rank": 3,
+   "p_book": 0.1202
+  },
+  {
+   "date": "2027-01-01",
+   "game": "DAL at HOU",
+   "n": "Fred VanVleet",
+   "t": "HOU",
+   "how": "Jump shot",
+   "p": 0.0751,
+   "rank": 10,
+   "p_book": 0.0756
+  },
+  {
+   "date": "2027-01-01",
+   "game": "LAC at TOR",
+   "n": "Isaiah Jackson",
+   "t": "LAC",
+   "how": "Dunk",
+   "p": 0.0001,
+   "rank": 14,
+   "p_book": 0.0
+  },
+  {
+   "date": "2027-01-01",
+   "game": "ORL at DET",
+   "n": "Wendell Carter Jr.",
+   "t": "ORL",
+   "how": "Three",
+   "p": 0.0775,
+   "rank": 9,
+   "p_book": 0.1033
+  },
+  {
+   "date": "2027-01-01",
+   "game": "PHI at MIL",
+   "n": "Nate Ament",
+   "t": "MIL",
+   "how": "Dunk",
+   "p": 0.0001,
+   "rank": 11,
+   "p_book": 0.0627
+  },
+  {
+   "date": "2027-01-01",
+   "game": "SAS at WAS",
+   "n": "AJ Dybantsa",
+   "t": "WAS",
+   "how": "Floater",
+   "p": 0.1069,
+   "rank": 3,
+   "p_book": 0.0728
+  },
   {
    "date": "2026-12-31",
    "game": "BKN at SAC",
@@ -120,85 +180,25 @@
    "p": 0.1111,
    "rank": 3,
    "p_book": 0.117
-  },
-  {
-   "date": "2026-12-30",
-   "game": "HOU at GSW",
-   "n": "Brandin Podziemski",
-   "t": "GSW",
-   "how": "Three",
-   "p": 0.1196,
-   "rank": 2,
-   "p_book": 0.1301
-  },
-  {
-   "date": "2026-12-30",
-   "game": "NOP at DET",
-   "n": "Ausar Thompson",
-   "t": "DET",
-   "how": "Layup",
-   "p": 0.0954,
-   "rank": 8,
-   "p_book": 0.0789
-  },
-  {
-   "date": "2026-12-30",
-   "game": "NYK at UTA",
-   "n": "Josh Hart",
-   "t": "NYK",
-   "how": "Layup",
-   "p": 0.0616,
-   "rank": 9,
-   "p_book": 0.0657
-  },
-  {
-   "date": "2026-12-30",
-   "game": "PHI at PHX",
-   "n": "Devin Booker",
-   "t": "PHX",
-   "how": "Jump shot",
-   "p": 0.1802,
-   "rank": 1,
-   "p_book": 0.1441
-  },
-  {
-   "date": "2026-12-30",
-   "game": "WAS at TOR",
-   "n": "Jamal Shead",
-   "t": "TOR",
-   "how": "Jump shot",
-   "p": 0.0607,
-   "rank": 9,
-   "p_book": 0.0954
-  },
-  {
-   "date": "2026-12-29",
-   "game": "BKN at POR",
-   "n": "Damian Lillard",
-   "t": "POR",
-   "how": "Three",
-   "p": 0,
-   "rank": null,
-   "p_book": 0.0953
   }
  ],
  "season": {
-  "games": 506,
+  "games": 512,
   "how": {
-   "Three": 0.312,
+   "Three": 0.311,
    "Jump shot": 0.285,
-   "Layup": 0.217,
-   "Dunk": 0.119,
-   "Floater": 0.063,
+   "Layup": 0.215,
+   "Dunk": 0.121,
+   "Floater": 0.064,
    "Hook shot": 0.004
   },
   "position": {
-   "Guard": 0.441,
-   "Forward": 0.397,
+   "Guard": 0.438,
+   "Forward": 0.4,
    "Center": 0.162
   },
   "starter_share": 1.0,
-  "tip_winner_scored_first": 0.589,
+  "tip_winner_scored_first": 0.588,
   "first_quarter": 1.0
  }
 }
